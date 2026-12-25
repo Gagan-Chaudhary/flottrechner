@@ -70,3 +70,7 @@ html.embed main{padding:8px 0}html.embed .embed-credit{display:block;font-size:.
 .embed-box{margin:14px 0 24px;border:1px solid #dfe5e2;border-radius:10px;padding:10px 14px;background:#fff}
 .embed-box summary{cursor:pointer;font-weight:600}.embed-box textarea{width:100%;height:110px;font:12px/1.4 ui-monospace,monospace;margin:8px 0;padding:8px;border:1px solid #dfe5e2;border-radius:6px;box-sizing:border-box}
 .embed-box button{padding:7px 14px;border-radius:6px;border:0;background:#1d9e75;color:#fff;font-weight:600;cursor:pointer}
+
+/* sources */
+.sources ul{padding-left:1.1rem;margin:.4rem 0}.sources li{margin:.25rem 0}.sources .stand{font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}

@@ -23,7 +23,6 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Prozentrechner", "item": "https://flottrechner.de/prozentrechner/"}]}, {"@type": "WebApplication", "name": "Prozentrechner", "url": "https://flottrechner.de/prozentrechner/", "description": "Prozentrechner mit Rechenweg: Prozentwert, Prozentsatz, Grundwert und prozentuale Veränderung sofort berechnen – kostenlos und ohne Anmeldung.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich Prozent im Kopf?", "acceptedAnswer": {"@type": "Answer", "text": "10 % sind ein Zehntel, 1 % ist ein Hundertstel. 15 % von 200: 10 % sind 20, 5 % sind 10, zusammen 30."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "acceptedAnswer": {"@type": "Answer", "text": "Steigt ein Zinssatz von 2 % auf 3 %, ist er um einen Prozentpunkt gestiegen, aber um 50 Prozent. Prozentpunkte beschreiben den Abstand zweier Prozentsätze."}}, {"@type": "Question", "name": "Warum gleichen sich +20 % und −20 % nicht aus?", "acceptedAnswer": {"@type": "Answer", "text": "Weil sich die Prozente auf unterschiedliche Grundwerte beziehen: 100 plus 20 % ergibt 120, davon 20 % weniger sind 96."}}, {"@type": "Question", "name": "Wie berechne ich einen Rabatt?", "acceptedAnswer": {"@type": "Answer", "text": "Wählen Sie „x % von y“: Prozentsatz = Rabatt, Grundwert = Preis. Das Ergebnis ist die Ersparnis; der neue Preis wird zusätzlich angezeigt."}}]}]}</script>
 <!-- /seo -->
 <link rel="stylesheet" href="../style.css">
-
 <script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
 </head>
 <body>
@@ -34,7 +33,7 @@
 
 <main><div class="wrap">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Prozentrechner</span></nav>
-    <h1>Prozentrechner</h1>
+  <h1>Prozentrechner</h1>
   <p class="lead">Berechnen Sie Prozentwert, Prozentsatz, Grundwert oder die prozentuale Veränderung zwischen zwei Zahlen.</p>
 
   <section class="card calc" aria-label="Rechner">
@@ -63,10 +62,8 @@
   <p class="embed-credit"><a href="https://flottrechner.de/prozentrechner/" target="_blank" rel="noopener">Prozentrechner von flottrechner.de</a></p>
   <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Prozentrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/prozentrechner/?embed=1&quot; title=&quot;Prozentrechner&quot; width=&quot;100%&quot; height=&quot;540&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:13px&quot;&gt;Prozentrechner von &lt;a href=&quot;https://flottrechner.de/prozentrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
-  
-  
 
-  <h2>Die drei Grundformeln</h2>
+  <h2 id="rechenweg">Die drei Grundformeln</h2>
   <table>
     <thead><tr><th>Gesucht</th><th>Formel</th><th>Beispiel</th></tr></thead>
     <tbody>
@@ -88,6 +85,7 @@
     <details><summary>Wie berechne ich einen Rabatt?</summary>
       <p>Wählen Sie „x % von y“: Prozentsatz = Rabatt, Grundwert = Preis. Das Ergebnis ist die Ersparnis; der neue Preis wird zusätzlich angezeigt.</p></details>
   </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="#rechenweg">Mathematische Grundlagen der Prozentrechnung (Formeln auf dieser Seite)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
   <h2>Passende Rechner</h2>
   <div class="related"><a href="../mehrwertsteuerrechner/">Mehrwertsteuerrechner</a><a href="../spritkostenrechner/">Spritkostenrechner</a></div>
 
@@ -95,7 +93,7 @@
 </div></main>
 
 <footer class="site"><div class="wrap">
-  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
   <div>© 2026 flottrechner.de</div>
 </div></footer>
 

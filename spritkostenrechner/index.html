@@ -20,9 +20,10 @@
 <meta property="og:url" content="https://flottrechner.de/spritkostenrechner/">
 <meta property="og:image" content="https://flottrechner.de/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Spritkostenrechner", "item": "https://flottrechner.de/spritkostenrechner/"}]}, {"@type": "WebApplication", "name": "Spritkostenrechner", "url": "https://flottrechner.de/spritkostenrechner/", "description": "Spritkosten für jede Fahrt sofort berechnen: Strecke, Verbrauch und Literpreis eingeben – mit Hin- und Rückfahrt und Aufteilung auf mehrere Personen.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo finde ich den Verbrauch meines Autos?", "acceptedAnswer": {"@type": "Answer", "text": "Im Bordcomputer, im Fahrzeugschein-Datenblatt oder über eine eigene Messung: vollgetankt losfahren, beim nächsten Tanken die getankten Liter durch die gefahrenen Kilometer teilen und mit 100 multiplizieren."}}, {"@type": "Question", "name": "Sind das die gesamten Kosten einer Fahrt?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner zeigt nur die Kraftstoffkosten. Verschleiß, Versicherung, Steuer und Wertverlust kommen hinzu, wenn Sie die vollen Autokosten pro Kilometer wissen möchten."}}, {"@type": "Question", "name": "Wie teile ich die Spritkosten bei einer Fahrgemeinschaft?", "acceptedAnswer": {"@type": "Answer", "text": "Tragen Sie die Zahl der Mitfahrenden einschließlich Fahrer unter „Personen“ ein. Der Rechner teilt die Gesamtkosten gleichmäßig auf."}}, {"@type": "Question", "name": "Funktioniert der Rechner auch für Diesel und Elektroautos?", "acceptedAnswer": {"@type": "Answer", "text": "Für Diesel und Benzin ja – geben Sie einfach den passenden Literpreis ein. Für Elektroautos können Sie den Verbrauch in kWh/100 km und den Strompreis pro kWh eintragen; die Rechnung ist dieselbe."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Spritkostenrechner", "item": "https://flottrechner.de/spritkostenrechner/"}]}, {"@type": "WebApplication", "name": "Spritkostenrechner", "url": "https://flottrechner.de/spritkostenrechner/", "description": "Spritkosten für jede Fahrt sofort berechnen: Strecke, Verbrauch und Literpreis eingeben – mit Hin- und Rückfahrt und Aufteilung auf mehrere Personen.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo finde ich den Verbrauch meines Autos?", "acceptedAnswer": {"@type": "Answer", "text": "Im Bordcomputer, im Fahrzeugschein-Datenblatt oder über eine eigene Messung: vollgetankt losfahren, beim nächsten Tanken die getankten Liter durch die gefahrenen Kilometer teilen und mit 100 multiplizieren."}}, {"@type": "Question", "name": "Sind das die gesamten Kosten einer Fahrt?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner zeigt nur die Kraftstoffkosten. Verschleiß, Versicherung, Steuer und Wertverlust kommen hinzu, wenn Sie die vollen Autokosten pro Kilometer wissen möchten."}}, {"@type": "Question", "name": "Wie teile ich die Spritkosten bei einer Fahrgemeinschaft?", "acceptedAnswer": {"@type": "Answer", "text": "Tragen Sie die Zahl der Mitfahrenden einschließlich Fahrer unter „Personen“ ein. Der Rechner teilt die Gesamtkosten gleichmäßig auf."}}, {"@type": "Question", "name": "Funktioniert der Rechner auch für Diesel und Elektroautos?", "acceptedAnswer": {"@type": "Answer", "text": "Für Diesel und Benzin ja – geben Sie einfach den passenden Literpreis ein. Für Elektroautos wählen Sie oben „Strom“: Dann tragen Sie den Verbrauch in kWh/100 km und den Strompreis pro kWh ein."}}]}]}</script>
 <!-- /seo -->
 <link rel="stylesheet" href="../style.css">
+
 
 <script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
 </head>
@@ -34,21 +35,25 @@
 
 <main><div class="wrap">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Spritkostenrechner</span></nav>
-    <h1>Spritkostenrechner</h1>
+      <h1>Spritkostenrechner</h1>
   <p class="lead">Berechnen Sie die Benzin- oder Dieselkosten Ihrer Fahrt – auf Wunsch mit Rückfahrt und aufgeteilt auf mehrere Personen.</p>
 
   <section class="card calc" aria-label="Rechner">
     <div class="grid">
+      <div>
+        <label for="art">Antrieb</label>
+        <select id="art"><option value="l">Benzin / Diesel</option><option value="kwh">Strom (Elektroauto)</option></select>
+      </div>
       <div>
         <label for="km">Strecke</label>
         <div class="unit"><input id="km" type="text" inputmode="decimal" value="250"><em>km</em></div>
       </div>
       <div>
         <label for="verbrauch">Verbrauch</label>
-        <div class="unit"><input id="verbrauch" type="text" inputmode="decimal" value="6,5"><em>l/100 km</em></div>
+        <div class="unit"><input id="verbrauch" type="text" inputmode="decimal" value="6,5"><em id="u-verbrauch">l/100 km</em></div>
       </div>
       <div>
-        <label for="preis">Preis pro Liter</label>
+        <label for="preis" id="l-preis">Preis pro Liter</label>
         <div class="unit"><input id="preis" type="text" inputmode="decimal" value="1,75"><em>€</em></div>
       </div>
       <div>
@@ -62,7 +67,7 @@
       <div class="main" id="r-kosten">–</div>
       <dl>
         <div><dt>Kosten pro Person</dt><dd id="r-person">–</dd></div>
-        <div><dt>Benötigter Kraftstoff</dt><dd id="r-liter">–</dd></div>
+        <div><dt>Verbrauch auf der Strecke</dt><dd id="r-liter">–</dd></div>
         <div><dt>Kosten pro 100 km</dt><dd id="r-100">–</dd></div>
         <div><dt>Gefahrene Strecke</dt><dd id="r-km">–</dd></div>
       </dl>
@@ -72,6 +77,8 @@
   <p class="embed-credit"><a href="https://flottrechner.de/spritkostenrechner/" target="_blank" rel="noopener">Spritkostenrechner von flottrechner.de</a></p>
   <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Spritkostenrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/spritkostenrechner/?embed=1&quot; title=&quot;Spritkostenrechner&quot; width=&quot;100%&quot; height=&quot;610&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:13px&quot;&gt;Spritkostenrechner von &lt;a href=&quot;https://flottrechner.de/spritkostenrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
   
   
 
@@ -94,9 +101,10 @@
     <details><summary>Wie teile ich die Spritkosten bei einer Fahrgemeinschaft?</summary>
       <p>Tragen Sie die Zahl der Mitfahrenden einschließlich Fahrer unter „Personen“ ein. Der Rechner teilt die Gesamtkosten gleichmäßig auf.</p></details>
     <details><summary>Funktioniert der Rechner auch für Diesel und Elektroautos?</summary>
-      <p>Für Diesel und Benzin ja – geben Sie einfach den passenden Literpreis ein. Für Elektroautos können Sie den Verbrauch in kWh/100 km und den Strompreis pro kWh eintragen; die Rechnung ist dieselbe.</p></details>
+      <p>Für Diesel und Benzin ja – geben Sie einfach den passenden Literpreis ein. Für Elektroautos wählen Sie oben „Strom“: Dann tragen Sie den Verbrauch in kWh/100 km und den Strompreis pro kWh ein.</p></details>
   </div>
 
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/" rel="noopener">ADAC: Spritverbrauch richtig messen und vergleichen</a></li><li><a href="https://www.bundeskartellamt.de/DE/Aufgaben/MarkttransparenzstelleFuerKraftstoffe/mtsk_node.html" rel="noopener">Markttransparenzstelle für Kraftstoffe (Bundeskartellamt)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
   <h2>Passende Rechner</h2>
   <div class="related"><a href="../pace-rechner/">Pace-Rechner</a><a href="../prozentrechner/">Prozentrechner</a></div>
 
@@ -104,7 +112,7 @@
 </div></main>
 
 <footer class="site"><div class="wrap">
-  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
   <div>© 2026 flottrechner.de</div>
 </div></footer>
 
@@ -119,17 +127,26 @@
     const out = ['r-kosten','r-person','r-liter','r-100','r-km'];
     if (![km,v,p].every(x => Number.isFinite(x) && x > 0)) {
       out.forEach(id => FR.$(id).textContent = '–');
-      err.textContent = 'Bitte Strecke, Verbrauch und Literpreis als positive Zahlen eingeben.';
+      err.textContent = 'Bitte Strecke, Verbrauch und Preis als positive Zahlen eingeben.';
       return;
     }
     const strecke = rueck ? km * 2 : km;
+    const e = FR.$('art').value === 'kwh', u = e ? ' kWh' : ' l';
     const liter = strecke / 100 * v, kosten = liter * p;
-    FR.$('r-kosten').innerHTML = FR.eur(kosten) + ' <small>Spritkosten</small>';
+    FR.$('r-kosten').innerHTML = FR.eur(kosten) + (e ? ' <small>Stromkosten</small>' : ' <small>Spritkosten</small>');
     FR.$('r-person').textContent = FR.eur(kosten / n);
-    FR.$('r-liter').textContent = FR.fmt(liter) + ' l';
+    FR.$('r-liter').textContent = FR.fmt(liter) + u;
     FR.$('r-100').textContent = FR.eur(v * p);
     FR.$('r-km').textContent = FR.fmt(strecke, 0) + ' km';
   }
+  FR.$('art').addEventListener('change', () => {
+    const e = FR.$('art').value === 'kwh';
+    FR.$('u-verbrauch').textContent = e ? 'kWh/100 km' : 'l/100 km';
+    FR.$('l-preis').textContent = e ? 'Preis pro kWh' : 'Preis pro Liter';
+    FR.$('verbrauch').value = e ? '17' : '6,5';
+    FR.$('preis').value = e ? '0,39' : '1,75';
+    calc();
+  });
   FR.live(['km','verbrauch','preis','personen','rueck'], calc);
 
   const rows = [4,5,6,7,8,10].map(v =>

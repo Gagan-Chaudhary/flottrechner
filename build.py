@@ -134,7 +134,7 @@ def mwst():
     <thead><tr><th>Beispiele</th><th>Satz</th></tr></thead>
     <tbody>
       <tr><td>Die meisten Waren und Dienstleistungen, Getränke im Restaurant</td><td>19 %</td></tr>
-      <tr><td>Viele Lebensmittel, Bücher und Zeitungen, Speisen im Restaurant (dauerhaft seit 1. Januar 2026)</td><td>7 %</td></tr>
+      <tr><td>Viele Lebensmittel, Bücher und Zeitungen, Speisen im Restaurant (dauerhaft seit 1. Januar 2026) – jeweils nur, soweit § 12 Abs. 2 UStG und Anlage 2 sie begünstigen</td><td>7 %</td></tr>
     </tbody>
   </table>
 
@@ -309,7 +309,8 @@ def arbeitszeit():
       <tr><td>mehr als 9 Stunden</td><td>45 Minuten</td></tr>
     </tbody>
   </table>
-  <p>Die Pause darf in Abschnitte von mindestens 15 Minuten aufgeteilt werden (§ 4 ArbZG). Werktäglich sind in der Regel höchstens 8, ausnahmsweise 10 Stunden erlaubt (§ 3 ArbZG).</p>
+  <p>Die Pause muss im Voraus feststehen und darf in Abschnitte von mindestens 15 Minuten aufgeteilt werden. Länger als sechs Stunden hintereinander darf niemand ohne Pause arbeiten (§ 4 ArbZG). Werktäglich sind in der Regel höchstens 8, ausnahmsweise 10 Stunden erlaubt (§ 3 ArbZG). Zwischen zwei Arbeitstagen müssen mindestens 11 Stunden Ruhezeit liegen (§ 5 ArbZG).</p>
+  <p class="note">Der Rechner prüft nur, ob die eingegebene Pausenlänge zur Arbeitszeit passt. Ob die Pause rechtzeitig und in zulässigen Abschnitten genommen wurde, kann er nicht prüfen.</p>
 
   <h2>Minuten in Dezimalstunden</h2>
   <table>
@@ -402,6 +403,7 @@ def stundenlohn():
       <tr><td>1. Januar 2027</td><td>14,60 €</td></tr>
     </tbody>
   </table>
+  <p>Mit dem Mindestlohn steigt auch die Minijob-Grenze: 603 € im Monat in 2026 und 633 € ab 2027. Der Rechner zeigt immer den Brutto-Stundenlohn; Steuern und Sozialabgaben sind nicht abgezogen.</p>
 
   """ + faq([
         ("Mit wie vielen Wochen pro Monat wird gerechnet?", "Mit 52 Wochen ÷ 12 Monate ≈ 4,33 Wochen. So gleichen sich kurze und lange Monate über das Jahr aus."),
@@ -467,12 +469,12 @@ def alter():
   </section>
 
   <h2>So wird gerechnet</h2>
-  <p>Der Rechner zählt zuerst die vollen Jahre, dann die vollen Monate und zuletzt die restlichen Tage bis zum Stichtag. Schaltjahre werden berücksichtigt. Wer am 29. Februar geboren ist, hat in Nicht-Schaltjahren rechnerisch am 1. März Geburtstag.</p>
+  <p>Der Rechner zählt zuerst die vollen Jahre, dann die vollen Monate und zuletzt die restlichen Tage bis zum Stichtag. Schaltjahre werden berücksichtigt. Für Menschen, die am 29. Februar geboren sind, zählt der Rechner in Nicht-Schaltjahren den 1. März. Im Alltag feiern viele schon am 28. Februar; für rechtliche Fristen kann eine andere Zählweise gelten.</p>
 
   """ + faq([
         ("Wie berechne ich mein Alter in Tagen?", "Der Rechner zählt alle Tage vom Geburtsdatum bis zum Stichtag, einschließlich der Schalttage. Das Ergebnis steht unter „Alter in Tagen“."),
         ("Kann ich das Alter zu einem anderen Datum berechnen?", "Ja. Tragen Sie unter „Stichtag“ ein beliebiges Datum ein, zum Beispiel den Tag einer Prüfung oder des Renteneintritts."),
-        ("Wann hat man am 29. Februar Geburtstag?", "In Nicht-Schaltjahren gibt es den 29. Februar nicht. Der Rechner zählt dann den 1. März als Geburtstag."),
+        ("Wann hat man am 29. Februar Geburtstag?", "In Nicht-Schaltjahren gibt es den 29. Februar nicht. Der Rechner zählt dann den 1. März; viele feiern aber am 28. Februar. Eine einheitliche Regel für alle Zwecke gibt es nicht."),
     ])
     script = """(function(){
   const WT = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -535,11 +537,12 @@ def abfindung():
   </section>
 
   <h2>So wird gerechnet</h2>
-  <p>Abfindung = Monatsgehalt × Beschäftigungsjahre × Faktor. Der Faktor 0,5 entspricht der Regelabfindung nach § 1a Kündigungsschutzgesetz. Dort wird ein Zeitraum von mehr als sechs Monaten auf ein volles Jahr aufgerundet. Beispiel: 3.500 € × 8 Jahre × 0,5 = 14.000 €.</p>
+  <p>Abfindung = Monatsgehalt × Beschäftigungsjahre × Faktor. Der Faktor 0,5 entspricht der Abfindung nach § 1a Kündigungsschutzgesetz. Diese gilt aber nur in einem Sonderfall: Der Arbeitgeber kündigt betriebsbedingt, weist im Kündigungsschreiben auf die Abfindung hin, und Sie erheben innerhalb von drei Wochen keine Kündigungsschutzklage. Nur dort wird ein Zeitraum von mehr als sechs Monaten auf ein volles Jahr aufgerundet. In allen anderen Fällen ist 0,5 lediglich eine verbreitete Faustformel für Verhandlungen. Beispiel: 3.500 € × 8 Jahre × 0,5 = 14.000 €.</p>
 
   <h2>Wovon der Faktor abhängt</h2>
+  <p>Die folgende Übersicht ist eine grobe, unverbindliche Orientierung. Im Einzelfall kann die Abfindung deutlich darunter oder darüber liegen.</p>
   <table>
-    <thead><tr><th>Situation</th><th>Typischer Faktor</th></tr></thead>
+    <thead><tr><th>Situation</th><th>Beispielhafte Spanne</th></tr></thead>
     <tbody>
       <tr><td>Kündigung wahrscheinlich wirksam, schwache Verhandlungsposition</td><td>0,25 bis 0,5</td></tr>
       <tr><td>Übliche Einigung vor dem Arbeitsgericht</td><td>0,5</td></tr>

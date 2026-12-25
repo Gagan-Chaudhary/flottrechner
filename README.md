@@ -19,10 +19,11 @@ Statische Website ohne Framework und ohne Tracking: reines HTML, CSS und JavaScr
 
 - `build.py` erzeugt die Rechnerseiten aus einer Vorlage, dazu `sitemap.xml` und `robots.txt`
 - `seo.py` ergänzt Titel, Meta-Beschreibungen, Open Graph, strukturierte Daten (JSON-LD) und Brotkrumen
+- `quality.py` ergänzt Quellen, Prüfdatum und die Seite „Über uns“
 - `embed.py` fügt den Einbettungscode („Auf deiner Website einbinden“) hinzu
 
 ```bash
-python3 build.py && python3 seo.py && python3 embed.py
+python3 build.py && python3 seo.py && python3 embed.py && python3 quality.py
 ```
 
 Gehostet auf Cloudflare Pages.
