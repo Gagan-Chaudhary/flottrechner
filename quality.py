@@ -66,6 +66,17 @@ SOURCES = {
         ("§ 3b EStG – Zuschläge für Sonntags-, Feiertags- oder Nachtarbeit", f"{G}/estg/__3b.html"),
         ("Mindestlohngesetz (MiLoG)", f"{G}/milog/"),
     ],
+    "zinseszinsrechner": [
+        ("§ 20 EStG – Kapitalvermögen, Sparer-Pauschbetrag (Abs. 9)", f"{G}/estg/__20.html"),
+        ("§ 32d EStG – Gesonderter Steuertarif für Einkünfte aus Kapitalvermögen", f"{G}/estg/__32d.html"),
+        ("Einlagensicherungsgesetz (EinSiG) – 100.000 € je Kunde und Bank", f"{G}/einsig/"),
+    ],
+    "kreditrechner": [
+        ("§ 6 PAngV – Verbraucherdarlehen, effektiver Jahreszins", f"{G}/pangv_2022/__6.html"),
+        ("§ 495 BGB – Widerrufsrecht bei Verbraucherdarlehen", f"{G}/bgb/__495.html"),
+        ("§ 500 BGB – Vorzeitige Rückzahlung", f"{G}/bgb/__500.html"),
+        ("§ 502 BGB – Vorfälligkeitsentschädigung", f"{G}/bgb/__502.html"),
+    ],
 }
 PACE_NOTE = ('<p class="note">Die Zielzeiten gehen von einem gleichmäßigen Tempo aus. '
              'Steigungen, Untergrund, Wetter und Ermüdung sind nicht berücksichtigt.</p>')

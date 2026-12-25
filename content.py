@@ -269,6 +269,10 @@ EXTRA["mehrwertsteuerrechner"] = """
 """
 
 EXTRA2 = {
+"kreditrechner": """
+  <h2>Beispiel: Autokredit über 15.000 €</h2>
+  <p>Für ein Auto werden 15.000 € zu 5,5 % Sollzins finanziert. Über 48 Monate beträgt die Rate 348,85 € und die Zinskosten liegen bei 1.744,66 €. Über 72 Monate sinkt die Rate auf 245,07 €, dafür steigen die Zinsen auf 2.644,92 €. Die zwei Jahre längere Laufzeit kostet also rund 900 € mehr. Prüfen Sie bei Autokrediten außerdem, ob eine Schlussrate (Ballonfinanzierung) vereinbart ist: Dann ist die Monatsrate niedriger, am Ende ist aber ein großer Restbetrag auf einmal fällig.</p>
+""",
 "abfindungsrechner": """
   <h2>Beispielrechnung</h2>
   <p>Eine Arbeitnehmerin verdient 4.200 € brutto im Monat und ist seit 12 Jahren im Betrieb. Nach der Faustformel ergeben sich 4.200 € × 12 × 0,5 = 25.200 € brutto. Ist die Kündigung angreifbar, kann ein Faktor von 1,0 realistisch sein, also 50.400 €. In einer schwachen Position sind eher 0,25 bis 0,5 zu erwarten, also 12.600 bis 25.200 €. Der Rechner zeigt diese Spanne direkt unter dem Ergebnis.</p>

@@ -15,6 +15,8 @@ TOOLS = [  # slug, Name, Kurzbeschreibung
     ("minuten-in-dezimal", "Minuten in Dezimal", "Stunden und Minuten in Dezimalstunden umrechnen"),
     ("stundenlohnrechner", "Stundenlohnrechner", "Vom Monatsgehalt zum Stundenlohn und zurück"),
     ("pendlerpauschale-rechner", "Pendlerpauschale-Rechner", "Entfernungspauschale 2026 mit 0,38 € ab km 1"),
+    ("zinseszinsrechner", "Zinseszinsrechner", "Sparen mit Zins, Zinseszins und Sparrate"),
+    ("kreditrechner", "Kreditrechner", "Monatsrate, Zinskosten und Tilgungsplan"),
     ("altersrechner", "Altersrechner", "Alter auf den Tag genau und Altersunterschied"),
     ("abfindungsrechner", "Abfindungsrechner", "Abfindung nach der Faustformel berechnen"),
 ]
@@ -24,15 +26,17 @@ RELATED = {
     "spritkostenrechner": ["pendlerpauschale-rechner", "prozentrechner", "pace-rechner"],
     "pace-rechner": ["minuten-in-dezimal", "spritkostenrechner", "altersrechner"],
     "mehrwertsteuerrechner": ["rabattrechner", "prozentrechner", "stundenlohnrechner"],
-    "prozentrechner": ["rabattrechner", "mehrwertsteuerrechner", "spritkostenrechner"],
+    "prozentrechner": ["rabattrechner", "zinseszinsrechner", "mehrwertsteuerrechner"],
     "rabattrechner": ["prozentrechner", "mehrwertsteuerrechner"],
     "arbeitszeitrechner": ["ueberstundenrechner", "minuten-in-dezimal", "stundenlohnrechner"],
     "ueberstundenrechner": ["arbeitszeitrechner", "stundenlohnrechner", "minuten-in-dezimal"],
     "minuten-in-dezimal": ["arbeitszeitrechner", "ueberstundenrechner", "stundenlohnrechner"],
-    "stundenlohnrechner": ["ueberstundenrechner", "arbeitszeitrechner", "abfindungsrechner"],
+    "stundenlohnrechner": ["ueberstundenrechner", "arbeitszeitrechner", "kreditrechner"],
     "pendlerpauschale-rechner": ["spritkostenrechner", "stundenlohnrechner"],
     "altersrechner": ["pace-rechner", "arbeitszeitrechner"],
     "abfindungsrechner": ["stundenlohnrechner", "ueberstundenrechner"],
+    "zinseszinsrechner": ["kreditrechner", "prozentrechner", "stundenlohnrechner"],
+    "kreditrechner": ["zinseszinsrechner", "prozentrechner", "mehrwertsteuerrechner"],
 }
 
 def related_html(slug):
@@ -1077,6 +1081,229 @@ def ueberstunden():
     write("ueberstundenrechner",
           "Überstundenrechner: Überstunden & Vergütung berechnen – flottrechner.de",
           "Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.",
+          body, script)
+
+# ---------- Zinseszinsrechner ----------
+@page("zinseszinsrechner")
+def zinseszins():
+    body = """  <h1>Zinseszinsrechner</h1>
+  <p class="lead">Berechnen Sie, wie Ihr Geld mit Zins und Zinseszins wächst – mit Startkapital, monatlicher Sparrate, jährlicher oder monatlicher Verzinsung und optional der Inflation.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="k0">Startkapital</label><div class="unit"><input id="k0" type="text" inputmode="decimal" value="10000"><em>€</em></div></div>
+      <div><label for="rate">Monatliche Sparrate <span class="hint">(optional)</span></label><div class="unit"><input id="rate" type="text" inputmode="decimal" value="100"><em>€</em></div></div>
+      <div><label for="zins">Zinssatz pro Jahr</label><div class="unit"><input id="zins" type="text" inputmode="decimal" value="5"><em>%</em></div></div>
+      <div><label for="jahre">Laufzeit</label><div class="unit"><input id="jahre" type="text" inputmode="numeric" value="20"><em>Jahre</em></div></div>
+      <div>
+        <label for="intervall">Zinsgutschrift</label>
+        <select id="intervall"><option value="j">jährlich</option><option value="m">monatlich</option></select>
+      </div>
+      <div><label for="infl">Inflation pro Jahr <span class="hint">(optional)</span></label><div class="unit"><input id="infl" type="text" inputmode="decimal" placeholder="z. B. 2"><em>%</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Eingezahlt</dt><dd id="r-ein">–</dd></div>
+        <div><dt>Zinsen insgesamt</dt><dd id="r-zins">–</dd></div>
+        <div><dt>davon Zinseszins</dt><dd id="r-zz">–</dd></div>
+        <div><dt>Kaufkraft heute</dt><dd id="r-real">–</dd></div>
+      </dl>
+    </div>
+    <details class="splits"><summary>Entwicklung Jahr für Jahr</summary>
+      <table><thead><tr><th>Jahr</th><th>Eingezahlt</th><th>Zinsen im Jahr</th><th>Kapital</th></tr></thead><tbody id="plan"></tbody></table>
+    </details>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Ohne Sparrate gilt die klassische Zinseszinsformel: Endkapital = Startkapital × (1 + Zinssatz)<sup>Jahre</sup>. 10.000 € wachsen bei 5 % in 10 Jahren auf 16.288,95 € und in 20 Jahren auf 26.532,98 €. Mit einfachen Zinsen ohne Zinseszins wären es nach 20 Jahren nur 20.000 €. Die Differenz von 6.532,98 € entsteht allein dadurch, dass auch die Zinsen wieder Zinsen bringen.</p>
+  <p>Mit Sparrate rechnet der Rechner Monat für Monat: Die Rate wird jeweils zu Monatsbeginn eingezahlt und ab dann verzinst. Bei jährlicher Zinsgutschrift werden die Zinsen innerhalb des Jahres linear berechnet und am Jahresende gutgeschrieben – so machen es die meisten Banken bei Sparkonten. Bei monatlicher Gutschrift werden sie jeden Monat dem Kapital zugeschlagen und sofort mitverzinst. Beispiel: 10.000 € Startkapital, 100 € im Monat, 5 % Zinsen, 20 Jahre. Eingezahlt werden 34.000 €, das Endkapital beträgt 67.286,77 € bei jährlicher und 68.401,03 € bei monatlicher Gutschrift.</p>
+
+  <h2>Warum der Zinseszins so stark wirkt</h2>
+  <p>Beim Zinseszins wächst das Kapital nicht gleichmäßig, sondern immer schneller. In den ersten Jahren ist der Effekt kaum zu sehen, später überholen die Zinsen die eigenen Einzahlungen. Deshalb sind zwei Stellschrauben entscheidend: die Zeit und der Zinssatz. Wer zehn Jahre früher anfängt, hat oft mehr am Ende als jemand, der später doppelt so viel spart. Öffnen Sie unter dem Ergebnis die Tabelle „Entwicklung Jahr für Jahr“, um zu sehen, wie die jährlichen Zinsen wachsen.</p>
+
+  <h2>Die 72er-Regel</h2>
+  <p>Wie lange dauert es, bis sich ein Betrag verdoppelt? Eine bewährte Faustregel: 72 geteilt durch den Zinssatz ergibt ungefähr die Zahl der Jahre. Bei 5 % verdoppelt sich das Geld in rund 14,4 Jahren, bei 7 % in etwa 10 Jahren, bei 2 % erst nach 36 Jahren. Die Regel ist für Zinssätze zwischen etwa 2 und 10 % recht genau.</p>
+  <table>
+    <thead><tr><th>Zinssatz</th><th>Verdopplung nach etwa</th></tr></thead>
+    <tbody>
+      <tr><td>2 %</td><td>36 Jahren</td></tr>
+      <tr><td>4 %</td><td>18 Jahren</td></tr>
+      <tr><td>6 %</td><td>12 Jahren</td></tr>
+      <tr><td>8 %</td><td>9 Jahren</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Inflation: Was ist das Geld später wert?</h2>
+  <p>Ein hohes Endkapital sagt wenig, wenn die Preise in der Zwischenzeit ebenfalls steigen. Tragen Sie eine erwartete Inflationsrate ein, zeigt der Rechner unter „Kaufkraft heute“, was das Endkapital in heutigem Geld wert wäre. Bei 2 % Inflation entsprechen 67.286,77 € in 20 Jahren einer heutigen Kaufkraft von rund 45.300 €. Liegt der Zins unter der Inflation, verliert das Ersparte real an Wert, obwohl der Kontostand wächst.</p>
+
+  <h2>Zinsen und Steuern</h2>
+  <p>Zinsen und andere Kapitalerträge unterliegen in Deutschland der Abgeltungsteuer von 25 % zuzüglich Solidaritätszuschlag und gegebenenfalls Kirchensteuer. Steuerfrei bleiben Kapitalerträge bis zum Sparer-Pauschbetrag von 1.000 € im Jahr, bei Zusammenveranlagung 2.000 €. Damit der Betrag automatisch berücksichtigt wird, erteilen Sie Ihrer Bank einen Freistellungsauftrag. Der Rechner zeigt Werte vor Steuern.</p>
+
+  <h2>Sparkonto, Festgeld oder ETF?</h2>
+  <p>Bei Tagesgeld und Festgeld steht der Zinssatz fest oder ändert sich nur, wenn die Bank ihn anpasst; die Einlagen sind in der EU bis 100.000 € pro Kunde und Bank gesetzlich gesichert. Bei Aktien und ETFs gibt es keinen festen Zins: Die Rendite schwankt von Jahr zu Jahr und kann auch negativ sein. Wer einen ETF-Sparplan mit einer erwarteten Durchschnittsrendite durchrechnet, sollte das Ergebnis deshalb als mögliches Szenario verstehen, nicht als Zusage.</p>
+  <p class="note">Der Rechner dient der Orientierung und ist keine Anlageberatung. Vergangene Renditen sind kein verlässlicher Hinweis auf künftige Erträge.</p>
+
+  """ + faq([
+        ("Wie berechne ich den Zinseszins?", "Endkapital = Startkapital × (1 + Zinssatz)^Jahre. 5.000 € bei 3 % über 10 Jahre ergeben 5.000 × 1,03^10 = 6.719,58 €. Mit monatlicher Sparrate rechnet der Rechner jeden Monat einzeln."),
+        ("Was ist der Unterschied zwischen Zins und Zinseszins?", "Einfache Zinsen werden nur auf das ursprüngliche Kapital gezahlt. Beim Zinseszins werden auch die bereits gutgeschriebenen Zinsen verzinst, dadurch wächst das Kapital immer schneller."),
+        ("Ist monatliche oder jährliche Verzinsung besser?", "Bei gleichem Zinssatz bringt die monatliche Gutschrift etwas mehr, weil die Zinsen früher mitverzinst werden. Bei 5 % entspricht sie einem effektiven Jahreszins von rund 5,12 %."),
+        ("Wie lange dauert es, bis sich mein Geld verdoppelt?", "Faustregel: 72 geteilt durch den Zinssatz. Bei 4 % sind es etwa 18 Jahre, bei 6 % etwa 12 Jahre."),
+        ("Muss ich Zinsen versteuern?", "Ja, oberhalb des Sparer-Pauschbetrags von 1.000 € (Paare 2.000 €) im Jahr fällt die Abgeltungsteuer von 25 % plus Solidaritätszuschlag und gegebenenfalls Kirchensteuer an."),
+    ])
+    script = """(function(){
+  function calc(){
+    const k0 = FR.num(FR.$('k0').value) || 0, s = FR.num(FR.$('rate').value) || 0;
+    const p = FR.num(FR.$('zins').value), n = Math.round(FR.num(FR.$('jahre').value)), inf = FR.num(FR.$('infl').value);
+    const monat = FR.$('intervall').value === 'm';
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-ein','r-zins','r-zz','r-real'];
+    if (k0 < 0 || s < 0 || !(k0 + s > 0) || !Number.isFinite(p) || p < -10 || p > 50 || !(n >= 1 && n <= 100)) {
+      ids.forEach(i => FR.$(i).textContent = '–'); FR.$('plan').innerHTML = '';
+      err.textContent = 'Bitte Startkapital oder Sparrate, einen Zinssatz und eine Laufzeit von 1 bis 100 Jahren eingeben.'; return;
+    }
+    const r = p / 100; let b = k0, pend = 0, ein = k0, einfach = 0, zinsJahr = 0; const rows = [];
+    for (let m = 1; m <= n * 12; m++) {
+      b += s; ein += s;
+      const z = b * r / 12; zinsJahr += z;
+      einfach += k0 * r / 12 + (ein - k0) * r / 12;
+      if (monat) b += z; else { pend += z; if (m % 12 === 0) { b += pend; pend = 0; } }
+      if (m % 12 === 0) { rows.push([m / 12, ein, zinsJahr, b]); zinsJahr = 0; }
+    }
+    const zinsen = b - ein;
+    FR.$('r-main').innerHTML = FR.eur(b) + ' <small>Endkapital</small>';
+    FR.$('r-ein').textContent = FR.eur(ein);
+    FR.$('r-zins').textContent = FR.eur(zinsen);
+    FR.$('r-zz').textContent = FR.eur(Math.max(0, zinsen - einfach));
+    FR.$('r-real').textContent = inf > 0 ? FR.eur(b / Math.pow(1 + inf / 100, n)) + ' bei ' + FR.fmt(inf, inf % 1 ? 1 : 0) + ' % Inflation' : '–';
+    FR.$('plan').innerHTML = rows.map(([j, e, z, k]) => `<tr><td>${j}</td><td>${FR.eur(e)}</td><td>${FR.eur(z)}</td><td>${FR.eur(k)}</td></tr>`).join('');
+    if (p > 12) err.textContent = 'Hinweis: Ein dauerhaft so hoher Zinssatz ist unrealistisch. Rechnen Sie lieber mehrere Szenarien.';
+  }
+  FR.live(['k0','rate','zins','jahre','intervall','infl'], calc);
+})();"""
+    write("zinseszinsrechner",
+          "Zinseszinsrechner mit Sparrate & Inflation – flottrechner.de",
+          "Zinseszins berechnen: Startkapital, monatliche Sparrate, Zinssatz und Laufzeit eingeben – mit jährlicher oder monatlicher Verzinsung, Inflation und Tabelle.",
+          body, script)
+
+# ---------- Kreditrechner ----------
+@page("kreditrechner")
+def kredit():
+    body = """  <h1>Kreditrechner</h1>
+  <p class="lead">Berechnen Sie die Monatsrate, die Gesamtkosten und den Tilgungsplan Ihres Ratenkredits – oder wie lange die Rückzahlung bei einer bestimmten Rate dauert.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" id="m-rate" aria-pressed="true">Monatsrate</button>
+      <button type="button" id="m-dauer" aria-pressed="false">Laufzeit</button>
+    </div>
+    <div class="grid">
+      <div><label for="betrag">Kreditbetrag</label><div class="unit"><input id="betrag" type="text" inputmode="decimal" value="10000"><em>€</em></div></div>
+      <div><label for="zins">Sollzins pro Jahr</label><div class="unit"><input id="zins" type="text" inputmode="decimal" value="6,5"><em>%</em></div></div>
+      <div id="f-lz"><label for="lz">Laufzeit</label><div class="unit"><input id="lz" type="text" inputmode="numeric" value="60"><em>Monate</em></div></div>
+      <div id="f-mr" hidden><label for="mr">Monatsrate</label><div class="unit"><input id="mr" type="text" inputmode="decimal" value="250"><em>€</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt id="d-x">Laufzeit</dt><dd id="r-x">–</dd></div>
+        <div><dt>Zinskosten gesamt</dt><dd id="r-zins">–</dd></div>
+        <div><dt>Rückzahlung gesamt</dt><dd id="r-ges">–</dd></div>
+        <div><dt>Effektiver Jahreszins <span class="hint">(ohne Gebühren)</span></dt><dd id="r-eff">–</dd></div>
+      </dl>
+    </div>
+    <details class="splits"><summary>Tilgungsplan nach Jahren</summary>
+      <table><thead><tr><th>Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Restschuld</th></tr></thead><tbody id="plan"></tbody></table>
+    </details>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Ratenkredite werden fast immer als Annuitätendarlehen vergeben: Die Monatsrate bleibt über die ganze Laufzeit gleich. Sie berechnet sich als Rate = Kreditbetrag × i ÷ (1 − (1 + i)<sup>−n</sup>), wobei i der monatliche Zinssatz (Sollzins ÷ 12) und n die Zahl der Monate ist. Jede Rate besteht aus einem Zinsanteil und einem Tilgungsanteil. Am Anfang sind die Zinsen hoch, weil noch viel Schuld offen ist; mit jeder Rate sinkt die Restschuld, der Zinsanteil wird kleiner und die Tilgung größer.</p>
+  <p>Beispiel: 10.000 € zu 6,5 % Sollzins über 60 Monate ergeben eine Monatsrate von 195,66 €. Insgesamt zahlen Sie 11.739,69 € zurück, die Zinskosten betragen also 1.739,69 €. Im Modus „Laufzeit“ geben Sie stattdessen die gewünschte Monatsrate ein und sehen, wie viele Monate die Rückzahlung dauert.</p>
+
+  <h2>Sollzins und effektiver Jahreszins</h2>
+  <p>Der Sollzins ist der vereinbarte Zinssatz, mit dem die Zinsen auf die Restschuld berechnet werden. Der effektive Jahreszins berücksichtigt zusätzlich, dass die Zinsen monatlich anfallen, und je nach Kredit weitere Kosten wie Bearbeitungsgebühren. Er ist deshalb die richtige Zahl für den Vergleich verschiedener Angebote. Anbieter müssen ihn gegenüber Verbrauchern angeben (§ 6 Preisangabenverordnung). Ohne Gebühren liegt er nur wenig über dem Sollzins: 6,5 % Sollzins entsprechen bei monatlicher Zahlung einem effektiven Jahreszins von rund 6,70 %.</p>
+
+  <h2>Was eine längere Laufzeit kostet</h2>
+  <p>Eine längere Laufzeit senkt die Monatsrate, erhöht aber die Zinskosten. Die folgende Tabelle zeigt das für 10.000 € bei 6,5 % Sollzins:</p>
+  <table>
+    <thead><tr><th>Laufzeit</th><th>Monatsrate</th><th>Zinskosten</th></tr></thead>
+    <tbody id="tabelle"></tbody>
+  </table>
+  <p>Wählen Sie die Rate so, dass sie auch bei unerwarteten Ausgaben noch bezahlbar bleibt. Eine Faustregel vieler Verbraucherberater: Alle Kreditraten zusammen sollten nur einen kleinen Teil des frei verfügbaren Einkommens ausmachen, nachdem Miete und Lebenshaltung bezahlt sind.</p>
+
+  <h2>Ihre Rechte als Kreditnehmer</h2>
+  <ul>
+    <li><strong>Widerruf:</strong> Einen Verbraucherkredit können Sie in der Regel innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen (§ 495 BGB).</li>
+    <li><strong>Vorzeitige Rückzahlung:</strong> Sie dürfen einen Verbraucherkredit jederzeit ganz oder teilweise vorzeitig zurückzahlen (§ 500 BGB). Die Bank darf dafür eine Vorfälligkeitsentschädigung verlangen, die bei Ratenkrediten auf 1 % des vorzeitig zurückgezahlten Betrags begrenzt ist, bei weniger als einem Jahr Restlaufzeit auf 0,5 % (§ 502 BGB).</li>
+    <li><strong>Restschuldversicherung:</strong> Sie ist freiwillig und verteuert den Kredit oft deutlich. Prüfen Sie, ob Sie sie wirklich brauchen.</li>
+  </ul>
+
+  <h2>Tipps für einen günstigen Kredit</h2>
+  <p>Vergleichen Sie mehrere Angebote anhand des effektiven Jahreszinses. Achten Sie darauf, ob der beworbene Zins für alle gilt oder nur bei bester Bonität – viele Anzeigen nennen einen „Ab“-Zins oder ein repräsentatives Beispiel. Fragen Sie bei Banken ausdrücklich nach einer Konditionsanfrage; sie wird bei der SCHUFA anders behandelt als eine Kreditanfrage und beeinflusst die Bonität nicht. Ein kürzerer Kredit mit höherer Rate spart Zinsen, wenn die Rate sicher bezahlbar ist.</p>
+  <p class="note">Der Rechner zeigt eine vereinfachte Berechnung ohne Gebühren und Versicherungen und ersetzt kein verbindliches Angebot. Maßgeblich sind die Angaben im Kreditvertrag.</p>
+
+  """ + faq([
+        ("Wie berechne ich die monatliche Rate eines Kredits?", "Mit der Annuitätenformel: Rate = Kreditbetrag × i ÷ (1 − (1 + i)^−n), i = Sollzins ÷ 12, n = Monate. Für 10.000 € bei 6,5 % über 60 Monate sind das 195,66 €."),
+        ("Was kostet ein Kredit über 20.000 €?", "Bei 5,9 % Sollzins und 84 Monaten Laufzeit beträgt die Rate 291,21 €, die Zinskosten liegen bei 4.461,91 €. Mit Ihren Werten rechnet der Rechner oben."),
+        ("Was ist der Unterschied zwischen Sollzins und Effektivzins?", "Der Sollzins ist der vereinbarte Zinssatz. Der effektive Jahreszins berücksichtigt zusätzlich die monatliche Zahlungsweise und Kosten wie Gebühren und ist deshalb besser für Vergleiche geeignet."),
+        ("Kann ich einen Kredit vorzeitig zurückzahlen?", "Ja, Verbraucherkredite dürfen jederzeit vorzeitig zurückgezahlt werden. Die Bank kann eine Vorfälligkeitsentschädigung von höchstens 1 % (bei unter einem Jahr Restlaufzeit 0,5 %) verlangen."),
+        ("Wie lange dauert die Rückzahlung bei einer festen Rate?", "Wählen Sie den Modus „Laufzeit“ und tragen Sie Ihre Wunschrate ein. Liegt die Rate unter den monatlichen Zinsen, wird der Kredit nie getilgt – der Rechner weist dann darauf hin."),
+    ])
+    script = """(function(){
+  let modus = 'rate';
+  const annu = (P, i, n) => i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+  function setModus(m){
+    modus = m;
+    FR.$('m-rate').setAttribute('aria-pressed', m === 'rate');
+    FR.$('m-dauer').setAttribute('aria-pressed', m === 'dauer');
+    FR.$('f-lz').hidden = m !== 'rate'; FR.$('f-mr').hidden = m !== 'dauer';
+    FR.$('d-x').textContent = m === 'rate' ? 'Laufzeit' : 'Monatsrate';
+    calc();
+  }
+  const dauer = n => { const j = Math.floor(n / 12), m = n % 12; return (j ? j + (j === 1 ? ' Jahr' : ' Jahre') : '') + (j && m ? ' ' : '') + (m ? m + (m === 1 ? ' Monat' : ' Monate') : ''); };
+  function calc(){
+    const P = FR.num(FR.$('betrag').value), p = FR.num(FR.$('zins').value), i = p / 1200;
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-x','r-zins','r-ges','r-eff'];
+    const stop = t => { ids.forEach(x => FR.$(x).textContent = '–'); FR.$('plan').innerHTML = ''; err.textContent = t; };
+    if (!(P > 0) || !(p >= 0) || p > 30) return stop('Bitte einen Kreditbetrag und einen Sollzins zwischen 0 und 30 % eingeben.');
+    let rate, n;
+    if (modus === 'rate') {
+      n = Math.round(FR.num(FR.$('lz').value));
+      if (!(n >= 1 && n <= 480)) return stop('Bitte eine Laufzeit von 1 bis 480 Monaten eingeben.');
+      rate = annu(P, i, n);
+    } else {
+      rate = FR.num(FR.$('mr').value);
+      if (!(rate > 0)) return stop('Bitte eine Monatsrate eingeben.');
+      if (rate <= P * i) return stop('Die Rate deckt nicht einmal die monatlichen Zinsen von ' + FR.eur(P * i) + ' – der Kredit würde nie getilgt.');
+    }
+    let rest = P, zinsen = 0, m = 0, jz = 0, jt = 0; const rows = [];
+    while (rest > 0.005 && m < 1200) {
+      m++; const z = rest * i; let t = rate - z;
+      if (t > rest) t = rest;
+      rest -= t; zinsen += z; jz += z; jt += t;
+      if (m % 12 === 0 || rest <= 0.005) { rows.push([Math.ceil(m / 12), jz, jt, Math.max(0, rest)]); jz = 0; jt = 0; }
+    }
+    if (modus === 'dauer') n = m;
+    const letzte = P + zinsen - rate * (n - 1);
+    FR.$('r-main').innerHTML = modus === 'rate' ? FR.eur(rate) + ' <small>pro Monat</small>' : dauer(n) + ' <small>Laufzeit</small>';
+    FR.$('r-x').textContent = modus === 'rate' ? dauer(n) + ' (' + n + ' Raten)' : FR.eur(rate) + (Math.abs(letzte - rate) > 0.01 ? ' · letzte Rate ' + FR.eur(letzte) : '');
+    FR.$('r-zins').textContent = FR.eur(zinsen);
+    FR.$('r-ges').textContent = FR.eur(P + zinsen);
+    FR.$('r-eff').textContent = FR.fmt((Math.pow(1 + i, 12) - 1) * 100) + ' %';
+    FR.$('plan').innerHTML = rows.map(([j, z, t, r]) => `<tr><td>${j}</td><td>${FR.eur(z)}</td><td>${FR.eur(t)}</td><td>${FR.eur(r)}</td></tr>`).join('');
+  }
+  FR.$('m-rate').onclick = () => setModus('rate');
+  FR.$('m-dauer').onclick = () => setModus('dauer');
+  FR.live(['betrag','zins','lz','mr'], calc);
+  FR.$('tabelle').innerHTML = [24,36,48,60,72,84,120].map(n => { const r = annu(10000, 0.065/12, n); return `<tr><td>${n} Monate</td><td>${FR.eur(r)}</td><td>${FR.eur(r*n - 10000)}</td></tr>`; }).join('');
+})();"""
+    write("kreditrechner",
+          "Kreditrechner: Monatsrate, Zinsen & Tilgungsplan – flottrechner.de",
+          "Kredit berechnen: Monatsrate, Zinskosten, effektiven Jahreszins und Tilgungsplan für Ihren Ratenkredit ermitteln – oder die Laufzeit bei fester Rate.",
           body, script)
 
 # ---------- Startseite, Sitemap, robots ----------

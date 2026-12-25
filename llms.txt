@@ -1,6 +1,6 @@
 # flottrechner.de
 
-> Kostenlose Online-Rechner für den Alltag in Deutschland: Fahrtkosten, Pendlerpauschale, Mehrwertsteuer, Prozente, Rabatte, Arbeitszeit, Überstunden, Stundenlohn, Alter, Abfindung und Lauf-Pace. Alle Rechner laufen im Browser, ohne Anmeldung.
+> Kostenlose Online-Rechner für den Alltag in Deutschland: Fahrtkosten, Pendlerpauschale, Mehrwertsteuer, Prozente, Rabatte, Arbeitszeit, Überstunden, Stundenlohn, Zinseszins, Kredit, Alter, Abfindung und Lauf-Pace. Alle Rechner laufen im Browser, ohne Anmeldung.
 
 ## Rechner
 
@@ -14,6 +14,8 @@
 - [Minuten in Dezimal](https://flottrechner.de/minuten-in-dezimal/): Stunden und Minuten in Dezimalstunden und Industrieminuten umrechnen
 - [Stundenlohnrechner](https://flottrechner.de/stundenlohnrechner/): Monatsgehalt in Stundenlohn umrechnen, Vergleich mit Mindestlohn
 - [Pendlerpauschale-Rechner](https://flottrechner.de/pendlerpauschale-rechner/): Entfernungspauschale 2026 (0,38 € ab km 1), Homeoffice-Pauschale, Steuerersparnis
+- [Zinseszinsrechner](https://flottrechner.de/zinseszinsrechner/): Endkapital mit Zins, Zinseszins, Sparrate und Inflation
+- [Kreditrechner](https://flottrechner.de/kreditrechner/): Monatsrate, Zinskosten, effektiver Jahreszins und Tilgungsplan
 - [Altersrechner](https://flottrechner.de/altersrechner/): Alter auf den Tag genau, Tage bis zum Geburtstag, Altersunterschied
 - [Abfindungsrechner](https://flottrechner.de/abfindungsrechner/): Abfindung nach Faustformel (0,5 Monatsgehälter pro Jahr)
 - [Über uns](https://flottrechner.de/ueber-uns/): Betreiber, Methode und Quellen

@@ -6,7 +6,7 @@ BRAND = "flottrechner"
 
 PAGES = {
     "": ("Online-Rechner für den Alltag – kostenlos | flottrechner",
-         "Kostenlose Online-Rechner für den Alltag: Spritkosten, Pace, Mehrwertsteuer, Prozent, Rabatt, Arbeitszeit, Überstunden, Pendlerpauschale und mehr. Sofort ein Ergebnis, ohne Anmeldung.",
+         "Kostenlose Online-Rechner für den Alltag: Spritkosten, Pace, Mehrwertsteuer, Prozent, Rabatt, Arbeitszeit, Überstunden, Pendlerpauschale, Zinseszins, Kredit und mehr. Sofort ein Ergebnis, ohne Anmeldung.",
          None, None),
     "spritkostenrechner": ("Spritkostenrechner – Fahrtkosten & Kosten pro Person",
          "Spritkosten für jede Fahrt sofort berechnen: Strecke, Verbrauch und Literpreis eingeben – mit Hin- und Rückfahrt und Aufteilung auf mehrere Personen.",
@@ -44,6 +44,12 @@ PAGES = {
     "ueberstundenrechner": ("Überstundenrechner: Überstunden & Vergütung berechnen",
          "Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.",
          "Überstundenrechner", "BusinessApplication"),
+    "zinseszinsrechner": ("Zinseszinsrechner mit Sparrate & Inflation",
+         "Zinseszins berechnen: Startkapital, monatliche Sparrate, Zinssatz und Laufzeit eingeben – mit jährlicher oder monatlicher Verzinsung, Inflation und Tabelle.",
+         "Zinseszinsrechner", "FinanceApplication"),
+    "kreditrechner": ("Kreditrechner: Monatsrate, Zinsen & Tilgungsplan",
+         "Kredit berechnen: Monatsrate, Zinskosten, effektiven Jahreszins und Tilgungsplan für Ihren Ratenkredit ermitteln – oder die Laufzeit bei fester Rate.",
+         "Kreditrechner", "FinanceApplication"),
 }
 
 def faqs(page):
