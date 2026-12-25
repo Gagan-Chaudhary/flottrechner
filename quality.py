@@ -100,7 +100,7 @@ UEBER = """<!DOCTYPE html>
 <title>Über flottrechner – wer die Rechner pflegt und wie sie geprüft werden</title>
 <meta name="description" content="Wer hinter flottrechner.de steht, wie die Rechner funktionieren, auf welchen Quellen sie beruhen und wie Sie Fehler melden können.">
 <link rel="canonical" href="https://flottrechner.de/ueber-uns/">
-<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>

@@ -95,7 +95,7 @@ def process(slug, title, desc, name, cat):
 <!-- seo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b6e4f">
-<link rel="icon" href="{pre}favicon.ico" sizes="48x48">
+<link rel="icon" href="{pre}favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="{pre}icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -118,7 +118,7 @@ def legal():
     for slug in ("impressum", "datenschutz"):
         p = f"{slug}/index.html"; page = open(p).read()
         if 'rel="icon"' not in page:
-            page = page.replace('<link rel="stylesheet"', '<link rel="icon" href="../favicon.ico" sizes="48x48">\n<link rel="stylesheet"', 1)
+            page = page.replace('<link rel="stylesheet"', '<link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48">\n<link rel="stylesheet"', 1)
         open(p, "w").write(page)
 
 def notfound():
