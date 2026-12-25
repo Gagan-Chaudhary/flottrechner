@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbeitszeitrechner: Arbeitsstunden mit Pause berechnen</title>
+<meta name="description" content="Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.">
+<link rel="canonical" href="https://flottrechner.de/arbeitszeitrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Arbeitszeitrechner: Arbeitsstunden mit Pause berechnen">
+<meta property="og:description" content="Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.">
+<meta property="og:url" content="https://flottrechner.de/arbeitszeitrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Arbeitszeitrechner", "item": "https://flottrechner.de/arbeitszeitrechner/"}]}, {"@type": "WebApplication", "name": "Arbeitszeitrechner", "url": "https://flottrechner.de/arbeitszeitrechner/", "description": "Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.", "applicationCategory": "BusinessApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zählt die Pause zur Arbeitszeit?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gesetzliche Ruhepausen sind keine Arbeitszeit und werden in der Regel nicht bezahlt. Der Rechner zieht die Pause deshalb von der Anwesenheitszeit ab."}}, {"@type": "Question", "name": "Wie rechne ich Minuten in Dezimalstunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die Minuten durch 60. 45 Minuten sind 45 ÷ 60 = 0,75 Stunden."}}, {"@type": "Question", "name": "Was gilt bei Nachtschichten?", "acceptedAnswer": {"@type": "Answer", "text": "Liegt das Ende vor dem Beginn, geht der Rechner davon aus, dass die Schicht über Mitternacht geht, und rechnet 24 Stunden hinzu."}}, {"@type": "Question", "name": "Muss mein Arbeitgeber die Arbeitszeit erfassen?", "acceptedAnswer": {"@type": "Answer", "text": "Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Arbeitszeitrechner</span></nav>
+    <h1>Arbeitszeitrechner</h1>
+  <p class="lead">Berechnen Sie Ihre Arbeitszeit aus Beginn, Ende und Pause – mit Hinweis auf die gesetzlichen Pausen und optional Ihrem Verdienst.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="beginn">Arbeitsbeginn</label><input id="beginn" type="time" value="08:00"></div>
+      <div><label for="ende">Arbeitsende</label><input id="ende" type="time" value="16:45"></div>
+      <div><label for="pause">Pause</label><div class="unit"><input id="pause" type="text" inputmode="numeric" value="45"><em>Min.</em></div></div>
+      <div><label for="lohn">Stundenlohn <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 15,50"><em>€</em></div></div>
+      <div><label for="tage">Arbeitstage pro Woche</label><input id="tage" type="number" min="1" max="7" step="1" value="5"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Als Dezimalzahl</dt><dd id="r-dez">–</dd></div>
+        <div><dt>Anwesenheit inkl. Pause</dt><dd id="r-anw">–</dd></div>
+        <div><dt>Pro Woche</dt><dd id="r-woche">–</dd></div>
+        <div><dt>Verdienst pro Tag</dt><dd id="r-lohn">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/arbeitszeitrechner/" target="_blank" rel="noopener">Arbeitszeitrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Arbeitszeitrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/arbeitszeitrechner/?embed=1&quot; title=&quot;Arbeitszeitrechner&quot; width=&quot;100%&quot; height=&quot;660&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Arbeitszeitrechner von &lt;a href=&quot;https://flottrechner.de/arbeitszeitrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Arbeitszeit = Ende − Beginn − Pause. Endet die Schicht nach Mitternacht, rechnet der Rechner automatisch über den Tageswechsel. Für die Lohnabrechnung werden Minuten oft als Dezimalzahl angegeben: 7 Stunden 30 Minuten sind 7,5 Stunden.</p>
+
+  <h2>Pflichtpausen nach dem Arbeitszeitgesetz</h2>
+  <table>
+    <thead><tr><th>Arbeitszeit am Tag</th><th>Mindestpause</th></tr></thead>
+    <tbody>
+      <tr><td>bis 6 Stunden</td><td>keine</td></tr>
+      <tr><td>mehr als 6 bis 9 Stunden</td><td>30 Minuten</td></tr>
+      <tr><td>mehr als 9 Stunden</td><td>45 Minuten</td></tr>
+    </tbody>
+  </table>
+  <p>Die Pause darf in Abschnitte von mindestens 15 Minuten aufgeteilt werden (§ 4 ArbZG). Werktäglich sind in der Regel höchstens 8, ausnahmsweise 10 Stunden erlaubt (§ 3 ArbZG).</p>
+
+  <h2>Minuten in Dezimalstunden</h2>
+  <table>
+    <thead><tr><th>Minuten</th><th>Dezimal</th><th>Minuten</th><th>Dezimal</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td>0,08</td><td>35</td><td>0,58</td></tr>
+      <tr><td>10</td><td>0,17</td><td>40</td><td>0,67</td></tr>
+      <tr><td>15</td><td>0,25</td><td>45</td><td>0,75</td></tr>
+      <tr><td>20</td><td>0,33</td><td>50</td><td>0,83</td></tr>
+      <tr><td>25</td><td>0,42</td><td>55</td><td>0,92</td></tr>
+      <tr><td>30</td><td>0,50</td><td>60</td><td>1,00</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Zählt die Pause zur Arbeitszeit?</summary>
+      <p>Nein. Gesetzliche Ruhepausen sind keine Arbeitszeit und werden in der Regel nicht bezahlt. Der Rechner zieht die Pause deshalb von der Anwesenheitszeit ab.</p></details>
+    <details><summary>Wie rechne ich Minuten in Dezimalstunden um?</summary>
+      <p>Teilen Sie die Minuten durch 60. 45 Minuten sind 45 ÷ 60 = 0,75 Stunden.</p></details>
+    <details><summary>Was gilt bei Nachtschichten?</summary>
+      <p>Liegt das Ende vor dem Beginn, geht der Rechner davon aus, dass die Schicht über Mitternacht geht, und rechnet 24 Stunden hinzu.</p></details>
+    <details><summary>Muss mein Arbeitgeber die Arbeitszeit erfassen?</summary>
+      <p>Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag.</p></details>
+  </div>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../stundenlohnrechner/">Stundenlohnrechner</a><a href="../abfindungsrechner/">Abfindungsrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  function min(t){ const [h,m] = String(t).split(':').map(Number); return (Number.isFinite(h) && Number.isFinite(m)) ? h*60+m : NaN; }
+  const hm = x => Math.floor(x/60) + ' Std. ' + String(Math.round(x%60)).padStart(2,'0') + ' Min.';
+  function calc(){
+    const b = min(FR.$('beginn').value), e = min(FR.$('ende').value);
+    const p = FR.num(FR.$('pause').value) || 0, lohn = FR.num(FR.$('lohn').value);
+    const tage = Math.min(7, Math.max(1, Math.round(FR.num(FR.$('tage').value) || 5)));
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-dez','r-anw','r-woche','r-lohn'];
+    if (!Number.isFinite(b) || !Number.isFinite(e)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Beginn und Ende eingeben.'; return; }
+    let anw = e - b; if (anw <= 0) anw += 1440;
+    const arbeit = anw - p;
+    if (arbeit <= 0) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Die Pause ist länger als die Anwesenheit.'; return; }
+    FR.$('r-main').innerHTML = hm(arbeit) + ' <small>Arbeitszeit</small>';
+    FR.$('r-dez').textContent = FR.fmt(arbeit/60) + ' Std.';
+    FR.$('r-anw').textContent = hm(anw);
+    FR.$('r-woche').textContent = FR.fmt(arbeit*tage/60) + ' Std.';
+    FR.$('r-lohn').textContent = lohn > 0 ? FR.eur(arbeit/60*lohn) : '–';
+    const pflicht = arbeit > 540 ? 45 : arbeit > 360 ? 30 : 0;
+    if (p < pflicht) err.textContent = `Hinweis: Bei dieser Arbeitszeit schreibt das Arbeitszeitgesetz mindestens ${pflicht} Minuten Pause vor.`;
+    else if (arbeit > 600) err.textContent = 'Hinweis: Mehr als 10 Stunden Arbeit am Tag sind nach dem Arbeitszeitgesetz in der Regel nicht erlaubt.';
+  }
+  FR.live(['beginn','ende','pause','lohn','tage'], calc);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abfindungsrechner: Abfindung nach Faustformel berechnen</title>
+<meta name="description" content="Abfindung berechnen: Monatsgehalt und Beschäftigungsjahre eingeben und die Abfindung nach der Faustformel (0,5 Gehälter pro Jahr) sehen.">
+<link rel="canonical" href="https://flottrechner.de/abfindungsrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Abfindungsrechner: Abfindung nach Faustformel berechnen">
+<meta property="og:description" content="Abfindung berechnen: Monatsgehalt und Beschäftigungsjahre eingeben und die Abfindung nach der Faustformel (0,5 Gehälter pro Jahr) sehen.">
+<meta property="og:url" content="https://flottrechner.de/abfindungsrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Abfindungsrechner", "item": "https://flottrechner.de/abfindungsrechner/"}]}, {"@type": "WebApplication", "name": "Abfindungsrechner", "url": "https://flottrechner.de/abfindungsrechner/", "description": "Abfindung berechnen: Monatsgehalt und Beschäftigungsjahre eingeben und die Abfindung nach der Faustformel (0,5 Gehälter pro Jahr) sehen.", "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Habe ich Anspruch auf eine Abfindung?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel nicht. Ein Anspruch besteht etwa, wenn der Arbeitgeber sie bei einer betriebsbedingten Kündigung nach § 1a KSchG anbietet, oder wenn sie in einem Sozialplan oder Vergleich vereinbart wird."}}, {"@type": "Question", "name": "Muss ich eine Abfindung versteuern?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, Abfindungen sind einkommensteuerpflichtig. Unter Umständen gilt die Fünftelregelung, die die Steuerlast mindert. Seit 2025 wird sie nicht mehr vom Arbeitgeber, sondern erst über die Steuererklärung berücksichtigt."}}, {"@type": "Question", "name": "Fallen auf die Abfindung Sozialabgaben an?", "acceptedAnswer": {"@type": "Answer", "text": "Eine echte Abfindung für den Verlust des Arbeitsplatzes ist in der Regel frei von Sozialversicherungsbeiträgen."}}, {"@type": "Question", "name": "Welches Monatsgehalt zählt?", "acceptedAnswer": {"@type": "Answer", "text": "Üblich ist das letzte Bruttomonatsgehalt. Oft werden Sonderzahlungen anteilig eingerechnet, etwa ein Zwölftel des Weihnachtsgelds."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Abfindungsrechner</span></nav>
+    <h1>Abfindungsrechner</h1>
+  <p class="lead">Schätzen Sie die Höhe einer Abfindung nach der gängigen Faustformel: halbes Monatsgehalt pro Beschäftigungsjahr.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="gehalt">Monatsgehalt (brutto)</label><div class="unit"><input id="gehalt" type="text" inputmode="decimal" value="3500"><em>€</em></div></div>
+      <div><label for="jahre">Beschäftigungsjahre</label><div class="unit"><input id="jahre" type="text" inputmode="decimal" value="8"><em>Jahre</em></div></div>
+      <div><label for="faktor">Faktor <span class="hint">(üblich 0,5)</span></label><input id="faktor" type="text" inputmode="decimal" value="0,5"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Bei Faktor 0,25</dt><dd id="r-025">–</dd></div>
+        <div><dt>Bei Faktor 0,5</dt><dd id="r-05">–</dd></div>
+        <div><dt>Bei Faktor 1,0</dt><dd id="r-1">–</dd></div>
+        <div><dt>Bei Faktor 1,5</dt><dd id="r-15">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/abfindungsrechner/" target="_blank" rel="noopener">Abfindungsrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Abfindungsrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/abfindungsrechner/?embed=1&quot; title=&quot;Abfindungsrechner&quot; width=&quot;100%&quot; height=&quot;590&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Abfindungsrechner von &lt;a href=&quot;https://flottrechner.de/abfindungsrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Abfindung = Monatsgehalt × Beschäftigungsjahre × Faktor. Der Faktor 0,5 entspricht der Regelabfindung nach § 1a Kündigungsschutzgesetz. Dort wird ein Zeitraum von mehr als sechs Monaten auf ein volles Jahr aufgerundet. Beispiel: 3.500 € × 8 Jahre × 0,5 = 14.000 €.</p>
+
+  <h2>Wovon der Faktor abhängt</h2>
+  <table>
+    <thead><tr><th>Situation</th><th>Typischer Faktor</th></tr></thead>
+    <tbody>
+      <tr><td>Kündigung wahrscheinlich wirksam, schwache Verhandlungsposition</td><td>0,25 bis 0,5</td></tr>
+      <tr><td>Übliche Einigung vor dem Arbeitsgericht</td><td>0,5</td></tr>
+      <tr><td>Kündigung angreifbar, langer Kündigungsschutz, Sonderkündigungsschutz</td><td>1,0 bis 1,5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Einen gesetzlichen Anspruch auf eine Abfindung gibt es nur in Sonderfällen. Die Höhe ist Verhandlungssache. Dieser Rechner ersetzt keine Rechtsberatung.</p>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Habe ich Anspruch auf eine Abfindung?</summary>
+      <p>In der Regel nicht. Ein Anspruch besteht etwa, wenn der Arbeitgeber sie bei einer betriebsbedingten Kündigung nach § 1a KSchG anbietet, oder wenn sie in einem Sozialplan oder Vergleich vereinbart wird.</p></details>
+    <details><summary>Muss ich eine Abfindung versteuern?</summary>
+      <p>Ja, Abfindungen sind einkommensteuerpflichtig. Unter Umständen gilt die Fünftelregelung, die die Steuerlast mindert. Seit 2025 wird sie nicht mehr vom Arbeitgeber, sondern erst über die Steuererklärung berücksichtigt.</p></details>
+    <details><summary>Fallen auf die Abfindung Sozialabgaben an?</summary>
+      <p>Eine echte Abfindung für den Verlust des Arbeitsplatzes ist in der Regel frei von Sozialversicherungsbeiträgen.</p></details>
+    <details><summary>Welches Monatsgehalt zählt?</summary>
+      <p>Üblich ist das letzte Bruttomonatsgehalt. Oft werden Sonderzahlungen anteilig eingerechnet, etwa ein Zwölftel des Weihnachtsgelds.</p></details>
+  </div>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../stundenlohnrechner/">Stundenlohnrechner</a><a href="../arbeitszeitrechner/">Arbeitszeitrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  function calc(){
+    const g = FR.num(FR.$('gehalt').value), j = FR.num(FR.$('jahre').value), f = FR.num(FR.$('faktor').value);
+    const err = FR.$('err'); err.textContent = '';
+    if (!(g > 0) || !(j > 0) || !(f > 0)) { ['r-main','r-025','r-05','r-1','r-15'].forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Gehalt, Jahre und Faktor als positive Zahlen eingeben.'; return; }
+    const a = x => FR.eur(g * j * x);
+    FR.$('r-main').innerHTML = a(f) + ' <small>brutto</small>';
+    FR.$('r-025').textContent = a(0.25); FR.$('r-05').textContent = a(0.5); FR.$('r-1').textContent = a(1); FR.$('r-15').textContent = a(1.5);
+  }
+  FR.live(['gehalt','jahre','faktor'], calc);
+})();
+</script>
+</body>
+</html>

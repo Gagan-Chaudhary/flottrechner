@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehrwertsteuerrechner (MwSt-Rechner): 19 % &amp; 7 %</title>
+<meta name="description" content="MwSt berechnen: Netto in Brutto umrechnen oder die Mehrwertsteuer aus dem Bruttobetrag herausrechnen – mit 19 %, 7 % oder eigenem Steuersatz.">
+<link rel="canonical" href="https://flottrechner.de/mehrwertsteuerrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Mehrwertsteuerrechner (MwSt-Rechner): 19 % &amp; 7 %">
+<meta property="og:description" content="MwSt berechnen: Netto in Brutto umrechnen oder die Mehrwertsteuer aus dem Bruttobetrag herausrechnen – mit 19 %, 7 % oder eigenem Steuersatz.">
+<meta property="og:url" content="https://flottrechner.de/mehrwertsteuerrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Mehrwertsteuerrechner", "item": "https://flottrechner.de/mehrwertsteuerrechner/"}]}, {"@type": "WebApplication", "name": "Mehrwertsteuerrechner", "url": "https://flottrechner.de/mehrwertsteuerrechner/", "description": "MwSt berechnen: Netto in Brutto umrechnen oder die Mehrwertsteuer aus dem Bruttobetrag herausrechnen – mit 19 %, 7 % oder eigenem Steuersatz.", "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Unterschied zwischen Mehrwertsteuer und Umsatzsteuer?", "acceptedAnswer": {"@type": "Answer", "text": "Im Alltag meinen beide Begriffe dasselbe. Im Steuerrecht heißt die Steuer Umsatzsteuer; „Mehrwertsteuer“ ist die übliche Bezeichnung auf Kassenbons und Rechnungen."}}, {"@type": "Question", "name": "Wie rechne ich die Mehrwertsteuer aus einem Bruttobetrag heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie den Bruttobetrag durch 1,19 (bei 19 %) oder 1,07 (bei 7 %). Das Ergebnis ist der Nettobetrag; die Differenz zum Brutto ist die enthaltene Mehrwertsteuer."}}, {"@type": "Question", "name": "Warum sind 19 % von brutto nicht die enthaltene Mehrwertsteuer?", "acceptedAnswer": {"@type": "Answer", "text": "Weil sich die 19 % auf den Nettobetrag beziehen. In 119 € stecken 19 € Steuer, das sind nur rund 15,97 % des Bruttobetrags."}}, {"@type": "Question", "name": "Welcher Steuersatz gilt seit 2026 im Restaurant?", "acceptedAnswer": {"@type": "Answer", "text": "Für Speisen gilt seit dem 1. Januar 2026 dauerhaft der ermäßigte Satz von 7 %, egal ob vor Ort gegessen oder mitgenommen. Getränke bleiben bei 19 %."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Mehrwertsteuerrechner</span></nav>
+    <h1>Mehrwertsteuerrechner</h1>
+  <p class="lead">Rechnen Sie Netto in Brutto um oder ziehen Sie die Mehrwertsteuer aus einem Bruttobetrag heraus – mit 19 % oder 7 %.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Richtung">
+      <button type="button" id="m-netto" aria-pressed="true">Netto → Brutto</button>
+      <button type="button" id="m-brutto" aria-pressed="false">Brutto → Netto</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="betrag" id="l-betrag">Nettobetrag</label>
+        <div class="unit"><input id="betrag" type="text" inputmode="decimal" value="100"><em>€</em></div>
+      </div>
+      <div>
+        <label for="satz">Steuersatz</label>
+        <select id="satz">
+          <option value="19">19 % (Regelsatz)</option>
+          <option value="7">7 % (ermäßigt)</option>
+          <option value="custom">anderer Satz</option>
+        </select>
+      </div>
+      <div id="f-eigen" hidden>
+        <label for="eigen">Eigener Steuersatz</label>
+        <div class="unit"><input id="eigen" type="text" inputmode="decimal" value="16"><em>%</em></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Nettobetrag</dt><dd id="r-netto">–</dd></div>
+        <div><dt>Mehrwertsteuer</dt><dd id="r-mwst">–</dd></div>
+        <div><dt>Bruttobetrag</dt><dd id="r-brutto">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/mehrwertsteuerrechner/" target="_blank" rel="noopener">Mehrwertsteuerrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Mehrwertsteuerrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/mehrwertsteuerrechner/?embed=1&quot; title=&quot;Mehrwertsteuerrechner&quot; width=&quot;100%&quot; height=&quot;500&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Mehrwertsteuerrechner von &lt;a href=&quot;https://flottrechner.de/mehrwertsteuerrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Brutto = Netto × (1 + Steuersatz). Netto = Brutto ÷ (1 + Steuersatz). Die enthaltene Mehrwertsteuer ist die Differenz. Beispiel: 100 € netto plus 19 % ergeben 119 € brutto; in 119 € brutto stecken 19 € Mehrwertsteuer.</p>
+
+  <h2>Welcher Steuersatz gilt?</h2>
+  <table>
+    <thead><tr><th>Beispiele</th><th>Satz</th></tr></thead>
+    <tbody>
+      <tr><td>Die meisten Waren und Dienstleistungen, Getränke im Restaurant</td><td>19 %</td></tr>
+      <tr><td>Viele Lebensmittel, Bücher und Zeitungen, Speisen im Restaurant (dauerhaft seit 1. Januar 2026)</td><td>7 %</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Beispielbeträge</h2>
+  <table>
+    <thead><tr><th>Netto</th><th>+ 19 %</th><th>Brutto (19 %)</th><th>+ 7 %</th><th>Brutto (7 %)</th></tr></thead>
+    <tbody id="tabelle"></tbody>
+  </table>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Was ist der Unterschied zwischen Mehrwertsteuer und Umsatzsteuer?</summary>
+      <p>Im Alltag meinen beide Begriffe dasselbe. Im Steuerrecht heißt die Steuer Umsatzsteuer; „Mehrwertsteuer“ ist die übliche Bezeichnung auf Kassenbons und Rechnungen.</p></details>
+    <details><summary>Wie rechne ich die Mehrwertsteuer aus einem Bruttobetrag heraus?</summary>
+      <p>Teilen Sie den Bruttobetrag durch 1,19 (bei 19 %) oder 1,07 (bei 7 %). Das Ergebnis ist der Nettobetrag; die Differenz zum Brutto ist die enthaltene Mehrwertsteuer.</p></details>
+    <details><summary>Warum sind 19 % von brutto nicht die enthaltene Mehrwertsteuer?</summary>
+      <p>Weil sich die 19 % auf den Nettobetrag beziehen. In 119 € stecken 19 € Steuer, das sind nur rund 15,97 % des Bruttobetrags.</p></details>
+    <details><summary>Welcher Steuersatz gilt seit 2026 im Restaurant?</summary>
+      <p>Für Speisen gilt seit dem 1. Januar 2026 dauerhaft der ermäßigte Satz von 7 %, egal ob vor Ort gegessen oder mitgenommen. Getränke bleiben bei 19 %.</p></details>
+  </div>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../prozentrechner/">Prozentrechner</a><a href="../stundenlohnrechner/">Stundenlohnrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  let modus = 'netto';
+  function satz(){
+    const s = FR.$('satz').value;
+    FR.$('f-eigen').hidden = s !== 'custom';
+    return s === 'custom' ? FR.num(FR.$('eigen').value) : Number(s);
+  }
+  function setModus(m){
+    modus = m;
+    FR.$('m-netto').setAttribute('aria-pressed', m === 'netto');
+    FR.$('m-brutto').setAttribute('aria-pressed', m === 'brutto');
+    FR.$('l-betrag').textContent = m === 'netto' ? 'Nettobetrag' : 'Bruttobetrag';
+    calc();
+  }
+  function calc(){
+    const b = FR.num(FR.$('betrag').value), s = satz();
+    const err = FR.$('err'); err.textContent = '';
+    if (!(b >= 0) || !(s >= 0)) {
+      ['r-main','r-netto','r-mwst','r-brutto'].forEach(id => FR.$(id).textContent = '–');
+      err.textContent = 'Bitte einen Betrag und einen Steuersatz eingeben.'; return;
+    }
+    const netto = modus === 'netto' ? b : b / (1 + s/100);
+    const brutto = modus === 'netto' ? b * (1 + s/100) : b;
+    const mwst = brutto - netto;
+    FR.$('r-main').innerHTML = (modus === 'netto' ? FR.eur(brutto) + ' <small>brutto</small>' : FR.eur(netto) + ' <small>netto</small>');
+    FR.$('r-netto').textContent = FR.eur(netto);
+    FR.$('r-mwst').textContent = FR.eur(mwst) + ' (' + FR.fmt(s, s % 1 ? 1 : 0) + ' %)';
+    FR.$('r-brutto').textContent = FR.eur(brutto);
+  }
+  FR.$('m-netto').onclick = () => setModus('netto');
+  FR.$('m-brutto').onclick = () => setModus('brutto');
+  FR.live(['betrag','satz','eigen'], calc);
+  FR.$('tabelle').innerHTML = [10,50,100,250,500,1000].map(n =>
+    `<tr><td>${FR.eur(n)}</td><td>${FR.eur(n*0.19)}</td><td>${FR.eur(n*1.19)}</td><td>${FR.eur(n*0.07)}</td><td>${FR.eur(n*1.07)}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

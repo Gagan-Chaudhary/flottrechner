@@ -1,0 +1,20 @@
+# flottrechner.de
+
+> Kostenlose Online-Rechner für den Alltag in Deutschland: Fahrtkosten, Mehrwertsteuer, Prozente, Arbeitszeit, Stundenlohn, Alter, Abfindung und Lauf-Pace. Alle Rechner laufen im Browser, ohne Anmeldung.
+
+## Rechner
+
+- [Spritkostenrechner](https://flottrechner.de/spritkostenrechner/): Fahrtkosten und Kosten pro Person aus Strecke, Verbrauch und Spritpreis
+- [Mehrwertsteuerrechner](https://flottrechner.de/mehrwertsteuerrechner/): Brutto, Netto und MwSt mit 19 % und 7 %
+- [Prozentrechner](https://flottrechner.de/prozentrechner/): Prozentwert, Prozentsatz und Veränderung mit Rechenweg
+- [Arbeitszeitrechner](https://flottrechner.de/arbeitszeitrechner/): Arbeitsstunden mit Pausen nach Arbeitszeitgesetz
+- [Stundenlohnrechner](https://flottrechner.de/stundenlohnrechner/): Monatsgehalt in Stundenlohn umrechnen, Vergleich mit Mindestlohn
+- [Altersrechner](https://flottrechner.de/altersrechner/): Alter auf den Tag genau und Tage bis zum nächsten Geburtstag
+- [Abfindungsrechner](https://flottrechner.de/abfindungsrechner/): Abfindung nach Faustformel (0,5 Monatsgehälter pro Jahr)
+- [Pace-Rechner](https://flottrechner.de/pace-rechner/): Pace, Tempo und Zielzeit für Läufer
+
+## Hinweise
+
+- Alle Ergebnisse sind unverbindliche Schätzungen, keine Steuer- oder Rechtsberatung.
+- [Impressum](https://flottrechner.de/impressum/)
+- [Datenschutz](https://flottrechner.de/datenschutz/)

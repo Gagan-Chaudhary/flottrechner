@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prozentrechner: Prozent berechnen mit Rechenweg</title>
+<meta name="description" content="Prozentrechner mit Rechenweg: Prozentwert, Prozentsatz, Grundwert und prozentuale Veränderung sofort berechnen – kostenlos und ohne Anmeldung.">
+<link rel="canonical" href="https://flottrechner.de/prozentrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Prozentrechner: Prozent berechnen mit Rechenweg">
+<meta property="og:description" content="Prozentrechner mit Rechenweg: Prozentwert, Prozentsatz, Grundwert und prozentuale Veränderung sofort berechnen – kostenlos und ohne Anmeldung.">
+<meta property="og:url" content="https://flottrechner.de/prozentrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Prozentrechner", "item": "https://flottrechner.de/prozentrechner/"}]}, {"@type": "WebApplication", "name": "Prozentrechner", "url": "https://flottrechner.de/prozentrechner/", "description": "Prozentrechner mit Rechenweg: Prozentwert, Prozentsatz, Grundwert und prozentuale Veränderung sofort berechnen – kostenlos und ohne Anmeldung.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich Prozent im Kopf?", "acceptedAnswer": {"@type": "Answer", "text": "10 % sind ein Zehntel, 1 % ist ein Hundertstel. 15 % von 200: 10 % sind 20, 5 % sind 10, zusammen 30."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "acceptedAnswer": {"@type": "Answer", "text": "Steigt ein Zinssatz von 2 % auf 3 %, ist er um einen Prozentpunkt gestiegen, aber um 50 Prozent. Prozentpunkte beschreiben den Abstand zweier Prozentsätze."}}, {"@type": "Question", "name": "Warum gleichen sich +20 % und −20 % nicht aus?", "acceptedAnswer": {"@type": "Answer", "text": "Weil sich die Prozente auf unterschiedliche Grundwerte beziehen: 100 plus 20 % ergibt 120, davon 20 % weniger sind 96."}}, {"@type": "Question", "name": "Wie berechne ich einen Rabatt?", "acceptedAnswer": {"@type": "Answer", "text": "Wählen Sie „x % von y“: Prozentsatz = Rabatt, Grundwert = Preis. Das Ergebnis ist die Ersparnis; der neue Preis wird zusätzlich angezeigt."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Prozentrechner</span></nav>
+    <h1>Prozentrechner</h1>
+  <p class="lead">Berechnen Sie Prozentwert, Prozentsatz, Grundwert oder die prozentuale Veränderung zwischen zwei Zahlen.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" data-m="wert" aria-pressed="true">x % von y</button>
+      <button type="button" data-m="satz" aria-pressed="false">x ist wie viel % von y</button>
+      <button type="button" data-m="grund" aria-pressed="false">x ist y % von ?</button>
+      <button type="button" data-m="diff" aria-pressed="false">Veränderung in %</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="a" id="la">Prozentsatz</label>
+        <div class="unit"><input id="a" type="text" inputmode="decimal" value="15"><em id="ua">%</em></div>
+      </div>
+      <div>
+        <label for="b" id="lb">Grundwert</label>
+        <div class="unit"><input id="b" type="text" inputmode="decimal" value="200"><em id="ub"></em></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl><div><dt>Rechenweg</dt><dd id="r-weg">–</dd></div></dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/prozentrechner/" target="_blank" rel="noopener">Prozentrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Prozentrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/prozentrechner/?embed=1&quot; title=&quot;Prozentrechner&quot; width=&quot;100%&quot; height=&quot;540&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Prozentrechner von &lt;a href=&quot;https://flottrechner.de/prozentrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>Die drei Grundformeln</h2>
+  <table>
+    <thead><tr><th>Gesucht</th><th>Formel</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td>Prozentwert</td><td>Grundwert × Prozentsatz ÷ 100</td><td>15 % von 200 = 30</td></tr>
+      <tr><td>Prozentsatz</td><td>Prozentwert ÷ Grundwert × 100</td><td>30 von 200 = 15 %</td></tr>
+      <tr><td>Grundwert</td><td>Prozentwert ÷ Prozentsatz × 100</td><td>30 sind 15 % von 200</td></tr>
+      <tr><td>Veränderung</td><td>(Neu − Alt) ÷ Alt × 100</td><td>von 80 auf 100 = +25 %</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie rechne ich Prozent im Kopf?</summary>
+      <p>10 % sind ein Zehntel, 1 % ist ein Hundertstel. 15 % von 200: 10 % sind 20, 5 % sind 10, zusammen 30.</p></details>
+    <details><summary>Was ist der Unterschied zwischen Prozent und Prozentpunkten?</summary>
+      <p>Steigt ein Zinssatz von 2 % auf 3 %, ist er um einen Prozentpunkt gestiegen, aber um 50 Prozent. Prozentpunkte beschreiben den Abstand zweier Prozentsätze.</p></details>
+    <details><summary>Warum gleichen sich +20 % und −20 % nicht aus?</summary>
+      <p>Weil sich die Prozente auf unterschiedliche Grundwerte beziehen: 100 plus 20 % ergibt 120, davon 20 % weniger sind 96.</p></details>
+    <details><summary>Wie berechne ich einen Rabatt?</summary>
+      <p>Wählen Sie „x % von y“: Prozentsatz = Rabatt, Grundwert = Preis. Das Ergebnis ist die Ersparnis; der neue Preis wird zusätzlich angezeigt.</p></details>
+  </div>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../mehrwertsteuerrechner/">Mehrwertsteuerrechner</a><a href="../spritkostenrechner/">Spritkostenrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  let m = 'wert';
+  const L = {
+    wert: ['Prozentsatz','%','Grundwert',''],
+    satz: ['Prozentwert (x)','','Grundwert (y)',''],
+    grund: ['Prozentwert (x)','','Prozentsatz (y)','%'],
+    diff: ['Alter Wert','','Neuer Wert','']
+  };
+  function setM(n){
+    m = n;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    const l = L[m]; FR.$('la').textContent = l[0]; FR.$('ua').textContent = l[1]; FR.$('lb').textContent = l[2]; FR.$('ub').textContent = l[3];
+    calc();
+  }
+  const f = (n) => FR.fmt(n, Math.abs(n) < 100 && n % 1 ? 2 : (n % 1 ? 2 : 0));
+  function calc(){
+    const a = FR.num(FR.$('a').value), b = FR.num(FR.$('b').value);
+    const err = FR.$('err'); err.textContent = '';
+    if (!Number.isFinite(a) || !Number.isFinite(b)) { FR.$('r-main').textContent='–'; FR.$('r-weg').textContent='–'; err.textContent='Bitte zwei Zahlen eingeben.'; return; }
+    let main, weg;
+    if (m === 'wert') { const r = b*a/100; main = f(r); weg = `${f(b)} × ${f(a)} ÷ 100 = ${f(r)} · ${f(b)} + ${f(a)} % = ${f(b+r)} · ${f(b)} − ${f(a)} % = ${f(b-r)}`; }
+    else if (m === 'satz') { if (b === 0) { err.textContent='Der Grundwert darf nicht 0 sein.'; return; } const r = a/b*100; main = f(r)+' %'; weg = `${f(a)} ÷ ${f(b)} × 100 = ${f(r)} %`; }
+    else if (m === 'grund') { if (b === 0) { err.textContent='Der Prozentsatz darf nicht 0 sein.'; return; } const r = a/b*100; main = f(r); weg = `${f(a)} ÷ ${f(b)} × 100 = ${f(r)}`; }
+    else { if (a === 0) { err.textContent='Der alte Wert darf nicht 0 sein.'; return; } const r = (b-a)/Math.abs(a)*100; main = (r > 0 ? '+' : '') + f(r)+' %'; weg = `(${f(b)} − ${f(a)}) ÷ ${f(Math.abs(a))} × 100 = ${f(r)} %`; }
+    FR.$('r-main').textContent = main; FR.$('r-weg').textContent = weg;
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setM(b.dataset.m));
+  FR.live(['a','b'], calc);
+})();
+</script>
+</body>
+</html>

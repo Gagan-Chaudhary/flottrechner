@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altersrechner: Alter auf den Tag genau berechnen</title>
+<meta name="description" content="Alter berechnen: Geburtsdatum eingeben und das genaue Alter in Jahren, Monaten, Tagen und Wochen sehen – plus Tage bis zum nächsten Geburtstag.">
+<link rel="canonical" href="https://flottrechner.de/altersrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Altersrechner: Alter auf den Tag genau berechnen">
+<meta property="og:description" content="Alter berechnen: Geburtsdatum eingeben und das genaue Alter in Jahren, Monaten, Tagen und Wochen sehen – plus Tage bis zum nächsten Geburtstag.">
+<meta property="og:url" content="https://flottrechner.de/altersrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Altersrechner", "item": "https://flottrechner.de/altersrechner/"}]}, {"@type": "WebApplication", "name": "Altersrechner", "url": "https://flottrechner.de/altersrechner/", "description": "Alter berechnen: Geburtsdatum eingeben und das genaue Alter in Jahren, Monaten, Tagen und Wochen sehen – plus Tage bis zum nächsten Geburtstag.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich mein Alter in Tagen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner zählt alle Tage vom Geburtsdatum bis zum Stichtag, einschließlich der Schalttage. Das Ergebnis steht unter „Alter in Tagen“."}}, {"@type": "Question", "name": "Kann ich das Alter zu einem anderen Datum berechnen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Tragen Sie unter „Stichtag“ ein beliebiges Datum ein, zum Beispiel den Tag einer Prüfung oder des Renteneintritts."}}, {"@type": "Question", "name": "Wann hat man am 29. Februar Geburtstag?", "acceptedAnswer": {"@type": "Answer", "text": "In Nicht-Schaltjahren gibt es den 29. Februar nicht. Der Rechner zählt dann den 1. März als Geburtstag."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Altersrechner</span></nav>
+    <h1>Altersrechner</h1>
+  <p class="lead">Berechnen Sie Ihr genaues Alter in Jahren, Monaten und Tagen – und wie lange es noch bis zum nächsten Geburtstag dauert.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="geb">Geburtsdatum</label><input id="geb" type="date" value="1990-05-15"></div>
+      <div><label for="stichtag">Stichtag <span class="hint">(Standard: heute)</span></label><input id="stichtag" type="date"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Alter in Tagen</dt><dd id="r-tage">–</dd></div>
+        <div><dt>Alter in Wochen</dt><dd id="r-wochen">–</dd></div>
+        <div><dt>Nächster Geburtstag</dt><dd id="r-next">–</dd></div>
+        <div><dt>Geboren an einem</dt><dd id="r-wtag">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/altersrechner/" target="_blank" rel="noopener">Altersrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Altersrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/altersrechner/?embed=1&quot; title=&quot;Altersrechner&quot; width=&quot;100%&quot; height=&quot;510&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Altersrechner von &lt;a href=&quot;https://flottrechner.de/altersrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Der Rechner zählt zuerst die vollen Jahre, dann die vollen Monate und zuletzt die restlichen Tage bis zum Stichtag. Schaltjahre werden berücksichtigt. Wer am 29. Februar geboren ist, hat in Nicht-Schaltjahren rechnerisch am 1. März Geburtstag.</p>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie berechne ich mein Alter in Tagen?</summary>
+      <p>Der Rechner zählt alle Tage vom Geburtsdatum bis zum Stichtag, einschließlich der Schalttage. Das Ergebnis steht unter „Alter in Tagen“.</p></details>
+    <details><summary>Kann ich das Alter zu einem anderen Datum berechnen?</summary>
+      <p>Ja. Tragen Sie unter „Stichtag“ ein beliebiges Datum ein, zum Beispiel den Tag einer Prüfung oder des Renteneintritts.</p></details>
+    <details><summary>Wann hat man am 29. Februar Geburtstag?</summary>
+      <p>In Nicht-Schaltjahren gibt es den 29. Februar nicht. Der Rechner zählt dann den 1. März als Geburtstag.</p></details>
+  </div>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../pace-rechner/">Pace-Rechner</a><a href="../arbeitszeitrechner/">Arbeitszeitrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  const WT = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const pad = n => String(n).padStart(2,'0');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  const parse = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m ? new Date(Date.UTC(+m[1], +m[2]-1, +m[3])) : null; };
+  const dim = (y, m) => new Date(Date.UTC(y, m+1, 0)).getUTCDate();
+  FR.$('stichtag').value = iso(new Date());
+  function bday(y, g){ // Geburtstag im Jahr y (29.2. -> 1.3.)
+    const m = g.getUTCMonth(), d = g.getUTCDate();
+    return (m === 1 && d === 29 && dim(y,1) === 28) ? new Date(Date.UTC(y, 2, 1)) : new Date(Date.UTC(y, m, d));
+  }
+  function calc(){
+    const g = parse(FR.$('geb').value), s = parse(FR.$('stichtag').value);
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-tage','r-wochen','r-next','r-wtag'];
+    if (!g || !s) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte ein gültiges Datum eingeben.'; return; }
+    if (s < g) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Der Stichtag liegt vor dem Geburtsdatum.'; return; }
+    let y = s.getUTCFullYear() - g.getUTCFullYear(), mo = s.getUTCMonth() - g.getUTCMonth(), d = s.getUTCDate() - g.getUTCDate();
+    if (d < 0) { mo--; let pm = s.getUTCMonth() - 1, py = s.getUTCFullYear(); if (pm < 0) { pm = 11; py--; } d += dim(py, pm); }
+    if (mo < 0) { y--; mo += 12; }
+    const tage = Math.round((s - g) / 864e5);
+    FR.$('r-main').innerHTML = `${y} <small>Jahre</small> ${mo} <small>Monate</small> ${d} <small>Tage</small>`;
+    FR.$('r-tage').textContent = tage.toLocaleString('de-DE');
+    FR.$('r-wochen').textContent = Math.floor(tage/7).toLocaleString('de-DE') + ' Wochen, ' + (tage%7) + ' Tage';
+    let nb = bday(s.getUTCFullYear(), g); if (nb < s) nb = bday(s.getUTCFullYear()+1, g);
+    const bis = Math.round((nb - s) / 864e5);
+    FR.$('r-next').textContent = bis === 0 ? 'Heute – herzlichen Glückwunsch!' : bis === 1 ? `morgen (${WT[nb.getUTCDay()]})` : `in ${bis} Tagen (${WT[nb.getUTCDay()]})`;
+    FR.$('r-wtag').textContent = WT[g.getUTCDay()];
+  }
+  FR.live(['geb','stichtag'], calc);
+})();
+</script>
+</body>
+</html>

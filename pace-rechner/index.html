@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pace-Rechner: Pace, Tempo &amp; Zielzeit berechnen</title>
+<meta name="description" content="Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.">
+<link rel="canonical" href="https://flottrechner.de/pace-rechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Pace-Rechner: Pace, Tempo &amp; Zielzeit berechnen">
+<meta property="og:description" content="Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.">
+<meta property="og:url" content="https://flottrechner.de/pace-rechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Pace-Rechner", "item": "https://flottrechner.de/pace-rechner/"}]}, {"@type": "WebApplication", "name": "Pace-Rechner", "url": "https://flottrechner.de/pace-rechner/", "description": "Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.", "applicationCategory": "SportsApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was bedeutet Pace beim Laufen?", "acceptedAnswer": {"@type": "Answer", "text": "Die Pace gibt an, wie viele Minuten und Sekunden Sie für einen Kilometer brauchen, zum Beispiel 6:00 min/km. Je kleiner der Wert, desto schneller laufen Sie."}}, {"@type": "Question", "name": "Wie rechne ich km/h in Pace um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie 60 durch die Geschwindigkeit in km/h. 12 km/h ergeben 60 ÷ 12 = 5 Minuten pro Kilometer, also eine Pace von 5:00 min/km."}}, {"@type": "Question", "name": "Wie lang ist ein Halbmarathon genau?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Halbmarathon ist 21,0975 km lang, ein Marathon 42,195 km. Die Schnellwahl-Knöpfe im Rechner setzen diese Strecken automatisch ein."}}, {"@type": "Question", "name": "Kann ich die Pace über die ganze Strecke halten?", "acceptedAnswer": {"@type": "Answer", "text": "Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Pace-Rechner</span></nav>
+    <h1>Pace-Rechner</h1>
+  <p class="lead">Berechnen Sie Ihre Pace (min/km) und Geschwindigkeit aus Strecke und Zeit – oder Ihre Zielzeit aus Wunsch-Pace und Strecke.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" id="m-pace" aria-pressed="true">Pace berechnen</button>
+      <button type="button" id="m-zeit" aria-pressed="false">Zielzeit berechnen</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="strecke">Strecke</label>
+        <div class="unit"><input id="strecke" type="text" inputmode="decimal" value="10"><em>km</em></div>
+        <div class="presets">
+          <button type="button" data-km="5">5 km</button>
+          <button type="button" data-km="10">10 km</button>
+          <button type="button" data-km="21,0975">Halbmarathon</button>
+          <button type="button" data-km="42,195">Marathon</button>
+        </div>
+      </div>
+      <div id="f-zeit">
+        <label for="zeit">Zeit <span class="hint">(h:mm:ss oder mm:ss)</span></label>
+        <input id="zeit" type="text" inputmode="numeric" value="55:00">
+      </div>
+      <div id="f-pace" hidden>
+        <label for="pace">Pace <span class="hint">(mm:ss pro km)</span></label>
+        <input id="pace" type="text" inputmode="numeric" value="5:30">
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Geschwindigkeit</dt><dd id="r-kmh">–</dd></div>
+        <div><dt>Zeit pro 400 m</dt><dd id="r-400">–</dd></div>
+        <div><dt>Halbmarathon bei diesem Tempo</dt><dd id="r-hm">–</dd></div>
+        <div><dt>Marathon bei diesem Tempo</dt><dd id="r-m">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/pace-rechner/" target="_blank" rel="noopener">Pace-Rechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Pace-Rechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/pace-rechner/?embed=1&quot; title=&quot;Pace-Rechner&quot; width=&quot;100%&quot; height=&quot;660&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Pace-Rechner von &lt;a href=&quot;https://flottrechner.de/pace-rechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Pace = Zeit ÷ Strecke. Wer 10 km in 55:00 Minuten läuft, hat eine Pace von 5:30 min/km. Die Geschwindigkeit ist der Kehrwert: 60 ÷ 5,5 = 10,9 km/h.</p>
+
+  <h2>Pace-Tabelle: Zielzeiten für 5 km bis Marathon</h2>
+  <table>
+    <thead><tr><th>Pace</th><th>km/h</th><th>5 km</th><th>10 km</th><th>Halbmarathon</th><th>Marathon</th></tr></thead>
+    <tbody id="tabelle"></tbody>
+  </table>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Was bedeutet Pace beim Laufen?</summary>
+      <p>Die Pace gibt an, wie viele Minuten und Sekunden Sie für einen Kilometer brauchen, zum Beispiel 6:00 min/km. Je kleiner der Wert, desto schneller laufen Sie.</p></details>
+    <details><summary>Wie rechne ich km/h in Pace um?</summary>
+      <p>Teilen Sie 60 durch die Geschwindigkeit in km/h. 12 km/h ergeben 60 ÷ 12 = 5 Minuten pro Kilometer, also eine Pace von 5:00 min/km.</p></details>
+    <details><summary>Wie lang ist ein Halbmarathon genau?</summary>
+      <p>Ein Halbmarathon ist 21,0975 km lang, ein Marathon 42,195 km. Die Schnellwahl-Knöpfe im Rechner setzen diese Strecken automatisch ein.</p></details>
+    <details><summary>Kann ich die Pace über die ganze Strecke halten?</summary>
+      <p>Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein.</p></details>
+  </div>
+
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../spritkostenrechner/">Spritkostenrechner</a><a href="../altersrechner/">Altersrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  let modus = 'pace';
+  const HM = 21.0975, M = 42.195;
+  function setModus(m){
+    modus = m;
+    FR.$('m-pace').setAttribute('aria-pressed', m === 'pace');
+    FR.$('m-zeit').setAttribute('aria-pressed', m === 'zeit');
+    FR.$('f-zeit').hidden = m !== 'pace';
+    FR.$('f-pace').hidden = m !== 'zeit';
+    calc();
+  }
+  function calc(){
+    const km = FR.num(FR.$('strecke').value);
+    const err = FR.$('err'); err.textContent = '';
+    let paceSec;
+    const clear = () => ['r-main','r-kmh','r-400','r-hm','r-m'].forEach(id => FR.$(id).textContent = '–');
+    if (!(km > 0)) { clear(); err.textContent = 'Bitte eine Strecke größer als 0 eingeben.'; return; }
+    if (modus === 'pace') {
+      const t = FR.time(FR.$('zeit').value);
+      if (!(t > 0)) { clear(); err.textContent = 'Bitte die Zeit z. B. als 55:00 oder 1:45:30 eingeben.'; return; }
+      paceSec = t / km;
+      FR.$('r-main').innerHTML = FR.hms(paceSec) + ' <small>min/km</small>';
+    } else {
+      paceSec = FR.time(FR.$('pace').value);
+      if (!(paceSec > 0)) { clear(); err.textContent = 'Bitte die Pace z. B. als 5:30 eingeben.'; return; }
+      FR.$('r-main').innerHTML = FR.hms(paceSec * km) + ' <small>Zielzeit</small>';
+    }
+    FR.$('r-kmh').textContent = FR.fmt(3600 / paceSec, 1) + ' km/h';
+    FR.$('r-400').textContent = FR.hms(paceSec * 0.4) + ' min';
+    FR.$('r-hm').textContent = FR.hms(paceSec * HM);
+    FR.$('r-m').textContent = FR.hms(paceSec * M);
+  }
+  FR.$('m-pace').onclick = () => setModus('pace');
+  FR.$('m-zeit').onclick = () => setModus('zeit');
+  document.querySelectorAll('.presets button').forEach(b => b.onclick = () => { FR.$('strecke').value = b.dataset.km; calc(); });
+  FR.live(['strecke','zeit','pace'], calc);
+
+  const rows = [];
+  for (let s = 240; s <= 420; s += 15) {
+    rows.push(`<tr><td>${FR.hms(s)} min/km</td><td>${FR.fmt(3600/s,1)}</td><td>${FR.hms(s*5)}</td><td>${FR.hms(s*10)}</td><td>${FR.hms(s*HM)}</td><td>${FR.hms(s*M)}</td></tr>`);
+  }
+  FR.$('tabelle').innerHTML = rows.join('');
+})();
+</script>
+</body>
+</html>
