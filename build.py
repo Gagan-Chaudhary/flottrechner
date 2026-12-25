@@ -17,6 +17,8 @@ TOOLS = [  # slug, Name, Kurzbeschreibung
     ("pendlerpauschale-rechner", "Pendlerpauschale-Rechner", "Entfernungspauschale 2026 mit 0,38 € ab km 1"),
     ("zinseszinsrechner", "Zinseszinsrechner", "Sparen mit Zins, Zinseszins und Sparrate"),
     ("kreditrechner", "Kreditrechner", "Monatsrate, Zinskosten und Tilgungsplan"),
+    ("etf-sparplan-rechner", "ETF-Sparplan-Rechner", "Sparplan mit Rendite, Kosten und Steuern"),
+    ("zinsrechner", "Zinsrechner", "Zinsen für Tage, Monate oder Jahre berechnen"),
     ("altersrechner", "Altersrechner", "Alter auf den Tag genau und Altersunterschied"),
     ("abfindungsrechner", "Abfindungsrechner", "Abfindung nach der Faustformel berechnen"),
 ]
@@ -35,8 +37,10 @@ RELATED = {
     "pendlerpauschale-rechner": ["spritkostenrechner", "stundenlohnrechner"],
     "altersrechner": ["pace-rechner", "arbeitszeitrechner"],
     "abfindungsrechner": ["stundenlohnrechner", "ueberstundenrechner"],
-    "zinseszinsrechner": ["kreditrechner", "prozentrechner", "stundenlohnrechner"],
-    "kreditrechner": ["zinseszinsrechner", "prozentrechner", "mehrwertsteuerrechner"],
+    "zinseszinsrechner": ["etf-sparplan-rechner", "zinsrechner", "kreditrechner"],
+    "kreditrechner": ["zinsrechner", "zinseszinsrechner", "prozentrechner"],
+    "etf-sparplan-rechner": ["zinseszinsrechner", "zinsrechner", "prozentrechner"],
+    "zinsrechner": ["zinseszinsrechner", "kreditrechner", "etf-sparplan-rechner"],
 }
 
 def related_html(slug):
@@ -1304,6 +1308,198 @@ def kredit():
     write("kreditrechner",
           "Kreditrechner: Monatsrate, Zinsen & Tilgungsplan – flottrechner.de",
           "Kredit berechnen: Monatsrate, Zinskosten, effektiven Jahreszins und Tilgungsplan für Ihren Ratenkredit ermitteln – oder die Laufzeit bei fester Rate.",
+          body, script)
+
+# ---------- ETF-Sparplan-Rechner ----------
+@page("etf-sparplan-rechner")
+def etf():
+    body = """  <h1>ETF-Sparplan-Rechner</h1>
+  <p class="lead">Berechnen Sie, was aus einem ETF-Sparplan werden kann – mit Sparrate, erwarteter Rendite, Fondskosten (TER), jährlicher Erhöhung und einer Schätzung der Steuer beim Verkauf.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="rate">Monatliche Sparrate</label><div class="unit"><input id="rate" type="text" inputmode="decimal" value="200"><em>€</em></div></div>
+      <div><label for="k0">Einmalbetrag zu Beginn <span class="hint">(optional)</span></label><div class="unit"><input id="k0" type="text" inputmode="decimal" value="0"><em>€</em></div></div>
+      <div><label for="rendite">Erwartete Rendite pro Jahr</label><div class="unit"><input id="rendite" type="text" inputmode="decimal" value="7"><em>%</em></div></div>
+      <div><label for="jahre">Laufzeit</label><div class="unit"><input id="jahre" type="text" inputmode="numeric" value="25"><em>Jahre</em></div></div>
+      <div><label for="ter">Laufende Kosten (TER)</label><div class="unit"><input id="ter" type="text" inputmode="decimal" value="0,2"><em>%</em></div></div>
+      <div><label for="dyn">Sparrate jährlich erhöhen <span class="hint">(optional)</span></label><div class="unit"><input id="dyn" type="text" inputmode="decimal" value="0"><em>%</em></div></div>
+    </div>
+    <label class="check"><input id="steuer" type="checkbox" checked> Steuer beim Verkauf schätzen (Aktien-ETF, ohne Kirchensteuer)</label>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Eingezahlt</dt><dd id="r-ein">–</dd></div>
+        <div><dt>Wertzuwachs</dt><dd id="r-gew">–</dd></div>
+        <div><dt>Steuer beim Verkauf (geschätzt)</dt><dd id="r-st">–</dd></div>
+        <div><dt>Nach Steuern</dt><dd id="r-netto">–</dd></div>
+        <div><dt>Kosten der TER über die Laufzeit</dt><dd id="r-ter">–</dd></div>
+      </dl>
+    </div>
+    <details class="splits"><summary>Entwicklung Jahr für Jahr</summary>
+      <table><thead><tr><th>Jahr</th><th>Sparrate</th><th>Eingezahlt</th><th>Depotwert</th></tr></thead><tbody id="plan"></tbody></table>
+    </details>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Der Rechner geht Monat für Monat vor: Die Sparrate wird zu Monatsbeginn angelegt, danach wächst das ganze Depot um die monatliche Rendite. Die Jahresrendite wird dafür in einen gleichwertigen Monatswert umgerechnet, nachdem die laufenden Kosten (TER) abgezogen wurden. Eine jährliche Erhöhung der Sparrate wird jeweils zum Beginn eines neuen Jahres wirksam.</p>
+  <p>Beispiel: 200 € im Monat über 25 Jahre, 7 % Rendite und 0,2 % TER. Eingezahlt werden 60.000 €, der Depotwert vor Steuern liegt bei rund 152.888 €. Würden Sie alles auf einmal verkaufen, fielen nach dieser Schätzung etwa 16.886 € Steuern an; übrig blieben rund 136.002 €.</p>
+
+  <h2>Rendite ist eine Annahme, kein Versprechen</h2>
+  <p>Anders als beim Sparbuch gibt es beim ETF keinen festen Zins. Die Kurse schwanken, einzelne Jahre können deutlich im Minus liegen, und niemand kennt die Rendite der nächsten Jahrzehnte. Viele Rechnungen verwenden für breit gestreute Aktien-ETFs Annahmen zwischen 5 und 7 % pro Jahr. Rechnen Sie am besten mehrere Szenarien durch, zum Beispiel mit 4 %, 6 % und 8 %, und planen Sie mit dem vorsichtigen Wert. Je länger der Anlagezeitraum, desto eher gleichen sich schwache und starke Jahre aus – eine Garantie ist das nicht.</p>
+
+  <h2>Was die Kosten ausmachen</h2>
+  <p>Die TER (Total Expense Ratio) sind die laufenden Kosten eines Fonds pro Jahr. Sie werden laufend aus dem Fondsvermögen entnommen und wirken deshalb wie eine geringere Rendite. Über lange Zeit summiert sich das: Im Beispiel oben kosten 0,2 % TER rund 4.600 € Endvermögen, ein Fonds mit 1,0 % Kosten schon über 21.000 €. Der Rechner zeigt diesen Unterschied unter „Kosten der TER über die Laufzeit“. Hinzu kommen je nach Depot Gebühren für die Sparplanausführung, die hier nicht berücksichtigt sind.</p>
+
+  <h2>Wie ETF-Gewinne besteuert werden</h2>
+  <ul>
+    <li><strong>Abgeltungsteuer:</strong> Auf Kapitalerträge fallen 25 % Steuer plus 5,5 % Solidaritätszuschlag darauf an, zusammen 26,375 %, gegebenenfalls zuzüglich Kirchensteuer.</li>
+    <li><strong>Teilfreistellung:</strong> Bei Aktien-ETFs, die überwiegend in Aktien investieren, bleiben 30 % der Erträge steuerfrei (§ 20 Investmentsteuergesetz). Der Rechner setzt diese 30 % an.</li>
+    <li><strong>Sparer-Pauschbetrag:</strong> Kapitalerträge bis 1.000 € im Jahr (Paare 2.000 €) sind steuerfrei. Der Rechner zieht den Betrag einmal im Verkaufsjahr ab.</li>
+    <li><strong>Vorabpauschale:</strong> Bei thesaurierenden ETFs wird jedes Jahr ein Teil der Wertsteigerung vorab besteuert. Grundlage ist der Basiszins, der für 2026 bei 3,20 % liegt. Diese Steuer wird beim Verkauf angerechnet, sodass sich die Gesamtsteuer kaum ändert – sie wird nur früher fällig. Der Rechner fasst alles vereinfacht zum Verkaufszeitpunkt zusammen.</li>
+  </ul>
+  <p>Wer nicht alles auf einmal verkauft, sondern über mehrere Jahre entnimmt, kann den Sparer-Pauschbetrag mehrmals nutzen und zahlt dadurch oft weniger Steuern als hier geschätzt.</p>
+
+  <h2>Tipps für den Sparplan</h2>
+  <p>Wichtiger als der perfekte Startzeitpunkt ist, überhaupt anzufangen und dabeizubleiben. Wer regelmäßig den gleichen Betrag investiert, kauft bei niedrigen Kursen automatisch mehr Anteile (Durchschnittskosteneffekt). Eine jährliche Erhöhung der Sparrate – etwa mit jeder Gehaltserhöhung – wirkt über Jahrzehnte erstaunlich stark: Probieren Sie im Rechner einmal 3 % Dynamik aus. Behalten Sie außerdem einen Notgroschen auf dem Tagesgeldkonto, damit Sie in einem Kurstief nicht verkaufen müssen. Was Zinsen auf einem Sparkonto bringen, zeigt der <a href="../zinseszinsrechner/">Zinseszinsrechner</a>.</p>
+  <p class="note">Der Rechner ist eine vereinfachte Modellrechnung und keine Anlageberatung. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft. Steuerliche Details hängen von Ihrer persönlichen Situation ab.</p>
+
+  """ + faq([
+        ("Wie viel bringt ein ETF-Sparplan mit 100 € im Monat?", "Bei 6 % Rendite und 0,2 % TER werden aus 100 € monatlich nach 20 Jahren rund 44.550 € vor Steuern, eingezahlt sind 24.000 €. Das Ergebnis hängt stark von der tatsächlichen Rendite ab."),
+        ("Welche Rendite sollte ich ansetzen?", "Eine sichere Zahl gibt es nicht. Viele rechnen für breit gestreute Aktien-ETFs mit 5 bis 7 % pro Jahr. Planen Sie mit einem vorsichtigen Wert und rechnen Sie mehrere Szenarien."),
+        ("Was ist die TER?", "Die Total Expense Ratio sind die laufenden Kosten eines Fonds in Prozent pro Jahr. Sie mindern die Rendite direkt. Viele große Index-ETFs kosten zwischen 0,1 und 0,3 %."),
+        ("Wie werden ETF-Gewinne versteuert?", "Mit der Abgeltungsteuer von 25 % plus Solidaritätszuschlag. Bei Aktien-ETFs sind 30 % der Erträge durch die Teilfreistellung steuerfrei, und Erträge bis 1.000 € im Jahr bleiben durch den Sparer-Pauschbetrag steuerfrei."),
+        ("Was ist die Vorabpauschale?", "Eine jährliche Mindestbesteuerung für thesaurierende Fonds auf Basis des Basiszinses (2026: 3,20 %). Sie wird beim späteren Verkauf angerechnet, sodass Sie nicht doppelt zahlen."),
+    ])
+    script = """(function(){
+  const ST = 0.26375, TF = 0.30, PB = 1000;
+  function run(k0, s, r, ter, n, dyn){
+    const rm = Math.pow(1 + r - ter, 1/12) - 1; let b = k0, ein = k0, rate = s; const rows = [];
+    for (let y = 1; y <= n; y++) {
+      for (let m = 0; m < 12; m++) { b += rate; ein += rate; b *= 1 + rm; }
+      rows.push([y, rate, ein, b]); rate *= 1 + dyn;
+    }
+    return {b, ein, rows};
+  }
+  function calc(){
+    const s = FR.num(FR.$('rate').value) || 0, k0 = FR.num(FR.$('k0').value) || 0;
+    const r = FR.num(FR.$('rendite').value), n = Math.round(FR.num(FR.$('jahre').value));
+    const ter = FR.num(FR.$('ter').value) || 0, dyn = FR.num(FR.$('dyn').value) || 0;
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-ein','r-gew','r-st','r-netto','r-ter'];
+    if (s < 0 || k0 < 0 || !(s + k0 > 0) || !Number.isFinite(r) || r < -20 || r > 30 || !(n >= 1 && n <= 70) || ter < 0 || ter > 5 || dyn < 0 || dyn > 20) {
+      ids.forEach(i => FR.$(i).textContent = '–'); FR.$('plan').innerHTML = '';
+      err.textContent = 'Bitte Sparrate oder Einmalbetrag, eine Rendite, eine Laufzeit von 1 bis 70 Jahren und Kosten von 0 bis 5 % eingeben.'; return;
+    }
+    const A = run(k0, s, r/100, ter/100, n, dyn/100), B = run(k0, s, r/100, 0, n, dyn/100);
+    const gew = A.b - A.ein;
+    const st = FR.$('steuer').checked ? Math.max(0, gew * (1 - TF) - PB) * ST : 0;
+    FR.$('r-main').innerHTML = FR.eur(A.b) + ' <small>Depotwert vor Steuern</small>';
+    FR.$('r-ein').textContent = FR.eur(A.ein);
+    FR.$('r-gew').textContent = FR.eur(gew);
+    FR.$('r-st').textContent = FR.$('steuer').checked ? FR.eur(st) : '–';
+    FR.$('r-netto').textContent = FR.eur(A.b - st);
+    FR.$('r-ter').textContent = FR.eur(Math.max(0, B.b - A.b));
+    FR.$('plan').innerHTML = A.rows.map(([y, ra, e, w]) => `<tr><td>${y}</td><td>${FR.eur(ra)}</td><td>${FR.eur(e)}</td><td>${FR.eur(w)}</td></tr>`).join('');
+    if (r > 10) err.textContent = 'Hinweis: Eine dauerhafte Rendite über 10 % pro Jahr ist sehr optimistisch. Rechnen Sie zusätzlich mit einem vorsichtigeren Wert.';
+    else if (gew < 0) err.textContent = 'Bei dieser Annahme liegt der Depotwert unter den Einzahlungen.';
+  }
+  FR.live(['rate','k0','rendite','jahre','ter','dyn','steuer'], calc);
+})();"""
+    write("etf-sparplan-rechner",
+          "ETF-Sparplan-Rechner mit Kosten & Steuern – flottrechner.de",
+          "ETF-Sparplan berechnen: Sparrate, Rendite, Laufzeit und TER eingeben – mit jährlicher Erhöhung, Tabelle und geschätzter Steuer inklusive Teilfreistellung.",
+          body, script)
+
+# ---------- Zinsrechner ----------
+@page("zinsrechner")
+def zinsrechner():
+    body = """  <h1>Zinsrechner: Zinsen berechnen</h1>
+  <p class="lead">Berechnen Sie die Zinsen für einen Betrag, einen Zinssatz und eine Laufzeit in Tagen, Monaten oder Jahren – mit deutscher Zinsmethode oder taggenau.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="k">Kapital</label><div class="unit"><input id="k" type="text" inputmode="decimal" value="5000"><em>€</em></div></div>
+      <div><label for="p">Zinssatz pro Jahr</label><div class="unit"><input id="p" type="text" inputmode="decimal" value="3"><em>%</em></div></div>
+      <div><label for="t">Laufzeit</label><input id="t" type="text" inputmode="decimal" value="90"></div>
+      <div>
+        <label for="einheit">Einheit</label>
+        <select id="einheit"><option value="tage">Tage</option><option value="monate">Monate</option><option value="jahre">Jahre</option></select>
+      </div>
+      <div id="f-methode">
+        <label for="methode">Zinstage</label>
+        <select id="methode"><option value="360">Deutsche Methode (30/360)</option><option value="365">Taggenau (act/365)</option></select>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Endbetrag</dt><dd id="r-end">–</dd></div>
+        <div><dt>Zinsen pro Monat (Durchschnitt)</dt><dd id="r-monat">–</dd></div>
+        <div><dt>Zum Vergleich mit Zinseszins</dt><dd id="r-zz">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Die Zinsformel lautet: Zinsen = Kapital × Zinssatz × Zeit. Der Zinssatz gilt immer für ein Jahr, deshalb wird die Zeit als Anteil eines Jahres eingesetzt. Für Tage heißt die Formel Zinsen = Kapital × Zinssatz × Tage ÷ (100 × 360), die sogenannte kaufmännische Zinsformel. Beispiel: 5.000 € zu 3 % für 90 Tage ergeben 5.000 × 3 × 90 ÷ 36.000 = 37,50 € Zinsen. Für ein ganzes Jahr wären es 150 €.</p>
+  <p>Diese einfachen Zinsen werden nur auf das ursprüngliche Kapital berechnet. Werden die Zinsen dagegen gutgeschrieben und anschließend mitverzinst, entsteht der Zinseszins. Bei Laufzeiten bis zu einem Jahr ist der Unterschied klein, über viele Jahre wird er groß. Für langfristiges Sparen ist deshalb der <a href="../zinseszinsrechner/">Zinseszinsrechner</a> die bessere Wahl.</p>
+
+  <h2>Welche Zinstage gelten?</h2>
+  <p>Bei der deutschen oder kaufmännischen Methode (30/360) hat jeder Monat 30 Tage und das Jahr 360 Tage. Sie ist einfach im Kopf zu rechnen und wird bei vielen Sparprodukten und in der Schule verwendet. Die taggenaue Methode zählt die tatsächlichen Kalendertage und teilt durch 365. Für dieselben 90 Tage ergibt sie etwas weniger Zinsen: 5.000 € zu 3 % sind dann 36,99 €. Welche Methode gilt, steht in den Bedingungen Ihrer Bank. Bei Laufzeiten in Monaten oder Jahren spielt die Methode für diesen Rechner keine Rolle.</p>
+
+  <h2>Die Formel umstellen</h2>
+  <table>
+    <thead><tr><th>Gesucht</th><th>Formel (Zeit in Jahren)</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td>Zinsen</td><td>K × p × t ÷ 100</td><td>5.000 € × 3 × 1 ÷ 100 = 150 €</td></tr>
+      <tr><td>Kapital</td><td>Zinsen × 100 ÷ (p × t)</td><td>150 € × 100 ÷ 3 = 5.000 €</td></tr>
+      <tr><td>Zinssatz</td><td>Zinsen × 100 ÷ (K × t)</td><td>150 € × 100 ÷ 5.000 € = 3 %</td></tr>
+      <tr><td>Zeit</td><td>Zinsen × 100 ÷ (K × p)</td><td>150 € × 100 ÷ (5.000 € × 3) = 1 Jahr</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Beispiele aus dem Alltag</h2>
+  <ul>
+    <li><strong>Tagesgeld:</strong> 10.000 € zu 2,5 % für sechs Monate bringen 10.000 × 2,5 × 0,5 ÷ 100 = 125 € Zinsen vor Steuern.</li>
+    <li><strong>Dispokredit:</strong> Wer sein Konto 30 Tage lang mit 1.000 € bei 12 % Dispozins überzieht, zahlt nach der 30/360-Methode 10 € Zinsen. Bei längerer Überziehung ist ein Ratenkredit meist günstiger, wie der <a href="../kreditrechner/">Kreditrechner</a> zeigt.</li>
+    <li><strong>Festgeld:</strong> 20.000 € für zwei Jahre zu 3 % ergeben mit einfachen Zinsen 1.200 €. Werden die Zinsen nach dem ersten Jahr mitverzinst, sind es 1.218 €.</li>
+  </ul>
+
+  <h2>Verzugszinsen</h2>
+  <p>Zahlt jemand eine fällige Rechnung nicht, können Verzugszinsen verlangt werden. Sie betragen für Verbraucher fünf Prozentpunkte über dem Basiszinssatz, bei Geschäften zwischen Unternehmen neun Prozentpunkte (§ 288 BGB). Der Basiszinssatz wird von der Deutschen Bundesbank jeweils zum 1. Januar und 1. Juli bekannt gegeben. Tragen Sie die Summe als Zinssatz ein und die Tage seit Verzugsbeginn als Laufzeit, dann zeigt der Rechner die Verzugszinsen.</p>
+  <p class="note">Zinsen auf Guthaben sind oberhalb des Sparer-Pauschbetrags von 1.000 € (Paare 2.000 €) im Jahr steuerpflichtig. Der Rechner zeigt Werte vor Steuern.</p>
+
+  """ + faq([
+        ("Wie berechne ich Zinsen?", "Zinsen = Kapital × Zinssatz × Zeit ÷ 100, mit der Zeit in Jahren. 5.000 € zu 3 % für ein Jahr ergeben 150 €, für ein halbes Jahr 75 €."),
+        ("Wie berechne ich Zinsen für Tage?", "Mit der kaufmännischen Formel: Kapital × Zinssatz × Tage ÷ 36.000. Für 90 Tage auf 5.000 € zu 3 % sind das 37,50 €."),
+        ("Was ist der Unterschied zwischen Zins und Zinseszins?", "Einfache Zinsen werden nur auf das Anfangskapital gezahlt. Beim Zinseszins werden auch bereits gutgeschriebene Zinsen verzinst. Über mehrere Jahre bringt das deutlich mehr."),
+        ("Wie hoch sind Verzugszinsen?", "Für Verbraucher fünf Prozentpunkte über dem Basiszinssatz, zwischen Unternehmen neun Prozentpunkte. Der Basiszinssatz wird halbjährlich von der Bundesbank veröffentlicht."),
+        ("Warum hat das Zinsjahr 360 Tage?", "Die deutsche kaufmännische Methode rechnet jeden Monat mit 30 Tagen, das vereinfacht die Rechnung. Viele Banken rechnen inzwischen taggenau mit den tatsächlichen Kalendertagen."),
+    ])
+    script = """(function(){
+  function calc(){
+    const k = FR.num(FR.$('k').value), p = FR.num(FR.$('p').value), t = FR.num(FR.$('t').value), e = FR.$('einheit').value;
+    FR.$('f-methode').hidden = e !== 'tage';
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-end','r-monat','r-zz'];
+    if (!(k > 0) || !Number.isFinite(p) || p < 0 || p > 100 || !(t > 0)) { ids.forEach(i => FR.$(i).textContent = '–'); err.textContent = 'Bitte Kapital, Zinssatz und Laufzeit als positive Zahlen eingeben.'; return; }
+    const jahre = e === 'jahre' ? t : e === 'monate' ? t / 12 : t / Number(FR.$('methode').value);
+    if (jahre > 100) { ids.forEach(i => FR.$(i).textContent = '–'); err.textContent = 'Bitte eine Laufzeit bis 100 Jahre eingeben.'; return; }
+    const z = k * p / 100 * jahre;
+    FR.$('r-main').innerHTML = FR.eur(z) + ' <small>Zinsen</small>';
+    FR.$('r-end').textContent = FR.eur(k + z);
+    FR.$('r-monat').textContent = FR.eur(z / (jahre * 12));
+    const zz = k * Math.pow(1 + p / 100, jahre) - k;
+    FR.$('r-zz').textContent = FR.eur(zz) + (jahre > 1 ? ' (' + FR.eur(zz - z) + ' mehr)' : '');
+  }
+  FR.live(['k','p','t','einheit','methode'], calc);
+})();"""
+    write("zinsrechner",
+          "Zinsrechner: Zinsen berechnen für Tage, Monate & Jahre – flottrechner.de",
+          "Zinsen berechnen: Kapital, Zinssatz und Laufzeit eingeben – für Tage, Monate oder Jahre, mit 30/360 oder taggenau. Mit Formeln, Beispielen und Verzugszinsen.",
           body, script)
 
 # ---------- Startseite, Sitemap, robots ----------

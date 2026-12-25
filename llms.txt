@@ -16,6 +16,8 @@
 - [Pendlerpauschale-Rechner](https://flottrechner.de/pendlerpauschale-rechner/): Entfernungspauschale 2026 (0,38 € ab km 1), Homeoffice-Pauschale, Steuerersparnis
 - [Zinseszinsrechner](https://flottrechner.de/zinseszinsrechner/): Endkapital mit Zins, Zinseszins, Sparrate und Inflation
 - [Kreditrechner](https://flottrechner.de/kreditrechner/): Monatsrate, Zinskosten, effektiver Jahreszins und Tilgungsplan
+- [ETF-Sparplan-Rechner](https://flottrechner.de/etf-sparplan-rechner/): Sparplan mit Rendite, TER, Dynamik und geschätzter Steuer
+- [Zinsrechner](https://flottrechner.de/zinsrechner/): einfache Zinsen für Tage, Monate oder Jahre, 30/360 oder taggenau
 - [Altersrechner](https://flottrechner.de/altersrechner/): Alter auf den Tag genau, Tage bis zum Geburtstag, Altersunterschied
 - [Abfindungsrechner](https://flottrechner.de/abfindungsrechner/): Abfindung nach Faustformel (0,5 Monatsgehälter pro Jahr)
 - [Über uns](https://flottrechner.de/ueber-uns/): Betreiber, Methode und Quellen

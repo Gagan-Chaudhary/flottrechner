@@ -77,6 +77,17 @@ SOURCES = {
         ("§ 500 BGB – Vorzeitige Rückzahlung", f"{G}/bgb/__500.html"),
         ("§ 502 BGB – Vorfälligkeitsentschädigung", f"{G}/bgb/__502.html"),
     ],
+    "etf-sparplan-rechner": [
+        ("§ 20 InvStG – Teilfreistellung", f"{G}/invstg_2018/__20.html"),
+        ("§ 18 InvStG – Vorabpauschale", f"{G}/invstg_2018/__18.html"),
+        ("§ 32d EStG – Abgeltungsteuer", f"{G}/estg/__32d.html"),
+        ("§ 20 EStG – Sparer-Pauschbetrag (Abs. 9)", f"{G}/estg/__20.html"),
+    ],
+    "zinsrechner": [
+        ("§ 288 BGB – Verzugszinsen", f"{G}/bgb/__288.html"),
+        ("§ 247 BGB – Basiszinssatz", f"{G}/bgb/__247.html"),
+        ("Deutsche Bundesbank: Basiszinssatz", "https://www.bundesbank.de/de/bundesbank/organisation/agb-und-regelungen/basiszinssatz-607820"),
+    ],
 }
 PACE_NOTE = ('<p class="note">Die Zielzeiten gehen von einem gleichmäßigen Tempo aus. '
              'Steigungen, Untergrund, Wetter und Ermüdung sind nicht berücksichtigt.</p>')

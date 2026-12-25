@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zinsrechner: Zinsen berechnen für Tage, Monate &amp; Jahre</title>
+<meta name="description" content="Zinsen berechnen: Kapital, Zinssatz und Laufzeit eingeben – für Tage, Monate oder Jahre, mit 30/360 oder taggenau. Mit Formeln, Beispielen und Verzugszinsen.">
+<link rel="canonical" href="https://flottrechner.de/zinsrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zinsrechner: Zinsen berechnen für Tage, Monate &amp; Jahre">
+<meta property="og:description" content="Zinsen berechnen: Kapital, Zinssatz und Laufzeit eingeben – für Tage, Monate oder Jahre, mit 30/360 oder taggenau. Mit Formeln, Beispielen und Verzugszinsen.">
+<meta property="og:url" content="https://flottrechner.de/zinsrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Zinsrechner", "item": "https://flottrechner.de/zinsrechner/"}]}, {"@type": "WebApplication", "name": "Zinsrechner", "url": "https://flottrechner.de/zinsrechner/", "description": "Zinsen berechnen: Kapital, Zinssatz und Laufzeit eingeben – für Tage, Monate oder Jahre, mit 30/360 oder taggenau. Mit Formeln, Beispielen und Verzugszinsen.", "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich Zinsen?", "acceptedAnswer": {"@type": "Answer", "text": "Zinsen = Kapital × Zinssatz × Zeit ÷ 100, mit der Zeit in Jahren. 5.000 € zu 3 % für ein Jahr ergeben 150 €, für ein halbes Jahr 75 €."}}, {"@type": "Question", "name": "Wie berechne ich Zinsen für Tage?", "acceptedAnswer": {"@type": "Answer", "text": "Mit der kaufmännischen Formel: Kapital × Zinssatz × Tage ÷ 36.000. Für 90 Tage auf 5.000 € zu 3 % sind das 37,50 €."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Zins und Zinseszins?", "acceptedAnswer": {"@type": "Answer", "text": "Einfache Zinsen werden nur auf das Anfangskapital gezahlt. Beim Zinseszins werden auch bereits gutgeschriebene Zinsen verzinst. Über mehrere Jahre bringt das deutlich mehr."}}, {"@type": "Question", "name": "Wie hoch sind Verzugszinsen?", "acceptedAnswer": {"@type": "Answer", "text": "Für Verbraucher fünf Prozentpunkte über dem Basiszinssatz, zwischen Unternehmen neun Prozentpunkte. Der Basiszinssatz wird halbjährlich von der Bundesbank veröffentlicht."}}, {"@type": "Question", "name": "Warum hat das Zinsjahr 360 Tage?", "acceptedAnswer": {"@type": "Answer", "text": "Die deutsche kaufmännische Methode rechnet jeden Monat mit 30 Tagen, das vereinfacht die Rechnung. Viele Banken rechnen inzwischen taggenau mit den tatsächlichen Kalendertagen."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Zinsrechner</span></nav>
+  <h1>Zinsrechner: Zinsen berechnen</h1>
+  <p class="lead">Berechnen Sie die Zinsen für einen Betrag, einen Zinssatz und eine Laufzeit in Tagen, Monaten oder Jahren – mit deutscher Zinsmethode oder taggenau.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="k">Kapital</label><div class="unit"><input id="k" type="text" inputmode="decimal" value="5000"><em>€</em></div></div>
+      <div><label for="p">Zinssatz pro Jahr</label><div class="unit"><input id="p" type="text" inputmode="decimal" value="3"><em>%</em></div></div>
+      <div><label for="t">Laufzeit</label><input id="t" type="text" inputmode="decimal" value="90"></div>
+      <div>
+        <label for="einheit">Einheit</label>
+        <select id="einheit"><option value="tage">Tage</option><option value="monate">Monate</option><option value="jahre">Jahre</option></select>
+      </div>
+      <div id="f-methode">
+        <label for="methode">Zinstage</label>
+        <select id="methode"><option value="360">Deutsche Methode (30/360)</option><option value="365">Taggenau (act/365)</option></select>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Endbetrag</dt><dd id="r-end">–</dd></div>
+        <div><dt>Zinsen pro Monat (Durchschnitt)</dt><dd id="r-monat">–</dd></div>
+        <div><dt>Zum Vergleich mit Zinseszins</dt><dd id="r-zz">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/zinsrechner/" target="_blank" rel="noopener">Zinsrechner: Zinsen berechnen von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Zinsrechner: Zinsen berechnen kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/zinsrechner/?embed=1&quot; title=&quot;Zinsrechner: Zinsen berechnen&quot; width=&quot;100%&quot; height=&quot;565&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Zinsrechner: Zinsen berechnen von &lt;a href=&quot;https://flottrechner.de/zinsrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Die Zinsformel lautet: Zinsen = Kapital × Zinssatz × Zeit. Der Zinssatz gilt immer für ein Jahr, deshalb wird die Zeit als Anteil eines Jahres eingesetzt. Für Tage heißt die Formel Zinsen = Kapital × Zinssatz × Tage ÷ (100 × 360), die sogenannte kaufmännische Zinsformel. Beispiel: 5.000 € zu 3 % für 90 Tage ergeben 5.000 × 3 × 90 ÷ 36.000 = 37,50 € Zinsen. Für ein ganzes Jahr wären es 150 €.</p>
+  <p>Diese einfachen Zinsen werden nur auf das ursprüngliche Kapital berechnet. Werden die Zinsen dagegen gutgeschrieben und anschließend mitverzinst, entsteht der Zinseszins. Bei Laufzeiten bis zu einem Jahr ist der Unterschied klein, über viele Jahre wird er groß. Für langfristiges Sparen ist deshalb der <a href="../zinseszinsrechner/">Zinseszinsrechner</a> die bessere Wahl.</p>
+
+  <h2>Welche Zinstage gelten?</h2>
+  <p>Bei der deutschen oder kaufmännischen Methode (30/360) hat jeder Monat 30 Tage und das Jahr 360 Tage. Sie ist einfach im Kopf zu rechnen und wird bei vielen Sparprodukten und in der Schule verwendet. Die taggenaue Methode zählt die tatsächlichen Kalendertage und teilt durch 365. Für dieselben 90 Tage ergibt sie etwas weniger Zinsen: 5.000 € zu 3 % sind dann 36,99 €. Welche Methode gilt, steht in den Bedingungen Ihrer Bank. Bei Laufzeiten in Monaten oder Jahren spielt die Methode für diesen Rechner keine Rolle.</p>
+
+  <h2>Die Formel umstellen</h2>
+  <table>
+    <thead><tr><th>Gesucht</th><th>Formel (Zeit in Jahren)</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td>Zinsen</td><td>K × p × t ÷ 100</td><td>5.000 € × 3 × 1 ÷ 100 = 150 €</td></tr>
+      <tr><td>Kapital</td><td>Zinsen × 100 ÷ (p × t)</td><td>150 € × 100 ÷ 3 = 5.000 €</td></tr>
+      <tr><td>Zinssatz</td><td>Zinsen × 100 ÷ (K × t)</td><td>150 € × 100 ÷ 5.000 € = 3 %</td></tr>
+      <tr><td>Zeit</td><td>Zinsen × 100 ÷ (K × p)</td><td>150 € × 100 ÷ (5.000 € × 3) = 1 Jahr</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Beispiele aus dem Alltag</h2>
+  <ul>
+    <li><strong>Tagesgeld:</strong> 10.000 € zu 2,5 % für sechs Monate bringen 10.000 × 2,5 × 0,5 ÷ 100 = 125 € Zinsen vor Steuern.</li>
+    <li><strong>Dispokredit:</strong> Wer sein Konto 30 Tage lang mit 1.000 € bei 12 % Dispozins überzieht, zahlt nach der 30/360-Methode 10 € Zinsen. Bei längerer Überziehung ist ein Ratenkredit meist günstiger, wie der <a href="../kreditrechner/">Kreditrechner</a> zeigt.</li>
+    <li><strong>Festgeld:</strong> 20.000 € für zwei Jahre zu 3 % ergeben mit einfachen Zinsen 1.200 €. Werden die Zinsen nach dem ersten Jahr mitverzinst, sind es 1.218 €.</li>
+  </ul>
+
+  <h2>Verzugszinsen</h2>
+  <p>Zahlt jemand eine fällige Rechnung nicht, können Verzugszinsen verlangt werden. Sie betragen für Verbraucher fünf Prozentpunkte über dem Basiszinssatz, bei Geschäften zwischen Unternehmen neun Prozentpunkte (§ 288 BGB). Der Basiszinssatz wird von der Deutschen Bundesbank jeweils zum 1. Januar und 1. Juli bekannt gegeben. Tragen Sie die Summe als Zinssatz ein und die Tage seit Verzugsbeginn als Laufzeit, dann zeigt der Rechner die Verzugszinsen.</p>
+  <p class="note">Zinsen auf Guthaben sind oberhalb des Sparer-Pauschbetrags von 1.000 € (Paare 2.000 €) im Jahr steuerpflichtig. Der Rechner zeigt Werte vor Steuern.</p>
+
+  <!-- more -->
+  <h2>Beispiel: Privatdarlehen unter Freunden</h2>
+  <p>Sie leihen einer Freundin 3.000 € für acht Monate und vereinbaren 2 % Zinsen pro Jahr. Wählen Sie als Einheit „Monate“ und tragen Sie 8 ein: Der Rechner zeigt 3.000 × 2 × 8 ÷ 1.200 = 40 € Zinsen, zurückzuzahlen sind also 3.040 €. Halten Sie Betrag, Zinssatz und Rückzahlungstermin schriftlich fest, damit es später keine Missverständnisse gibt. Zinsen aus Privatdarlehen sind für den Empfänger Kapitalerträge und gehören in die Steuererklärung.</p>
+  <!-- /more -->
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie berechne ich Zinsen?</summary>
+      <p>Zinsen = Kapital × Zinssatz × Zeit ÷ 100, mit der Zeit in Jahren. 5.000 € zu 3 % für ein Jahr ergeben 150 €, für ein halbes Jahr 75 €.</p></details>
+    <details><summary>Wie berechne ich Zinsen für Tage?</summary>
+      <p>Mit der kaufmännischen Formel: Kapital × Zinssatz × Tage ÷ 36.000. Für 90 Tage auf 5.000 € zu 3 % sind das 37,50 €.</p></details>
+    <details><summary>Was ist der Unterschied zwischen Zins und Zinseszins?</summary>
+      <p>Einfache Zinsen werden nur auf das Anfangskapital gezahlt. Beim Zinseszins werden auch bereits gutgeschriebene Zinsen verzinst. Über mehrere Jahre bringt das deutlich mehr.</p></details>
+    <details><summary>Wie hoch sind Verzugszinsen?</summary>
+      <p>Für Verbraucher fünf Prozentpunkte über dem Basiszinssatz, zwischen Unternehmen neun Prozentpunkte. Der Basiszinssatz wird halbjährlich von der Bundesbank veröffentlicht.</p></details>
+    <details><summary>Warum hat das Zinsjahr 360 Tage?</summary>
+      <p>Die deutsche kaufmännische Methode rechnet jeden Monat mit 30 Tagen, das vereinfacht die Rechnung. Viele Banken rechnen inzwischen taggenau mit den tatsächlichen Kalendertagen.</p></details>
+  </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/bgb/__288.html" rel="noopener">§ 288 BGB – Verzugszinsen</a></li><li><a href="https://www.gesetze-im-internet.de/bgb/__247.html" rel="noopener">§ 247 BGB – Basiszinssatz</a></li><li><a href="https://www.bundesbank.de/de/bundesbank/organisation/agb-und-regelungen/basiszinssatz-607820" rel="noopener">Deutsche Bundesbank: Basiszinssatz</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../zinseszinsrechner/">Zinseszinsrechner</a><a href="../kreditrechner/">Kreditrechner</a><a href="../etf-sparplan-rechner/">ETF-Sparplan-Rechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  function calc(){
+    const k = FR.num(FR.$('k').value), p = FR.num(FR.$('p').value), t = FR.num(FR.$('t').value), e = FR.$('einheit').value;
+    FR.$('f-methode').hidden = e !== 'tage';
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-end','r-monat','r-zz'];
+    if (!(k > 0) || !Number.isFinite(p) || p < 0 || p > 100 || !(t > 0)) { ids.forEach(i => FR.$(i).textContent = '–'); err.textContent = 'Bitte Kapital, Zinssatz und Laufzeit als positive Zahlen eingeben.'; return; }
+    const jahre = e === 'jahre' ? t : e === 'monate' ? t / 12 : t / Number(FR.$('methode').value);
+    if (jahre > 100) { ids.forEach(i => FR.$(i).textContent = '–'); err.textContent = 'Bitte eine Laufzeit bis 100 Jahre eingeben.'; return; }
+    const z = k * p / 100 * jahre;
+    FR.$('r-main').innerHTML = FR.eur(z) + ' <small>Zinsen</small>';
+    FR.$('r-end').textContent = FR.eur(k + z);
+    FR.$('r-monat').textContent = FR.eur(z / (jahre * 12));
+    const zz = k * Math.pow(1 + p / 100, jahre) - k;
+    FR.$('r-zz').textContent = FR.eur(zz) + (jahre > 1 ? ' (' + FR.eur(zz - z) + ' mehr)' : '');
+  }
+  FR.live(['k','p','t','einheit','methode'], calc);
+})();
+</script>
+</body>
+</html>

@@ -269,6 +269,10 @@ EXTRA["mehrwertsteuerrechner"] = """
 """
 
 EXTRA2 = {
+"zinsrechner": """
+  <h2>Beispiel: Privatdarlehen unter Freunden</h2>
+  <p>Sie leihen einer Freundin 3.000 € für acht Monate und vereinbaren 2 % Zinsen pro Jahr. Wählen Sie als Einheit „Monate“ und tragen Sie 8 ein: Der Rechner zeigt 3.000 × 2 × 8 ÷ 1.200 = 40 € Zinsen, zurückzuzahlen sind also 3.040 €. Halten Sie Betrag, Zinssatz und Rückzahlungstermin schriftlich fest, damit es später keine Missverständnisse gibt. Zinsen aus Privatdarlehen sind für den Empfänger Kapitalerträge und gehören in die Steuererklärung.</p>
+""",
 "kreditrechner": """
   <h2>Beispiel: Autokredit über 15.000 €</h2>
   <p>Für ein Auto werden 15.000 € zu 5,5 % Sollzins finanziert. Über 48 Monate beträgt die Rate 348,85 € und die Zinskosten liegen bei 1.744,66 €. Über 72 Monate sinkt die Rate auf 245,07 €, dafür steigen die Zinsen auf 2.644,92 €. Die zwei Jahre längere Laufzeit kostet also rund 900 € mehr. Prüfen Sie bei Autokrediten außerdem, ob eine Schlussrate (Ballonfinanzierung) vereinbart ist: Dann ist die Monatsrate niedriger, am Ende ist aber ein großer Restbetrag auf einmal fällig.</p>

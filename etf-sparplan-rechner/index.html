@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETF-Sparplan-Rechner mit Kosten &amp; Steuern</title>
+<meta name="description" content="ETF-Sparplan berechnen: Sparrate, Rendite, Laufzeit und TER eingeben – mit jährlicher Erhöhung, Tabelle und geschätzter Steuer inklusive Teilfreistellung.">
+<link rel="canonical" href="https://flottrechner.de/etf-sparplan-rechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="ETF-Sparplan-Rechner mit Kosten &amp; Steuern">
+<meta property="og:description" content="ETF-Sparplan berechnen: Sparrate, Rendite, Laufzeit und TER eingeben – mit jährlicher Erhöhung, Tabelle und geschätzter Steuer inklusive Teilfreistellung.">
+<meta property="og:url" content="https://flottrechner.de/etf-sparplan-rechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "ETF-Sparplan-Rechner", "item": "https://flottrechner.de/etf-sparplan-rechner/"}]}, {"@type": "WebApplication", "name": "ETF-Sparplan-Rechner", "url": "https://flottrechner.de/etf-sparplan-rechner/", "description": "ETF-Sparplan berechnen: Sparrate, Rendite, Laufzeit und TER eingeben – mit jährlicher Erhöhung, Tabelle und geschätzter Steuer inklusive Teilfreistellung.", "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel bringt ein ETF-Sparplan mit 100 € im Monat?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 6 % Rendite und 0,2 % TER werden aus 100 € monatlich nach 20 Jahren rund 44.550 € vor Steuern, eingezahlt sind 24.000 €. Das Ergebnis hängt stark von der tatsächlichen Rendite ab."}}, {"@type": "Question", "name": "Welche Rendite sollte ich ansetzen?", "acceptedAnswer": {"@type": "Answer", "text": "Eine sichere Zahl gibt es nicht. Viele rechnen für breit gestreute Aktien-ETFs mit 5 bis 7 % pro Jahr. Planen Sie mit einem vorsichtigen Wert und rechnen Sie mehrere Szenarien."}}, {"@type": "Question", "name": "Was ist die TER?", "acceptedAnswer": {"@type": "Answer", "text": "Die Total Expense Ratio sind die laufenden Kosten eines Fonds in Prozent pro Jahr. Sie mindern die Rendite direkt. Viele große Index-ETFs kosten zwischen 0,1 und 0,3 %."}}, {"@type": "Question", "name": "Wie werden ETF-Gewinne versteuert?", "acceptedAnswer": {"@type": "Answer", "text": "Mit der Abgeltungsteuer von 25 % plus Solidaritätszuschlag. Bei Aktien-ETFs sind 30 % der Erträge durch die Teilfreistellung steuerfrei, und Erträge bis 1.000 € im Jahr bleiben durch den Sparer-Pauschbetrag steuerfrei."}}, {"@type": "Question", "name": "Was ist die Vorabpauschale?", "acceptedAnswer": {"@type": "Answer", "text": "Eine jährliche Mindestbesteuerung für thesaurierende Fonds auf Basis des Basiszinses (2026: 3,20 %). Sie wird beim späteren Verkauf angerechnet, sodass Sie nicht doppelt zahlen."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>ETF-Sparplan-Rechner</span></nav>
+  <h1>ETF-Sparplan-Rechner</h1>
+  <p class="lead">Berechnen Sie, was aus einem ETF-Sparplan werden kann – mit Sparrate, erwarteter Rendite, Fondskosten (TER), jährlicher Erhöhung und einer Schätzung der Steuer beim Verkauf.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="rate">Monatliche Sparrate</label><div class="unit"><input id="rate" type="text" inputmode="decimal" value="200"><em>€</em></div></div>
+      <div><label for="k0">Einmalbetrag zu Beginn <span class="hint">(optional)</span></label><div class="unit"><input id="k0" type="text" inputmode="decimal" value="0"><em>€</em></div></div>
+      <div><label for="rendite">Erwartete Rendite pro Jahr</label><div class="unit"><input id="rendite" type="text" inputmode="decimal" value="7"><em>%</em></div></div>
+      <div><label for="jahre">Laufzeit</label><div class="unit"><input id="jahre" type="text" inputmode="numeric" value="25"><em>Jahre</em></div></div>
+      <div><label for="ter">Laufende Kosten (TER)</label><div class="unit"><input id="ter" type="text" inputmode="decimal" value="0,2"><em>%</em></div></div>
+      <div><label for="dyn">Sparrate jährlich erhöhen <span class="hint">(optional)</span></label><div class="unit"><input id="dyn" type="text" inputmode="decimal" value="0"><em>%</em></div></div>
+    </div>
+    <label class="check"><input id="steuer" type="checkbox" checked> Steuer beim Verkauf schätzen (Aktien-ETF, ohne Kirchensteuer)</label>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Eingezahlt</dt><dd id="r-ein">–</dd></div>
+        <div><dt>Wertzuwachs</dt><dd id="r-gew">–</dd></div>
+        <div><dt>Steuer beim Verkauf (geschätzt)</dt><dd id="r-st">–</dd></div>
+        <div><dt>Nach Steuern</dt><dd id="r-netto">–</dd></div>
+        <div><dt>Kosten der TER über die Laufzeit</dt><dd id="r-ter">–</dd></div>
+      </dl>
+    </div>
+    <details class="splits"><summary>Entwicklung Jahr für Jahr</summary>
+      <table><thead><tr><th>Jahr</th><th>Sparrate</th><th>Eingezahlt</th><th>Depotwert</th></tr></thead><tbody id="plan"></tbody></table>
+    </details>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/etf-sparplan-rechner/" target="_blank" rel="noopener">ETF-Sparplan-Rechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den ETF-Sparplan-Rechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/etf-sparplan-rechner/?embed=1&quot; title=&quot;ETF-Sparplan-Rechner&quot; width=&quot;100%&quot; height=&quot;709&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;ETF-Sparplan-Rechner von &lt;a href=&quot;https://flottrechner.de/etf-sparplan-rechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Der Rechner geht Monat für Monat vor: Die Sparrate wird zu Monatsbeginn angelegt, danach wächst das ganze Depot um die monatliche Rendite. Die Jahresrendite wird dafür in einen gleichwertigen Monatswert umgerechnet, nachdem die laufenden Kosten (TER) abgezogen wurden. Eine jährliche Erhöhung der Sparrate wird jeweils zum Beginn eines neuen Jahres wirksam.</p>
+  <p>Beispiel: 200 € im Monat über 25 Jahre, 7 % Rendite und 0,2 % TER. Eingezahlt werden 60.000 €, der Depotwert vor Steuern liegt bei rund 152.888 €. Würden Sie alles auf einmal verkaufen, fielen nach dieser Schätzung etwa 16.886 € Steuern an; übrig blieben rund 136.002 €.</p>
+
+  <h2>Rendite ist eine Annahme, kein Versprechen</h2>
+  <p>Anders als beim Sparbuch gibt es beim ETF keinen festen Zins. Die Kurse schwanken, einzelne Jahre können deutlich im Minus liegen, und niemand kennt die Rendite der nächsten Jahrzehnte. Viele Rechnungen verwenden für breit gestreute Aktien-ETFs Annahmen zwischen 5 und 7 % pro Jahr. Rechnen Sie am besten mehrere Szenarien durch, zum Beispiel mit 4 %, 6 % und 8 %, und planen Sie mit dem vorsichtigen Wert. Je länger der Anlagezeitraum, desto eher gleichen sich schwache und starke Jahre aus – eine Garantie ist das nicht.</p>
+
+  <h2>Was die Kosten ausmachen</h2>
+  <p>Die TER (Total Expense Ratio) sind die laufenden Kosten eines Fonds pro Jahr. Sie werden laufend aus dem Fondsvermögen entnommen und wirken deshalb wie eine geringere Rendite. Über lange Zeit summiert sich das: Im Beispiel oben kosten 0,2 % TER rund 4.600 € Endvermögen, ein Fonds mit 1,0 % Kosten schon über 21.000 €. Der Rechner zeigt diesen Unterschied unter „Kosten der TER über die Laufzeit“. Hinzu kommen je nach Depot Gebühren für die Sparplanausführung, die hier nicht berücksichtigt sind.</p>
+
+  <h2>Wie ETF-Gewinne besteuert werden</h2>
+  <ul>
+    <li><strong>Abgeltungsteuer:</strong> Auf Kapitalerträge fallen 25 % Steuer plus 5,5 % Solidaritätszuschlag darauf an, zusammen 26,375 %, gegebenenfalls zuzüglich Kirchensteuer.</li>
+    <li><strong>Teilfreistellung:</strong> Bei Aktien-ETFs, die überwiegend in Aktien investieren, bleiben 30 % der Erträge steuerfrei (§ 20 Investmentsteuergesetz). Der Rechner setzt diese 30 % an.</li>
+    <li><strong>Sparer-Pauschbetrag:</strong> Kapitalerträge bis 1.000 € im Jahr (Paare 2.000 €) sind steuerfrei. Der Rechner zieht den Betrag einmal im Verkaufsjahr ab.</li>
+    <li><strong>Vorabpauschale:</strong> Bei thesaurierenden ETFs wird jedes Jahr ein Teil der Wertsteigerung vorab besteuert. Grundlage ist der Basiszins, der für 2026 bei 3,20 % liegt. Diese Steuer wird beim Verkauf angerechnet, sodass sich die Gesamtsteuer kaum ändert – sie wird nur früher fällig. Der Rechner fasst alles vereinfacht zum Verkaufszeitpunkt zusammen.</li>
+  </ul>
+  <p>Wer nicht alles auf einmal verkauft, sondern über mehrere Jahre entnimmt, kann den Sparer-Pauschbetrag mehrmals nutzen und zahlt dadurch oft weniger Steuern als hier geschätzt.</p>
+
+  <h2>Tipps für den Sparplan</h2>
+  <p>Wichtiger als der perfekte Startzeitpunkt ist, überhaupt anzufangen und dabeizubleiben. Wer regelmäßig den gleichen Betrag investiert, kauft bei niedrigen Kursen automatisch mehr Anteile (Durchschnittskosteneffekt). Eine jährliche Erhöhung der Sparrate – etwa mit jeder Gehaltserhöhung – wirkt über Jahrzehnte erstaunlich stark: Probieren Sie im Rechner einmal 3 % Dynamik aus. Behalten Sie außerdem einen Notgroschen auf dem Tagesgeldkonto, damit Sie in einem Kurstief nicht verkaufen müssen. Was Zinsen auf einem Sparkonto bringen, zeigt der <a href="../zinseszinsrechner/">Zinseszinsrechner</a>.</p>
+  <p class="note">Der Rechner ist eine vereinfachte Modellrechnung und keine Anlageberatung. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft. Steuerliche Details hängen von Ihrer persönlichen Situation ab.</p>
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie viel bringt ein ETF-Sparplan mit 100 € im Monat?</summary>
+      <p>Bei 6 % Rendite und 0,2 % TER werden aus 100 € monatlich nach 20 Jahren rund 44.550 € vor Steuern, eingezahlt sind 24.000 €. Das Ergebnis hängt stark von der tatsächlichen Rendite ab.</p></details>
+    <details><summary>Welche Rendite sollte ich ansetzen?</summary>
+      <p>Eine sichere Zahl gibt es nicht. Viele rechnen für breit gestreute Aktien-ETFs mit 5 bis 7 % pro Jahr. Planen Sie mit einem vorsichtigen Wert und rechnen Sie mehrere Szenarien.</p></details>
+    <details><summary>Was ist die TER?</summary>
+      <p>Die Total Expense Ratio sind die laufenden Kosten eines Fonds in Prozent pro Jahr. Sie mindern die Rendite direkt. Viele große Index-ETFs kosten zwischen 0,1 und 0,3 %.</p></details>
+    <details><summary>Wie werden ETF-Gewinne versteuert?</summary>
+      <p>Mit der Abgeltungsteuer von 25 % plus Solidaritätszuschlag. Bei Aktien-ETFs sind 30 % der Erträge durch die Teilfreistellung steuerfrei, und Erträge bis 1.000 € im Jahr bleiben durch den Sparer-Pauschbetrag steuerfrei.</p></details>
+    <details><summary>Was ist die Vorabpauschale?</summary>
+      <p>Eine jährliche Mindestbesteuerung für thesaurierende Fonds auf Basis des Basiszinses (2026: 3,20 %). Sie wird beim späteren Verkauf angerechnet, sodass Sie nicht doppelt zahlen.</p></details>
+  </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html" rel="noopener">§ 20 InvStG – Teilfreistellung</a></li><li><a href="https://www.gesetze-im-internet.de/invstg_2018/__18.html" rel="noopener">§ 18 InvStG – Vorabpauschale</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__32d.html" rel="noopener">§ 32d EStG – Abgeltungsteuer</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__20.html" rel="noopener">§ 20 EStG – Sparer-Pauschbetrag (Abs. 9)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../zinseszinsrechner/">Zinseszinsrechner</a><a href="../zinsrechner/">Zinsrechner</a><a href="../prozentrechner/">Prozentrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  const ST = 0.26375, TF = 0.30, PB = 1000;
+  function run(k0, s, r, ter, n, dyn){
+    const rm = Math.pow(1 + r - ter, 1/12) - 1; let b = k0, ein = k0, rate = s; const rows = [];
+    for (let y = 1; y <= n; y++) {
+      for (let m = 0; m < 12; m++) { b += rate; ein += rate; b *= 1 + rm; }
+      rows.push([y, rate, ein, b]); rate *= 1 + dyn;
+    }
+    return {b, ein, rows};
+  }
+  function calc(){
+    const s = FR.num(FR.$('rate').value) || 0, k0 = FR.num(FR.$('k0').value) || 0;
+    const r = FR.num(FR.$('rendite').value), n = Math.round(FR.num(FR.$('jahre').value));
+    const ter = FR.num(FR.$('ter').value) || 0, dyn = FR.num(FR.$('dyn').value) || 0;
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-ein','r-gew','r-st','r-netto','r-ter'];
+    if (s < 0 || k0 < 0 || !(s + k0 > 0) || !Number.isFinite(r) || r < -20 || r > 30 || !(n >= 1 && n <= 70) || ter < 0 || ter > 5 || dyn < 0 || dyn > 20) {
+      ids.forEach(i => FR.$(i).textContent = '–'); FR.$('plan').innerHTML = '';
+      err.textContent = 'Bitte Sparrate oder Einmalbetrag, eine Rendite, eine Laufzeit von 1 bis 70 Jahren und Kosten von 0 bis 5 % eingeben.'; return;
+    }
+    const A = run(k0, s, r/100, ter/100, n, dyn/100), B = run(k0, s, r/100, 0, n, dyn/100);
+    const gew = A.b - A.ein;
+    const st = FR.$('steuer').checked ? Math.max(0, gew * (1 - TF) - PB) * ST : 0;
+    FR.$('r-main').innerHTML = FR.eur(A.b) + ' <small>Depotwert vor Steuern</small>';
+    FR.$('r-ein').textContent = FR.eur(A.ein);
+    FR.$('r-gew').textContent = FR.eur(gew);
+    FR.$('r-st').textContent = FR.$('steuer').checked ? FR.eur(st) : '–';
+    FR.$('r-netto').textContent = FR.eur(A.b - st);
+    FR.$('r-ter').textContent = FR.eur(Math.max(0, B.b - A.b));
+    FR.$('plan').innerHTML = A.rows.map(([y, ra, e, w]) => `<tr><td>${y}</td><td>${FR.eur(ra)}</td><td>${FR.eur(e)}</td><td>${FR.eur(w)}</td></tr>`).join('');
+    if (r > 10) err.textContent = 'Hinweis: Eine dauerhafte Rendite über 10 % pro Jahr ist sehr optimistisch. Rechnen Sie zusätzlich mit einem vorsichtigeren Wert.';
+    else if (gew < 0) err.textContent = 'Bei dieser Annahme liegt der Depotwert unter den Einzahlungen.';
+  }
+  FR.live(['rate','k0','rendite','jahre','ter','dyn','steuer'], calc);
+})();
+</script>
+</body>
+</html>

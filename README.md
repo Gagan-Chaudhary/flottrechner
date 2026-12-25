@@ -16,6 +16,8 @@ Kostenlose Online-Rechner für den Alltag in Deutschland – live auf **[flottre
 | Pendlerpauschale-Rechner | https://flottrechner.de/pendlerpauschale-rechner/ |
 | Zinseszinsrechner | https://flottrechner.de/zinseszinsrechner/ |
 | Kreditrechner | https://flottrechner.de/kreditrechner/ |
+| ETF-Sparplan-Rechner | https://flottrechner.de/etf-sparplan-rechner/ |
+| Zinsrechner | https://flottrechner.de/zinsrechner/ |
 | Altersrechner | https://flottrechner.de/altersrechner/ |
 | Abfindungsrechner | https://flottrechner.de/abfindungsrechner/ |
 
