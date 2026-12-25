@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pace-Rechner: Pace, Tempo &amp; Zielzeit berechnen</title>
-<meta name="description" content="Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.">
+<meta name="description" content="Pace-Rechner für Läufer: Pace in min/km oder min/Meile, Zielzeit und Zwischenzeiten für 5 km, 10 km, Halbmarathon und Marathon berechnen.">
 <link rel="canonical" href="https://flottrechner.de/pace-rechner/">
 <!-- seo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -16,13 +16,18 @@
 <meta property="og:site_name" content="flottrechner">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Pace-Rechner: Pace, Tempo &amp; Zielzeit berechnen">
-<meta property="og:description" content="Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.">
+<meta property="og:description" content="Pace-Rechner für Läufer: Pace in min/km oder min/Meile, Zielzeit und Zwischenzeiten für 5 km, 10 km, Halbmarathon und Marathon berechnen.">
 <meta property="og:url" content="https://flottrechner.de/pace-rechner/">
 <meta property="og:image" content="https://flottrechner.de/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Pace-Rechner", "item": "https://flottrechner.de/pace-rechner/"}]}, {"@type": "WebApplication", "name": "Pace-Rechner", "url": "https://flottrechner.de/pace-rechner/", "description": "Pace-Rechner für Läufer: Pace in min/km aus Strecke und Zeit berechnen oder die Zielzeit für 5 km, 10 km, Halbmarathon und Marathon ermitteln.", "applicationCategory": "SportsApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was bedeutet Pace beim Laufen?", "acceptedAnswer": {"@type": "Answer", "text": "Die Pace gibt an, wie viele Minuten und Sekunden Sie für einen Kilometer brauchen, zum Beispiel 6:00 min/km. Je kleiner der Wert, desto schneller laufen Sie."}}, {"@type": "Question", "name": "Wie rechne ich km/h in Pace um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie 60 durch die Geschwindigkeit in km/h. 12 km/h ergeben 60 ÷ 12 = 5 Minuten pro Kilometer, also eine Pace von 5:00 min/km."}}, {"@type": "Question", "name": "Wie lang ist ein Halbmarathon genau?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Halbmarathon ist 21,0975 km lang, ein Marathon 42,195 km. Die Schnellwahl-Knöpfe im Rechner setzen diese Strecken automatisch ein."}}, {"@type": "Question", "name": "Kann ich die Pace über die ganze Strecke halten?", "acceptedAnswer": {"@type": "Answer", "text": "Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Pace-Rechner", "item": "https://flottrechner.de/pace-rechner/"}]}, {"@type": "WebApplication", "name": "Pace-Rechner", "url": "https://flottrechner.de/pace-rechner/", "description": "Pace-Rechner für Läufer: Pace in min/km oder min/Meile, Zielzeit und Zwischenzeiten für 5 km, 10 km, Halbmarathon und Marathon berechnen.", "applicationCategory": "SportsApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was bedeutet Pace beim Laufen?", "acceptedAnswer": {"@type": "Answer", "text": "Die Pace gibt an, wie viele Minuten und Sekunden Sie für einen Kilometer brauchen, zum Beispiel 6:00 min/km. Je kleiner der Wert, desto schneller laufen Sie."}}, {"@type": "Question", "name": "Wie rechne ich km/h in Pace um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie 60 durch die Geschwindigkeit in km/h. 12 km/h ergeben 60 ÷ 12 = 5 Minuten pro Kilometer, also eine Pace von 5:00 min/km."}}, {"@type": "Question", "name": "Wie lang ist ein Halbmarathon genau?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Halbmarathon ist 21,0975 km lang, ein Marathon 42,195 km. Die Schnellwahl-Knöpfe im Rechner setzen diese Strecken automatisch ein."}}, {"@type": "Question", "name": "Kann ich die Pace über die ganze Strecke halten?", "acceptedAnswer": {"@type": "Answer", "text": "Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein."}}, {"@type": "Question", "name": "Wie rechne ich Pace in Meilen um?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplizieren Sie die Pace pro Kilometer mit 1,609. Aus 5:00 min/km werden rund 8:03 min pro Meile. Im Rechner stellen Sie dafür einfach die Einheit auf „Meilen“."}}, {"@type": "Question", "name": "Was ist ein negativer Split?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Rennen, bei dem die zweite Hälfte schneller gelaufen wird als die erste. Viele Bestzeiten entstehen so, weil der Läufer am Anfang Kraft spart."}}, {"@type": "Question", "name": "Welche Pace brauche ich für einen Marathon unter 4 Stunden?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Pace von etwa 5:41 min/km. Damit kommen Sie nach 3:59:48 ins Ziel – ohne Puffer. Die meisten planen deshalb etwas schneller."}}]}]}</script>
 <!-- /seo -->
 <link rel="stylesheet" href="../style.css">
+
+
+
+
+
 
 
 <script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
@@ -35,7 +40,7 @@
 
 <main><div class="wrap">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Pace-Rechner</span></nav>
-      <h1>Pace-Rechner</h1>
+                <h1>Pace-Rechner</h1>
   <p class="lead">Berechnen Sie Ihre Pace (min/km) und Geschwindigkeit aus Strecke und Zeit – oder Ihre Zielzeit aus Wunsch-Pace und Strecke.</p>
 
   <section class="card calc" aria-label="Rechner">
@@ -45,8 +50,12 @@
     </div>
     <div class="grid">
       <div>
+        <label for="einheit">Einheit</label>
+        <select id="einheit"><option value="km">Kilometer</option><option value="mi">Meilen</option></select>
+      </div>
+      <div>
         <label for="strecke">Strecke</label>
-        <div class="unit"><input id="strecke" type="text" inputmode="decimal" value="10"><em>km</em></div>
+        <div class="unit"><input id="strecke" type="text" inputmode="decimal" value="10"><em id="u-strecke">km</em></div>
         <div class="presets">
           <button type="button" data-km="5">5 km</button>
           <button type="button" data-km="10">10 km</button>
@@ -59,7 +68,7 @@
         <input id="zeit" type="text" inputmode="numeric" value="55:00">
       </div>
       <div id="f-pace" hidden>
-        <label for="pace">Pace <span class="hint">(mm:ss pro km)</span></label>
+        <label for="pace">Pace <span class="hint" id="h-pace">(mm:ss pro km)</span></label>
         <input id="pace" type="text" inputmode="numeric" value="5:30">
       </div>
     </div>
@@ -73,11 +82,24 @@
         <div><dt>Marathon bei diesem Tempo</dt><dd id="r-m">–</dd></div>
       </dl>
     </div>
+    <details class="splits" id="splits"><summary>Zwischenzeiten anzeigen</summary>
+      <table><thead><tr><th id="s-head">Kilometer</th><th>Zwischenzeit</th></tr></thead><tbody id="s-body"></tbody></table>
+    </details>
     <div class="err" id="err"></div>
   </section>
   <p class="embed-credit"><a href="https://flottrechner.de/pace-rechner/" target="_blank" rel="noopener">Pace-Rechner von flottrechner.de</a></p>
-  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Pace-Rechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/pace-rechner/?embed=1&quot; title=&quot;Pace-Rechner&quot; width=&quot;100%&quot; height=&quot;660&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Pace-Rechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/pace-rechner/?embed=1&quot; title=&quot;Pace-Rechner&quot; width=&quot;100%&quot; height=&quot;714&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:13px&quot;&gt;Pace-Rechner von &lt;a href=&quot;https://flottrechner.de/pace-rechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -94,6 +116,37 @@
     <tbody id="tabelle"></tbody>
   </table>
 
+
+
+
+
+  <!-- more -->
+  <h2>Pace in km/h umrechnen – und zurück</h2>
+  <p>Pace und Geschwindigkeit beschreiben dasselbe Tempo auf zwei Arten. Pace = 60 ÷ Geschwindigkeit in km/h, Geschwindigkeit = 60 ÷ Pace in Minuten. Das ist praktisch auf dem Laufband, das meist km/h anzeigt:</p>
+  <table>
+    <thead><tr><th>Laufband</th><th>Pace</th><th>Laufband</th><th>Pace</th></tr></thead>
+    <tbody>
+      <tr><td>8 km/h</td><td>7:30 min/km</td><td>12 km/h</td><td>5:00 min/km</td></tr>
+      <tr><td>10 km/h</td><td>6:00 min/km</td><td>14 km/h</td><td>4:17 min/km</td></tr>
+    </tbody>
+  </table>
+  <p>Wer mit Meilen rechnet, etwa für Trainingspläne aus den USA, stellt oben die Einheit auf „Meilen“. Eine Meile sind 1,609344 km; eine Pace von 5:00 min/km entspricht rund 8:03 min pro Meile.</p>
+
+  <h2>Zwischenzeiten und Renneinteilung</h2>
+  <p>Unter dem Ergebnis zeigt der Rechner Zwischenzeiten für jeden Kilometer, bei langen Strecken alle fünf Kilometer. Damit können Sie im Wettkampf an jeder Markierung prüfen, ob Sie im Plan liegen. Die Tabelle geht von einem gleichmäßigen Tempo aus, dem sogenannten Even Split.</p>
+  <p>Viele erfahrene Läufer planen einen negativen Split: Die zweite Hälfte wird etwas schneller gelaufen als die erste. Wer zu schnell startet, zahlt dafür häufig auf den letzten Kilometern. Planen Sie die ersten Kilometer deshalb lieber ein paar Sekunden langsamer als Ihre Zielpace.</p>
+
+  <h2>Zielzeit für eine längere Strecke schätzen</h2>
+  <p>Aus einer Bestzeit auf kurzer Strecke lässt sich die Zeit für eine längere Distanz grob schätzen. Verbreitet ist die Formel des Ingenieurs Peter Riegel: Zeit₂ = Zeit₁ × (Strecke₂ ÷ Strecke₁)<sup>1,06</sup>. Der Exponent berücksichtigt, dass das Tempo auf längeren Strecken nachlässt. Beispiel: Wer 10 km in 50:00 Minuten läuft, kommt nach dieser Formel auf etwa 1:50:19 im Halbmarathon und 3:50:01 im Marathon.</p>
+  <p>Solche Prognosen setzen voraus, dass Sie für die längere Strecke ausreichend trainiert haben. Gerade beim Marathon liegen viele Läufer ohne lange Trainingsläufe deutlich über der berechneten Zeit.</p>
+
+  <h2>Welches Tempo im Training?</h2>
+  <p>Die meisten Trainingskilometer laufen Freizeitsportler in einem lockeren Tempo, bei dem sie sich noch unterhalten können. Eine verbreitete Faustregel: Der lockere Dauerlauf liegt etwa eine bis eineinhalb Minuten pro Kilometer langsamer als das 10-km-Wettkampftempo. Für Intervalle auf der Bahn hilft die Spalte „Zeit pro 400 m“ – das ist eine Stadionrunde.</p>
+
+  <h2>Beispiel: 10 km unter 50 Minuten</h2>
+  <p>Wer 10 km in 50:00 Minuten laufen möchte, braucht eine Pace von 5:00 min/km, also 12 km/h. Nach fünf Kilometern sollte die Uhr 25:00 zeigen, eine Stadionrunde dauert 2:00 Minuten. Planen Sie einige Sekunden Puffer ein, denn GPS-Uhren messen im Wettkampf oft etwas mehr Strecke als die offizielle Distanz.</p>
+  <!-- /more -->
+
   <h2>Häufige Fragen</h2>
   <div class="faq">
     <details><summary>Was bedeutet Pace beim Laufen?</summary>
@@ -103,12 +156,18 @@
     <details><summary>Wie lang ist ein Halbmarathon genau?</summary>
       <p>Ein Halbmarathon ist 21,0975 km lang, ein Marathon 42,195 km. Die Schnellwahl-Knöpfe im Rechner setzen diese Strecken automatisch ein.</p></details>
     <details><summary>Kann ich die Pace über die ganze Strecke halten?</summary>
-      <p>Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein.</p></details>
+      <p>Auf langen Strecken lassen die meisten Läufer gegen Ende etwas nach. Planen Sie bei Halbmarathon und Marathon lieber einen kleinen Puffer ein.</p></details><!-- morefaq -->
+    <details><summary>Wie rechne ich Pace in Meilen um?</summary>
+      <p>Multiplizieren Sie die Pace pro Kilometer mit 1,609. Aus 5:00 min/km werden rund 8:03 min pro Meile. Im Rechner stellen Sie dafür einfach die Einheit auf „Meilen“.</p></details>
+    <details><summary>Was ist ein negativer Split?</summary>
+      <p>Ein Rennen, bei dem die zweite Hälfte schneller gelaufen wird als die erste. Viele Bestzeiten entstehen so, weil der Läufer am Anfang Kraft spart.</p></details>
+    <details><summary>Welche Pace brauche ich für einen Marathon unter 4 Stunden?</summary>
+      <p>Eine Pace von etwa 5:41 min/km. Damit kommen Sie nach 3:59:48 ins Ziel – ohne Puffer. Die meisten planen deshalb etwas schneller.</p></details><!-- /morefaq -->
   </div>
 
-  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://worldathletics.org/" rel="noopener">World Athletics: offizielle Wettkampfdistanzen (Marathon 42,195 km)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://worldathletics.org/" rel="noopener">World Athletics: offizielle Wettkampfdistanzen (Marathon 42,195 km)</a></li><li><a href="https://www.jstor.org/stable/27850427" rel="noopener">Riegel, P. S. (1981): Athletic Records and Human Endurance, American Scientist 69</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
   <h2>Passende Rechner</h2>
-  <div class="related"><a href="../spritkostenrechner/">Spritkostenrechner</a><a href="../altersrechner/">Altersrechner</a></div>
+  <div class="related"><a href="../minuten-in-dezimal/">Minuten in Dezimal</a><a href="../spritkostenrechner/">Spritkostenrechner</a><a href="../altersrechner/">Altersrechner</a></div>
 
   <p class="stand">Stand: Dezember 2026.</p>
 </div></main>
@@ -122,7 +181,9 @@
 <script>
 (function(){
   let modus = 'pace';
-  const HM = 21.0975, M = 42.195;
+  const HM = 21.0975, M = 42.195, MI = 1.609344;
+  const mi = () => FR.$('einheit').value === 'mi';
+  const U = () => mi() ? 'mi' : 'km';
   function setModus(m){
     modus = m;
     FR.$('m-pace').setAttribute('aria-pressed', m === 'pace');
@@ -131,31 +192,53 @@
     FR.$('f-pace').hidden = m !== 'zeit';
     calc();
   }
+  function splits(distKm, secPerKm){
+    const unit = mi() ? MI : 1, n = distKm / unit, step = n > 25 ? 5 : 1, out = [];
+    for (let d = step; d < n - 1e-9; d += step) out.push([d, d * unit * secPerKm]);
+    out.push([n, distKm * secPerKm]);
+    FR.$('s-head').textContent = mi() ? 'Meilen' : 'Kilometer';
+    FR.$('s-body').innerHTML = out.map(([d, t]) => `<tr><td>${FR.fmt(d, d % 1 ? 2 : 0)} ${U()}</td><td>${FR.hms(t)}</td></tr>`).join('');
+  }
   function calc(){
-    const km = FR.num(FR.$('strecke').value);
+    FR.$('u-strecke').textContent = U();
+    FR.$('h-pace').textContent = '(mm:ss pro ' + U() + ')';
+    const d = FR.num(FR.$('strecke').value), km = mi() ? d * MI : d;
     const err = FR.$('err'); err.textContent = '';
-    let paceSec;
-    const clear = () => ['r-main','r-kmh','r-400','r-hm','r-m'].forEach(id => FR.$(id).textContent = '–');
-    if (!(km > 0)) { clear(); err.textContent = 'Bitte eine Strecke größer als 0 eingeben.'; return; }
+    let paceSec; // Sekunden pro km
+    const clear = () => { ['r-main','r-kmh','r-400','r-hm','r-m'].forEach(id => FR.$(id).textContent = '–'); FR.$('s-body').innerHTML = ''; };
+    if (!(d > 0)) { clear(); err.textContent = 'Bitte eine Strecke größer als 0 eingeben.'; return; }
     if (modus === 'pace') {
       const t = FR.time(FR.$('zeit').value);
       if (!(t > 0)) { clear(); err.textContent = 'Bitte die Zeit z. B. als 55:00 oder 1:45:30 eingeben.'; return; }
       paceSec = t / km;
-      FR.$('r-main').innerHTML = FR.hms(paceSec) + ' <small>min/km</small>';
+      FR.$('r-main').innerHTML = FR.hms(mi() ? paceSec * MI : paceSec) + ' <small>min/' + U() + '</small>';
     } else {
-      paceSec = FR.time(FR.$('pace').value);
-      if (!(paceSec > 0)) { clear(); err.textContent = 'Bitte die Pace z. B. als 5:30 eingeben.'; return; }
+      const p = FR.time(FR.$('pace').value);
+      if (!(p > 0)) { clear(); err.textContent = 'Bitte die Pace z. B. als 5:30 eingeben.'; return; }
+      paceSec = mi() ? p / MI : p;
       FR.$('r-main').innerHTML = FR.hms(paceSec * km) + ' <small>Zielzeit</small>';
     }
-    FR.$('r-kmh').textContent = FR.fmt(3600 / paceSec, 1) + ' km/h';
+    const kmh = 3600 / paceSec;
+    FR.$('r-kmh').textContent = mi() ? FR.fmt(kmh / MI, 1) + ' mph (' + FR.fmt(kmh, 1) + ' km/h)' : FR.fmt(kmh, 1) + ' km/h';
     FR.$('r-400').textContent = FR.hms(paceSec * 0.4) + ' min';
     FR.$('r-hm').textContent = FR.hms(paceSec * HM);
     FR.$('r-m').textContent = FR.hms(paceSec * M);
+    splits(km, paceSec);
   }
   FR.$('m-pace').onclick = () => setModus('pace');
   FR.$('m-zeit').onclick = () => setModus('zeit');
-  document.querySelectorAll('.presets button').forEach(b => b.onclick = () => { FR.$('strecke').value = b.dataset.km; calc(); });
-  FR.live(['strecke','zeit','pace'], calc);
+  document.querySelectorAll('.presets button').forEach(b => b.onclick = () => {
+    const km = FR.num(b.dataset.km); FR.$('strecke').value = mi() ? FR.fmt(km / MI, 2) : b.dataset.km; calc();
+  });
+  let last = 'km';
+  FR.$('einheit').addEventListener('change', () => {
+    const d = FR.num(FR.$('strecke').value), now = FR.$('einheit').value;
+    if (d > 0 && now !== last) FR.$('strecke').value = FR.fmt(now === 'mi' ? d / MI : d * MI, 2).replace(/,00$/, '');
+    const p = FR.time(FR.$('pace').value);
+    if (p > 0 && now !== last) FR.$('pace').value = FR.hms(now === 'mi' ? p * MI : p / MI);
+    last = now;
+  });
+  FR.live(['einheit','strecke','zeit','pace'], calc);
 
   const rows = [];
   for (let s = 240; s <= 420; s += 15) {

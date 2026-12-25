@@ -8,11 +8,13 @@ SOURCES = {
     "spritkostenrechner": [
         ("ADAC: Spritverbrauch richtig messen und vergleichen", "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/"),
         ("Markttransparenzstelle für Kraftstoffe (Bundeskartellamt)", "https://www.bundeskartellamt.de/DE/Aufgaben/MarkttransparenzstelleFuerKraftstoffe/mtsk_node.html"),
+        ("§ 9 Abs. 1 Nr. 4 EStG – Entfernungspauschale", f"{G}/estg/__9.html"),
     ],
     "mehrwertsteuerrechner": [
         ("§ 12 UStG – Steuersätze", f"{G}/ustg_1980/__12.html"),
         ("Anlage 2 UStG – ermäßigt besteuerte Gegenstände", f"{G}/ustg_1980/anlage_2.html"),
         ("§ 19 UStG – Kleinunternehmer", f"{G}/ustg_1980/__19.html"),
+        ("§ 33 UStDV – Rechnungen über Kleinbeträge", f"{G}/ustdv_1980/__33.html"),
     ],
     "prozentrechner": [
         ("Mathematische Grundlagen der Prozentrechnung (Formeln auf dieser Seite)", "#rechenweg"),
@@ -21,22 +23,48 @@ SOURCES = {
         ("§ 3 ArbZG – Arbeitszeit der Arbeitnehmer", f"{G}/arbzg/__3.html"),
         ("§ 4 ArbZG – Ruhepausen", f"{G}/arbzg/__4.html"),
         ("§ 5 ArbZG – Ruhezeit", f"{G}/arbzg/__5.html"),
+        ("§ 6 ArbZG – Nacht- und Schichtarbeit", f"{G}/arbzg/__6.html"),
+        ("§ 9 ArbZG – Sonn- und Feiertagsruhe", f"{G}/arbzg/__9.html"),
     ],
     "stundenlohnrechner": [
         ("Mindestlohnkommission: Beschluss zur Anpassung 2026/2027", "https://www.mindestlohn-kommission.de/"),
         ("§ 8 SGB IV – Geringfügige Beschäftigung (Minijob)", f"{G}/sgb_4/__8.html"),
+        ("§ 4 TzBfG – Verbot der Diskriminierung von Teilzeitbeschäftigten", f"{G}/tzbfg/__4.html"),
         ("Mindestlohngesetz (MiLoG)", f"{G}/milog/"),
     ],
     "altersrechner": [
-        ("§ 187 und § 188 BGB – Fristbeginn und Fristende", f"{G}/bgb/__187.html"),
+        ("§ 187 BGB – Fristbeginn, Berechnung des Lebensalters", f"{G}/bgb/__187.html"),
+        ("§ 188 BGB – Fristende", f"{G}/bgb/__188.html"),
+        ("§ 2 BGB – Eintritt der Volljährigkeit", f"{G}/bgb/__2.html"),
     ],
     "abfindungsrechner": [
         ("§ 1a KSchG – Abfindungsanspruch bei betriebsbedingter Kündigung", f"{G}/kschg/__1a.html"),
         ("§ 34 EStG – außerordentliche Einkünfte (Fünftelregelung)", f"{G}/estg/__34.html"),
         ("§ 24 EStG – Entschädigungen", f"{G}/estg/__24.html"),
+        ("§ 4 KSchG – Frist für die Kündigungsschutzklage", f"{G}/kschg/__4.html"),
+        ("§ 158 und § 159 SGB III – Ruhen des Anspruchs und Sperrzeit", f"{G}/sgb_3/__158.html"),
     ],
     "pace-rechner": [
         ("World Athletics: offizielle Wettkampfdistanzen (Marathon 42,195 km)", "https://worldathletics.org/"),
+        ("Riegel, P. S. (1981): Athletic Records and Human Endurance, American Scientist 69", "https://www.jstor.org/stable/27850427"),
+    ],
+    "rabattrechner": [
+        ("§ 11 PAngV – Preisangabe bei Preisermäßigungen", f"{G}/pangv_2022/__11.html"),
+    ],
+    "minuten-in-dezimal": [
+        ("Umrechnung: 1 Stunde = 60 Minuten = 100 Industrieminuten (Formeln auf dieser Seite)", "#rechenweg"),
+    ],
+    "pendlerpauschale-rechner": [
+        ("§ 9 Abs. 1 Nr. 4 EStG – Entfernungspauschale", f"{G}/estg/__9.html"),
+        ("§ 4 Abs. 5 Nr. 6c EStG – Tagespauschale (Homeoffice)", f"{G}/estg/__4.html"),
+        ("§ 9a EStG – Arbeitnehmer-Pauschbetrag", f"{G}/estg/__9a.html"),
+        ("Bundesregierung: Höhere Pendlerpauschale ab 2026", "https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/newsletter-verbraucherschutz/steueraenderungsgesetz-bundesrat-2383684"),
+    ],
+    "ueberstundenrechner": [
+        ("§ 612 BGB – Vergütung", f"{G}/bgb/__612.html"),
+        ("§ 3 ArbZG – Arbeitszeit der Arbeitnehmer", f"{G}/arbzg/__3.html"),
+        ("§ 3b EStG – Zuschläge für Sonntags-, Feiertags- oder Nachtarbeit", f"{G}/estg/__3b.html"),
+        ("Mindestlohngesetz (MiLoG)", f"{G}/milog/"),
     ],
 }
 PACE_NOTE = ('<p class="note">Die Zielzeiten gehen von einem gleichmäßigen Tempo aus. '
@@ -111,6 +139,8 @@ for f in sorted(glob.glob("*/index.html")) + ["index.html", "404.html"]:
         s = s.replace("<h2>Passende Rechner</h2>", sources_html(slug) + "<h2>Passende Rechner</h2>", 1)
     if slug == "pace-rechner" and PACE_NOTE not in s:
         s = s.replace("  <h2>Pace-Tabelle", "  " + PACE_NOTE + "\n\n  <h2>Pace-Tabelle", 1)
+    if slug == "minuten-in-dezimal" and 'id="rechenweg"' not in s:
+        s = s.replace("<h2>So wird gerechnet</h2>", '<h2 id="rechenweg">So wird gerechnet</h2>', 1)
     if slug == "prozentrechner" and 'id="rechenweg"' not in s:
         s = s.replace("<h2>Die drei Grundformeln</h2>", '<h2 id="rechenweg">Die drei Grundformeln</h2>', 1)
     open(f, "w").write(s)

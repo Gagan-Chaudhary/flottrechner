@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minuten in Dezimal umrechnen – Rechner &amp; Tabelle</title>
+<meta name="description" content="Minuten in Dezimalstunden umrechnen und zurück: 7:45 Std. = 7,75. Mit Industrieminuten, Umrechnungstabelle und Betrag für Stundenzettel und Lohn.">
+<link rel="canonical" href="https://flottrechner.de/minuten-in-dezimal/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Minuten in Dezimal umrechnen – Rechner &amp; Tabelle">
+<meta property="og:description" content="Minuten in Dezimalstunden umrechnen und zurück: 7:45 Std. = 7,75. Mit Industrieminuten, Umrechnungstabelle und Betrag für Stundenzettel und Lohn.">
+<meta property="og:url" content="https://flottrechner.de/minuten-in-dezimal/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Minuten-in-Dezimal-Rechner", "item": "https://flottrechner.de/minuten-in-dezimal/"}]}, {"@type": "WebApplication", "name": "Minuten-in-Dezimal-Rechner", "url": "https://flottrechner.de/minuten-in-dezimal/", "description": "Minuten in Dezimalstunden umrechnen und zurück: 7:45 Std. = 7,75. Mit Industrieminuten, Umrechnungstabelle und Betrag für Stundenzettel und Lohn.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich Minuten in Dezimal um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die Minuten durch 60. 15 Minuten sind 0,25, 30 Minuten 0,5 und 45 Minuten 0,75 Stunden. Die vollen Stunden bleiben vor dem Komma stehen."}}, {"@type": "Question", "name": "Wie viel sind 20 Minuten als Dezimalzahl?", "acceptedAnswer": {"@type": "Answer", "text": "20 ÷ 60 = 0,333… Stunden, gerundet 0,33. In Industrieminuten sind das 33 Industrieminuten."}}, {"@type": "Question", "name": "Wie rechne ich Dezimalstunden in Minuten um?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplizieren Sie die Nachkommastellen mit 60. 0,6 Stunden sind 0,6 × 60 = 36 Minuten, 2,6 Stunden also 2 Stunden und 36 Minuten."}}, {"@type": "Question", "name": "Wie rechne ich Arbeitszeit in Excel in Dezimal um?", "acceptedAnswer": {"@type": "Answer", "text": "Steht die Zeit als Uhrzeit in einer Zelle, multiplizieren Sie sie mit 24 und formatieren das Ergebnis als Zahl: =A1*24. Aus 07:45 wird dann 7,75."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Industrieminuten und Dezimalstunden?", "acceptedAnswer": {"@type": "Answer", "text": "Es ist dieselbe Einteilung in anderer Schreibweise: 0,75 Dezimalstunden sind 75 Industrieminuten. Beide teilen die Stunde in 100 Teile."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Minuten-in-Dezimal-Rechner</span></nav>
+  <h1>Minuten in Dezimal umrechnen</h1>
+  <p class="lead">Rechnen Sie Stunden und Minuten in Dezimalstunden um – oder Dezimalstunden zurück in Stunden und Minuten. Praktisch für Stundenzettel, Lohnabrechnung und Rechnungen.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Richtung">
+      <button type="button" id="m-dez" aria-pressed="true">Std:Min → Dezimal</button>
+      <button type="button" id="m-zeit" aria-pressed="false">Dezimal → Std:Min</button>
+    </div>
+    <div class="grid" id="f-zeit">
+      <div><label for="std">Stunden</label><div class="unit"><input id="std" type="text" inputmode="numeric" value="7"><em>Std.</em></div></div>
+      <div><label for="min">Minuten</label><div class="unit"><input id="min" type="text" inputmode="numeric" value="45"><em>Min.</em></div></div>
+    </div>
+    <div class="grid" id="f-dez" hidden>
+      <div><label for="dez">Dezimalstunden</label><div class="unit"><input id="dez" type="text" inputmode="decimal" value="7,75"><em>Std.</em></div></div>
+    </div>
+    <div class="grid">
+      <div><label for="lohn">Stundensatz <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 18,00"><em>€</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Stunden und Minuten</dt><dd id="r-hm">–</dd></div>
+        <div><dt>Dezimalstunden</dt><dd id="r-dez">–</dd></div>
+        <div><dt>Industrieminuten</dt><dd id="r-ind">–</dd></div>
+        <div><dt>Betrag</dt><dd id="r-lohn">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/minuten-in-dezimal/" target="_blank" rel="noopener">Minuten in Dezimal umrechnen von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Minuten in Dezimal umrechnen kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/minuten-in-dezimal/?embed=1&quot; title=&quot;Minuten in Dezimal umrechnen&quot; width=&quot;100%&quot; height=&quot;651&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Minuten in Dezimal umrechnen von &lt;a href=&quot;https://flottrechner.de/minuten-in-dezimal/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2 id="rechenweg">So wird gerechnet</h2>
+  <p>Eine Stunde hat 60 Minuten. Um Minuten in Dezimalstunden umzurechnen, teilen Sie die Minuten durch 60 und addieren das Ergebnis zu den vollen Stunden. Beispiel: 7 Stunden 45 Minuten = 7 + 45 ÷ 60 = 7 + 0,75 = 7,75 Stunden.</p>
+  <p>Der Rückweg funktioniert umgekehrt: Die Zahl vor dem Komma sind die vollen Stunden, die Nachkommastellen multiplizieren Sie mit 60. Beispiel: 8,4 Stunden = 8 Stunden und 0,4 × 60 = 24 Minuten, also 8:24.</p>
+
+  <h2>Warum Dezimalstunden?</h2>
+  <p>Mit Uhrzeiten lässt sich schlecht rechnen, weil eine Stunde 60 und nicht 100 Minuten hat. Wer 7:45 Stunden mit einem Stundenlohn von 18 € multiplizieren will, muss die Zeit zuerst in eine Dezimalzahl verwandeln: 7,75 × 18 € = 139,50 €. Deshalb arbeiten Lohnabrechnung, Zeiterfassungssysteme, Handwerkerrechnungen und Tabellenkalkulationen fast immer mit Dezimalstunden.</p>
+
+  <h2>Der häufigste Fehler: 7,30 ist nicht 7:30</h2>
+  <p>7:30 bedeutet sieben Stunden und dreißig Minuten – das sind 7,5 Dezimalstunden. Die Dezimalzahl 7,30 entspricht dagegen nur 7 Stunden und 18 Minuten. Wer auf dem Stundenzettel Uhrzeit und Dezimalzahl verwechselt, verliert bei 30 Minuten zwölf Minuten Arbeitszeit, bei einer Woche mit fünf solchen Tagen also eine volle Stunde. Prüfen Sie deshalb immer, welches Format ein Formular erwartet.</p>
+
+  <h2>Was sind Industrieminuten?</h2>
+  <p>In vielen Betrieben wird die Stunde in 100 Industrieminuten statt 60 Minuten geteilt. Eine Industrieminute ist ein Hundertstel einer Stunde, also 36 Sekunden. 45 normale Minuten sind 75 Industrieminuten – genau die Nachkommastellen der Dezimalstunde 0,75. Der Rechner zeigt die Industrieminuten deshalb gleich mit an.</p>
+
+  <h2>Rundung bei Dezimalstunden</h2>
+  <p>Manche Minutenwerte ergeben keine glatte Dezimalzahl: 10 Minuten sind 0,1666… Stunden. Der Rechner rundet die Anzeige auf zwei Nachkommastellen (0,17), rechnet intern aber genau weiter. Bei langen Stundenlisten lohnt es sich, erst alle Minuten zu addieren und dann umzurechnen, statt jede Zeile einzeln zu runden – so entstehen keine Rundungsdifferenzen.</p>
+
+  <h2>Umrechnungstabelle Minuten in Dezimal</h2>
+  <table>
+    <thead><tr><th>Minuten</th><th>Dezimal</th><th>Minuten</th><th>Dezimal</th></tr></thead>
+    <tbody><tr><td>1</td><td>0,02</td><td>31</td><td>0,52</td></tr><tr><td>2</td><td>0,03</td><td>32</td><td>0,53</td></tr><tr><td>3</td><td>0,05</td><td>33</td><td>0,55</td></tr><tr><td>4</td><td>0,07</td><td>34</td><td>0,57</td></tr><tr><td>5</td><td>0,08</td><td>35</td><td>0,58</td></tr><tr><td>6</td><td>0,10</td><td>36</td><td>0,60</td></tr><tr><td>7</td><td>0,12</td><td>37</td><td>0,62</td></tr><tr><td>8</td><td>0,13</td><td>38</td><td>0,63</td></tr><tr><td>9</td><td>0,15</td><td>39</td><td>0,65</td></tr><tr><td>10</td><td>0,17</td><td>40</td><td>0,67</td></tr><tr><td>11</td><td>0,18</td><td>41</td><td>0,68</td></tr><tr><td>12</td><td>0,20</td><td>42</td><td>0,70</td></tr><tr><td>13</td><td>0,22</td><td>43</td><td>0,72</td></tr><tr><td>14</td><td>0,23</td><td>44</td><td>0,73</td></tr><tr><td>15</td><td>0,25</td><td>45</td><td>0,75</td></tr><tr><td>16</td><td>0,27</td><td>46</td><td>0,77</td></tr><tr><td>17</td><td>0,28</td><td>47</td><td>0,78</td></tr><tr><td>18</td><td>0,30</td><td>48</td><td>0,80</td></tr><tr><td>19</td><td>0,32</td><td>49</td><td>0,82</td></tr><tr><td>20</td><td>0,33</td><td>50</td><td>0,83</td></tr><tr><td>21</td><td>0,35</td><td>51</td><td>0,85</td></tr><tr><td>22</td><td>0,37</td><td>52</td><td>0,87</td></tr><tr><td>23</td><td>0,38</td><td>53</td><td>0,88</td></tr><tr><td>24</td><td>0,40</td><td>54</td><td>0,90</td></tr><tr><td>25</td><td>0,42</td><td>55</td><td>0,92</td></tr><tr><td>26</td><td>0,43</td><td>56</td><td>0,93</td></tr><tr><td>27</td><td>0,45</td><td>57</td><td>0,95</td></tr><tr><td>28</td><td>0,47</td><td>58</td><td>0,97</td></tr><tr><td>29</td><td>0,48</td><td>59</td><td>0,98</td></tr><tr><td>30</td><td>0,50</td><td>60</td><td>1,00</td></tr></tbody>
+  </table>
+
+  <!-- more -->
+  <h2>Beispiel: Stundenzettel für eine Woche</h2>
+  <p>Angenommen, Sie haben in einer Woche 7:45, 8:10, 6:50, 8:00 und 7:35 Stunden gearbeitet. Addieren Sie zuerst die Minuten: 45 + 10 + 50 + 0 + 35 = 140 Minuten, also 2 Stunden und 20 Minuten. Zusammen mit den 36 vollen Stunden ergibt das 38:20 Stunden. Als Dezimalzahl sind das 38 + 20 ÷ 60 = 38,33 Stunden. Bei einem Stundenlohn von 16,50 € entspricht das 632,50 €.</p>
+  <p>Hätten Sie jede Zeile einzeln gerundet umgerechnet (7,75 + 8,17 + 6,83 + 8,00 + 7,58 = 38,33), käme hier zufällig dasselbe heraus. Bei längeren Listen weichen die Summen durch Rundung aber leicht voneinander ab. Rechnen Sie im Zweifel mit Minuten und wandeln Sie erst das Endergebnis um.</p>
+  <!-- /more -->
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie rechne ich Minuten in Dezimal um?</summary>
+      <p>Teilen Sie die Minuten durch 60. 15 Minuten sind 0,25, 30 Minuten 0,5 und 45 Minuten 0,75 Stunden. Die vollen Stunden bleiben vor dem Komma stehen.</p></details>
+    <details><summary>Wie viel sind 20 Minuten als Dezimalzahl?</summary>
+      <p>20 ÷ 60 = 0,333… Stunden, gerundet 0,33. In Industrieminuten sind das 33 Industrieminuten.</p></details>
+    <details><summary>Wie rechne ich Dezimalstunden in Minuten um?</summary>
+      <p>Multiplizieren Sie die Nachkommastellen mit 60. 0,6 Stunden sind 0,6 × 60 = 36 Minuten, 2,6 Stunden also 2 Stunden und 36 Minuten.</p></details>
+    <details><summary>Wie rechne ich Arbeitszeit in Excel in Dezimal um?</summary>
+      <p>Steht die Zeit als Uhrzeit in einer Zelle, multiplizieren Sie sie mit 24 und formatieren das Ergebnis als Zahl: =A1*24. Aus 07:45 wird dann 7,75.</p></details>
+    <details><summary>Was ist der Unterschied zwischen Industrieminuten und Dezimalstunden?</summary>
+      <p>Es ist dieselbe Einteilung in anderer Schreibweise: 0,75 Dezimalstunden sind 75 Industrieminuten. Beide teilen die Stunde in 100 Teile.</p></details>
+  </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="#rechenweg">Umrechnung: 1 Stunde = 60 Minuten = 100 Industrieminuten (Formeln auf dieser Seite)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../arbeitszeitrechner/">Arbeitszeitrechner</a><a href="../ueberstundenrechner/">Überstundenrechner</a><a href="../stundenlohnrechner/">Stundenlohnrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  let modus = 'dez';
+  function setModus(m){
+    modus = m;
+    FR.$('m-dez').setAttribute('aria-pressed', m === 'dez');
+    FR.$('m-zeit').setAttribute('aria-pressed', m === 'zeit');
+    FR.$('f-zeit').hidden = m !== 'dez'; FR.$('f-dez').hidden = m !== 'zeit';
+    calc();
+  }
+  function calc(){
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-hm','r-dez','r-ind','r-lohn'];
+    let h;
+    if (modus === 'dez') {
+      const s = FR.num(FR.$('std').value || '0'), m = FR.num(FR.$('min').value || '0');
+      if (!(s >= 0) || !(m >= 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Stunden und Minuten als Zahlen ab 0 eingeben.'; return; }
+      h = s + m / 60;
+      FR.$('r-main').innerHTML = FR.fmt(h) + ' <small>Dezimalstunden</small>';
+    } else {
+      h = FR.num(FR.$('dez').value);
+      if (!(h >= 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte eine Dezimalzahl ab 0 eingeben, z. B. 7,75.'; return; }
+    }
+    const total = Math.round(h * 60), hh = Math.floor(total / 60), mm = total % 60;
+    const hm = hh + ':' + String(mm).padStart(2, '0');
+    if (modus === 'zeit') FR.$('r-main').innerHTML = hm + ' <small>Std:Min</small>';
+    FR.$('r-hm').textContent = hh + ' Std. ' + mm + ' Min.';
+    FR.$('r-dez').textContent = FR.fmt(h) + ' Std.';
+    FR.$('r-ind').textContent = FR.fmt(h * 100, 0) + ' Industrieminuten';
+    const l = FR.num(FR.$('lohn').value);
+    FR.$('r-lohn').textContent = l > 0 ? FR.eur(h * l) : '–';
+  }
+  FR.$('m-dez').onclick = () => setModus('dez');
+  FR.$('m-zeit').onclick = () => setModus('zeit');
+  FR.live(['std','min','dez','lohn'], calc);
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbeitszeitrechner: Arbeitsstunden mit Pause berechnen</title>
-<meta name="description" content="Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.">
+<meta name="description" content="Arbeitszeit berechnen: für einen Tag oder die ganze Woche, mit Pausen, Dezimalstunden, Über- und Minusstunden, Verdienst und Pausenregeln nach ArbZG.">
 <link rel="canonical" href="https://flottrechner.de/arbeitszeitrechner/">
 <!-- seo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -16,13 +16,14 @@
 <meta property="og:site_name" content="flottrechner">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Arbeitszeitrechner: Arbeitsstunden mit Pause berechnen">
-<meta property="og:description" content="Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.">
+<meta property="og:description" content="Arbeitszeit berechnen: für einen Tag oder die ganze Woche, mit Pausen, Dezimalstunden, Über- und Minusstunden, Verdienst und Pausenregeln nach ArbZG.">
 <meta property="og:url" content="https://flottrechner.de/arbeitszeitrechner/">
 <meta property="og:image" content="https://flottrechner.de/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Arbeitszeitrechner", "item": "https://flottrechner.de/arbeitszeitrechner/"}]}, {"@type": "WebApplication", "name": "Arbeitszeitrechner", "url": "https://flottrechner.de/arbeitszeitrechner/", "description": "Arbeitszeit berechnen: Beginn, Ende und Pause eingeben – mit Dezimalstunden, Wochenstunden, Verdienst und den Pausenregeln nach Arbeitszeitgesetz.", "applicationCategory": "BusinessApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zählt die Pause zur Arbeitszeit?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gesetzliche Ruhepausen sind keine Arbeitszeit und werden in der Regel nicht bezahlt. Der Rechner zieht die Pause deshalb von der Anwesenheitszeit ab."}}, {"@type": "Question", "name": "Wie rechne ich Minuten in Dezimalstunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die Minuten durch 60. 45 Minuten sind 45 ÷ 60 = 0,75 Stunden."}}, {"@type": "Question", "name": "Was gilt bei Nachtschichten?", "acceptedAnswer": {"@type": "Answer", "text": "Liegt das Ende vor dem Beginn, geht der Rechner davon aus, dass die Schicht über Mitternacht geht, und rechnet 24 Stunden hinzu."}}, {"@type": "Question", "name": "Muss mein Arbeitgeber die Arbeitszeit erfassen?", "acceptedAnswer": {"@type": "Answer", "text": "Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Arbeitszeitrechner", "item": "https://flottrechner.de/arbeitszeitrechner/"}]}, {"@type": "WebApplication", "name": "Arbeitszeitrechner", "url": "https://flottrechner.de/arbeitszeitrechner/", "description": "Arbeitszeit berechnen: für einen Tag oder die ganze Woche, mit Pausen, Dezimalstunden, Über- und Minusstunden, Verdienst und Pausenregeln nach ArbZG.", "applicationCategory": "BusinessApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zählt die Pause zur Arbeitszeit?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gesetzliche Ruhepausen sind keine Arbeitszeit und werden in der Regel nicht bezahlt. Der Rechner zieht die Pause deshalb von der Anwesenheitszeit ab."}}, {"@type": "Question", "name": "Wie rechne ich Minuten in Dezimalstunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die Minuten durch 60. 45 Minuten sind 45 ÷ 60 = 0,75 Stunden."}}, {"@type": "Question", "name": "Was gilt bei Nachtschichten?", "acceptedAnswer": {"@type": "Answer", "text": "Liegt das Ende vor dem Beginn, geht der Rechner davon aus, dass die Schicht über Mitternacht geht, und rechnet 24 Stunden hinzu."}}, {"@type": "Question", "name": "Muss mein Arbeitgeber die Arbeitszeit erfassen?", "acceptedAnswer": {"@type": "Answer", "text": "Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag."}}, {"@type": "Question", "name": "Wie viele Stunden darf ich pro Woche arbeiten?", "acceptedAnswer": {"@type": "Answer", "text": "Regulär bis zu 48 Stunden, verteilt auf sechs Werktage mit je acht Stunden. Vorübergehend sind bis zu 60 Stunden möglich, wenn der Durchschnitt von acht Stunden pro Werktag über sechs Monate eingehalten wird."}}, {"@type": "Question", "name": "Wie berechne ich meine Wochenarbeitszeit?", "acceptedAnswer": {"@type": "Answer", "text": "Wählen Sie den Modus „Ganze Woche“ und tragen Sie für jeden Arbeitstag Beginn, Ende und Pause ein. Der Rechner zeigt die Summe und die Differenz zu Ihren vertraglichen Stunden."}}]}]}</script>
 <!-- /seo -->
 <link rel="stylesheet" href="../style.css">
+
 <script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
 </head>
 <body>
@@ -34,30 +35,46 @@
 <main><div class="wrap">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Arbeitszeitrechner</span></nav>
   <h1>Arbeitszeitrechner</h1>
-  <p class="lead">Berechnen Sie Ihre Arbeitszeit aus Beginn, Ende und Pause – mit Hinweis auf die gesetzlichen Pausen und optional Ihrem Verdienst.</p>
+  <p class="lead">Berechnen Sie Ihre Arbeitszeit aus Beginn, Ende und Pause – für einen Tag oder eine ganze Woche, mit Über- und Minusstunden, Hinweis auf die gesetzlichen Pausen und optional Ihrem Verdienst.</p>
 
   <section class="card calc" aria-label="Rechner">
-    <div class="grid">
+    <div class="tabs" role="group" aria-label="Zeitraum">
+      <button type="button" id="m-tag" aria-pressed="true">Ein Tag</button>
+      <button type="button" id="m-woche" aria-pressed="false">Ganze Woche</button>
+    </div>
+    <div class="grid" id="f-tag">
       <div><label for="beginn">Arbeitsbeginn</label><input id="beginn" type="time" value="08:00"></div>
       <div><label for="ende">Arbeitsende</label><input id="ende" type="time" value="16:45"></div>
       <div><label for="pause">Pause</label><div class="unit"><input id="pause" type="text" inputmode="numeric" value="45"><em>Min.</em></div></div>
-      <div><label for="lohn">Stundenlohn <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 15,50"><em>€</em></div></div>
       <div><label for="tage">Arbeitstage pro Woche</label><input id="tage" type="number" min="1" max="7" step="1" value="5"></div>
+    </div>
+    <div id="f-woche" hidden>
+      <table class="week">
+        <thead><tr><th>Tag</th><th>Beginn</th><th>Ende</th><th>Pause (Min.)</th></tr></thead>
+        <tbody id="w-body"></tbody>
+      </table>
+      <p class="hint">Freie Tage einfach leer lassen.</p>
+      <div class="grid"><div><label for="soll">Vertragliche Wochenstunden</label><div class="unit"><input id="soll" type="text" inputmode="decimal" value="40"><em>Std.</em></div></div></div>
+    </div>
+    <div class="grid">
+      <div><label for="lohn">Stundenlohn <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 15,50"><em>€</em></div></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="main" id="r-main">–</div>
       <dl>
         <div><dt>Als Dezimalzahl</dt><dd id="r-dez">–</dd></div>
-        <div><dt>Anwesenheit inkl. Pause</dt><dd id="r-anw">–</dd></div>
-        <div><dt>Pro Woche</dt><dd id="r-woche">–</dd></div>
-        <div><dt>Verdienst pro Tag</dt><dd id="r-lohn">–</dd></div>
+        <div><dt id="d-anw">Anwesenheit inkl. Pause</dt><dd id="r-anw">–</dd></div>
+        <div><dt id="d-woche">Pro Woche</dt><dd id="r-woche">–</dd></div>
+        <div><dt id="d-lohn">Verdienst pro Tag</dt><dd id="r-lohn">–</dd></div>
       </dl>
     </div>
     <div class="err" id="err"></div>
   </section>
   <p class="embed-credit"><a href="https://flottrechner.de/arbeitszeitrechner/" target="_blank" rel="noopener">Arbeitszeitrechner von flottrechner.de</a></p>
-  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Arbeitszeitrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/arbeitszeitrechner/?embed=1&quot; title=&quot;Arbeitszeitrechner&quot; width=&quot;100%&quot; height=&quot;660&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Arbeitszeitrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/arbeitszeitrechner/?embed=1&quot; title=&quot;Arbeitszeitrechner&quot; width=&quot;100%&quot; height=&quot;820&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:13px&quot;&gt;Arbeitszeitrechner von &lt;a href=&quot;https://flottrechner.de/arbeitszeitrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
 
   <h2>So wird gerechnet</h2>
   <p>Arbeitszeit = Ende − Beginn − Pause. Endet die Schicht nach Mitternacht, rechnet der Rechner automatisch über den Tageswechsel. Für die Lohnabrechnung werden Minuten oft als Dezimalzahl angegeben: 7 Stunden 30 Minuten sind 7,5 Stunden.</p>
@@ -87,6 +104,23 @@
     </tbody>
   </table>
 
+  <!-- more -->
+  <h2>Arbeitszeit für die ganze Woche berechnen</h2>
+  <p>Im Modus „Ganze Woche“ tragen Sie für jeden Tag Beginn, Ende und Pause ein. Freie Tage lassen Sie leer. Der Rechner addiert die Arbeitszeit aller Tage, zeigt den Tagesdurchschnitt und vergleicht die Summe mit Ihren vertraglichen Wochenstunden. Liegt sie darüber, sehen Sie die Überstunden, liegt sie darunter, die Minusstunden. Für jeden Tag prüft er außerdem, ob die eingetragene Pause zur Arbeitszeit passt. Was Überstunden in Euro wert sind, berechnet der <a href="../ueberstundenrechner/">Überstundenrechner</a>.</p>
+
+  <h2>Wie viele Stunden pro Woche sind erlaubt?</h2>
+  <p>Das Arbeitszeitgesetz begrenzt die tägliche Arbeitszeit auf acht Stunden an Werktagen. Werktage sind Montag bis Samstag, daraus ergeben sich regulär bis zu 48 Stunden pro Woche. Vorübergehend sind bis zu zehn Stunden am Tag erlaubt, wenn innerhalb von sechs Kalendermonaten oder 24 Wochen im Durchschnitt acht Stunden pro Werktag nicht überschritten werden. Tarifverträge können abweichende Regeln enthalten. Sonn- und Feiertagsarbeit ist grundsätzlich verboten, für viele Branchen gibt es aber Ausnahmen (§§ 9 und 10 ArbZG).</p>
+
+  <h2>Nachtarbeit und Schichtdienst</h2>
+  <p>Als Nachtzeit gilt nach dem Arbeitszeitgesetz die Zeit von 23 bis 6 Uhr. Endet Ihre Schicht nach Mitternacht, geben Sie einfach die Uhrzeiten ein – der Rechner erkennt den Tageswechsel und rechnet richtig. Für Nachtarbeitnehmer gelten besondere Schutzregeln, etwa ein Anspruch auf arbeitsmedizinische Untersuchungen und einen angemessenen Ausgleich durch freie Tage oder einen Zuschlag.</p>
+
+  <h2>Arbeitszeit richtig dokumentieren</h2>
+  <p>Seit einem Beschluss des Bundesarbeitsgerichts vom 13. September 2022 müssen Arbeitgeber ein System zur Erfassung der Arbeitszeit einführen. Für Beschäftigte lohnt sich eine eigene Aufzeichnung trotzdem: Notieren Sie Beginn, Ende und Pausen jedes Tages. Bei Streit über Überstunden ist eine lückenlose Dokumentation das wichtigste Beweismittel. Für Stundenzettel, die Dezimalstunden verlangen, hilft der Rechner <a href="../minuten-in-dezimal/">Minuten in Dezimal</a>.</p>
+
+  <h2>Beispiel: Schicht über Mitternacht</h2>
+  <p>Beginnt eine Nachtschicht um 22:00 Uhr und endet um 6:30 Uhr mit 30 Minuten Pause, ergibt sich eine Anwesenheit von 8:30 Stunden und eine Arbeitszeit von genau 8 Stunden. Der Rechner erkennt, dass das Ende vor dem Beginn liegt, und rechnet automatisch über den Tageswechsel.</p>
+  <!-- /more -->
+
   <h2>Häufige Fragen</h2>
   <div class="faq">
     <details><summary>Zählt die Pause zur Arbeitszeit?</summary>
@@ -96,11 +130,15 @@
     <details><summary>Was gilt bei Nachtschichten?</summary>
       <p>Liegt das Ende vor dem Beginn, geht der Rechner davon aus, dass die Schicht über Mitternacht geht, und rechnet 24 Stunden hinzu.</p></details>
     <details><summary>Muss mein Arbeitgeber die Arbeitszeit erfassen?</summary>
-      <p>Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag.</p></details>
+      <p>Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag.</p></details><!-- morefaq -->
+    <details><summary>Wie viele Stunden darf ich pro Woche arbeiten?</summary>
+      <p>Regulär bis zu 48 Stunden, verteilt auf sechs Werktage mit je acht Stunden. Vorübergehend sind bis zu 60 Stunden möglich, wenn der Durchschnitt von acht Stunden pro Werktag über sechs Monate eingehalten wird.</p></details>
+    <details><summary>Wie berechne ich meine Wochenarbeitszeit?</summary>
+      <p>Wählen Sie den Modus „Ganze Woche“ und tragen Sie für jeden Arbeitstag Beginn, Ende und Pause ein. Der Rechner zeigt die Summe und die Differenz zu Ihren vertraglichen Stunden.</p></details><!-- /morefaq -->
   </div>
-  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/arbzg/__3.html" rel="noopener">§ 3 ArbZG – Arbeitszeit der Arbeitnehmer</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__4.html" rel="noopener">§ 4 ArbZG – Ruhepausen</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__5.html" rel="noopener">§ 5 ArbZG – Ruhezeit</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/arbzg/__3.html" rel="noopener">§ 3 ArbZG – Arbeitszeit der Arbeitnehmer</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__4.html" rel="noopener">§ 4 ArbZG – Ruhepausen</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__5.html" rel="noopener">§ 5 ArbZG – Ruhezeit</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__6.html" rel="noopener">§ 6 ArbZG – Nacht- und Schichtarbeit</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__9.html" rel="noopener">§ 9 ArbZG – Sonn- und Feiertagsruhe</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
   <h2>Passende Rechner</h2>
-  <div class="related"><a href="../stundenlohnrechner/">Stundenlohnrechner</a><a href="../abfindungsrechner/">Abfindungsrechner</a></div>
+  <div class="related"><a href="../ueberstundenrechner/">Überstundenrechner</a><a href="../minuten-in-dezimal/">Minuten in Dezimal</a><a href="../stundenlohnrechner/">Stundenlohnrechner</a></div>
 
   <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
 </div></main>
@@ -113,14 +151,33 @@
 <script src="../app.js"></script>
 <script>
 (function(){
-  function min(t){ const [h,m] = String(t).split(':').map(Number); return (Number.isFinite(h) && Number.isFinite(m)) ? h*60+m : NaN; }
-  const hm = x => Math.floor(x/60) + ' Std. ' + String(Math.round(x%60)).padStart(2,'0') + ' Min.';
-  function calc(){
+  const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+  let modus = 'tag';
+  FR.$('w-body').innerHTML = TAGE.map((t, i) => {
+    const w = i < 5;
+    return `<tr><td>${t}</td><td><input type="time" id="wb${i}" aria-label="${t} Beginn" value="${w ? '08:00' : ''}"></td>` +
+      `<td><input type="time" id="we${i}" aria-label="${t} Ende" value="${w ? '16:30' : ''}"></td>` +
+      `<td><input type="text" inputmode="numeric" id="wp${i}" aria-label="${t} Pause in Minuten" value="${w ? '30' : ''}"></td></tr>`;
+  }).join('');
+  function min(t){ const [h,m] = String(t).split(':').map(Number); return (t && Number.isFinite(h) && Number.isFinite(m)) ? h*60+m : NaN; }
+  const hm = x => { const v = Math.round(Math.abs(x)); return (x < 0 ? '−' : '') + Math.floor(v/60) + ' Std. ' + String(v%60).padStart(2,'0') + ' Min.'; };
+  const pflicht = a => a > 540 ? 45 : a > 360 ? 30 : 0;
+  function setModus(m){
+    modus = m;
+    FR.$('m-tag').setAttribute('aria-pressed', m === 'tag');
+    FR.$('m-woche').setAttribute('aria-pressed', m === 'woche');
+    FR.$('f-tag').hidden = m !== 'tag'; FR.$('f-woche').hidden = m !== 'woche';
+    FR.$('d-anw').textContent = m === 'tag' ? 'Anwesenheit inkl. Pause' : 'Arbeitstage';
+    FR.$('d-woche').textContent = m === 'tag' ? 'Pro Woche' : 'Differenz zum Soll';
+    FR.$('d-lohn').textContent = m === 'tag' ? 'Verdienst pro Tag' : 'Verdienst pro Woche';
+    calc();
+  }
+  const ids = ['r-main','r-dez','r-anw','r-woche','r-lohn'];
+  function tag(){
     const b = min(FR.$('beginn').value), e = min(FR.$('ende').value);
     const p = FR.num(FR.$('pause').value) || 0, lohn = FR.num(FR.$('lohn').value);
     const tage = Math.min(7, Math.max(1, Math.round(FR.num(FR.$('tage').value) || 5)));
-    const err = FR.$('err'); err.textContent = '';
-    const ids = ['r-main','r-dez','r-anw','r-woche','r-lohn'];
+    const err = FR.$('err');
     if (!Number.isFinite(b) || !Number.isFinite(e)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Beginn und Ende eingeben.'; return; }
     let anw = e - b; if (anw <= 0) anw += 1440;
     const arbeit = anw - p;
@@ -130,11 +187,38 @@
     FR.$('r-anw').textContent = hm(anw);
     FR.$('r-woche').textContent = FR.fmt(arbeit*tage/60) + ' Std.';
     FR.$('r-lohn').textContent = lohn > 0 ? FR.eur(arbeit/60*lohn) : '–';
-    const pflicht = arbeit > 540 ? 45 : arbeit > 360 ? 30 : 0;
-    if (p < pflicht) err.textContent = `Hinweis: Bei dieser Arbeitszeit schreibt das Arbeitszeitgesetz mindestens ${pflicht} Minuten Pause vor.`;
+    if (p < pflicht(arbeit)) err.textContent = `Hinweis: Bei dieser Arbeitszeit schreibt das Arbeitszeitgesetz mindestens ${pflicht(arbeit)} Minuten Pause vor.`;
     else if (arbeit > 600) err.textContent = 'Hinweis: Mehr als 10 Stunden Arbeit am Tag sind nach dem Arbeitszeitgesetz in der Regel nicht erlaubt.';
   }
-  FR.live(['beginn','ende','pause','lohn','tage'], calc);
+  function woche(){
+    const err = FR.$('err'), lohn = FR.num(FR.$('lohn').value), soll = FR.num(FR.$('soll').value);
+    let sum = 0, n = 0; const hinweise = [];
+    for (let i = 0; i < 7; i++) {
+      const b = min(FR.$('wb'+i).value), e = min(FR.$('we'+i).value), p = FR.num(FR.$('wp'+i).value) || 0;
+      if (!Number.isFinite(b) && !Number.isFinite(e)) continue;
+      if (!Number.isFinite(b) || !Number.isFinite(e)) { hinweise.push(`${TAGE[i]}: Beginn und Ende angeben`); continue; }
+      let anw = e - b; if (anw <= 0) anw += 1440;
+      const a = anw - p;
+      if (a <= 0) { hinweise.push(`${TAGE[i]}: Pause länger als Anwesenheit`); continue; }
+      if (p < pflicht(a)) hinweise.push(`${TAGE[i]}: mindestens ${pflicht(a)} Min. Pause nötig`);
+      else if (a > 600) hinweise.push(`${TAGE[i]}: mehr als 10 Stunden`);
+      sum += a; n++;
+    }
+    if (!n) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte mindestens einen Arbeitstag ausfüllen.'; return; }
+    FR.$('r-main').innerHTML = hm(sum) + ' <small>pro Woche</small>';
+    FR.$('r-dez').textContent = FR.fmt(sum/60) + ' Std.';
+    FR.$('r-anw').textContent = n + (n === 1 ? ' Tag' : ' Tage') + ' · Ø ' + hm(sum/n);
+    if (soll > 0) { const d = sum - soll*60; FR.$('r-woche').textContent = Math.abs(d) < 0.5 ? 'genau im Soll' : (d > 0 ? '+' : '') + hm(d) + (d > 0 ? ' Überstunden' : ' Minusstunden'); }
+    else FR.$('r-woche').textContent = '–';
+    FR.$('r-lohn').textContent = lohn > 0 ? FR.eur(sum/60*lohn) : '–';
+    if (hinweise.length) err.textContent = 'Hinweis: ' + hinweise.join(' · ');
+    else if (sum > 48*60) err.textContent = 'Hinweis: Mehr als 48 Stunden pro Woche sind nach dem Arbeitszeitgesetz nur vorübergehend und mit Ausgleich zulässig.';
+  }
+  function calc(){ FR.$('err').textContent = ''; modus === 'tag' ? tag() : woche(); }
+  FR.$('m-tag').onclick = () => setModus('tag');
+  FR.$('m-woche').onclick = () => setModus('woche');
+  const w = []; for (let i = 0; i < 7; i++) w.push('wb'+i, 'we'+i, 'wp'+i);
+  FR.live(['beginn','ende','pause','lohn','tage','soll'].concat(w), calc);
 })();
 </script>
 </body>

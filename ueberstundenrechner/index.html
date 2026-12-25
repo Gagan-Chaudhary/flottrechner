@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Überstundenrechner: Überstunden &amp; Vergütung berechnen</title>
+<meta name="description" content="Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.">
+<link rel="canonical" href="https://flottrechner.de/ueberstundenrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Überstundenrechner: Überstunden &amp; Vergütung berechnen">
+<meta property="og:description" content="Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.">
+<meta property="og:url" content="https://flottrechner.de/ueberstundenrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Überstundenrechner", "item": "https://flottrechner.de/ueberstundenrechner/"}]}, {"@type": "WebApplication", "name": "Überstundenrechner", "url": "https://flottrechner.de/ueberstundenrechner/", "description": "Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.", "applicationCategory": "BusinessApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich meine Überstunden?", "acceptedAnswer": {"@type": "Answer", "text": "Ziehen Sie Ihre vertragliche Arbeitszeit von der tatsächlich gearbeiteten Zeit ab. Bei 40 Stunden Soll und 43,5 Stunden Ist sind das 3,5 Überstunden pro Woche."}}, {"@type": "Question", "name": "Wie viel Zuschlag gibt es für Überstunden?", "acceptedAnswer": {"@type": "Answer", "text": "Einen gesetzlichen Zuschlag gibt es nicht. Häufig sehen Tarifverträge 25 % vor, teils mehr. Was für Sie gilt, steht im Arbeits- oder Tarifvertrag."}}, {"@type": "Question", "name": "Muss mein Arbeitgeber Überstunden bezahlen?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn sie angeordnet oder geduldet wurden und keine wirksame Abgeltungsklausel besteht, in der Regel ja – entweder als Geld oder als Freizeitausgleich, je nach Vereinbarung."}}, {"@type": "Question", "name": "Verfallen Überstunden?", "acceptedAnswer": {"@type": "Answer", "text": "Ansprüche verjähren nach drei Jahren. Viele Verträge enthalten aber kürzere Ausschlussfristen von oft drei Monaten. Prüfen Sie Ihren Vertrag und machen Sie Ansprüche rechtzeitig schriftlich geltend."}}, {"@type": "Question", "name": "Sind Überstundenzuschläge 2026 steuerfrei?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Eine allgemeine Steuerbefreiung wurde angekündigt, gilt aber bis Dezember 2026 nicht. Steuerfrei können nur Zuschläge für Sonntags-, Feiertags- und Nachtarbeit sein."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Überstundenrechner</span></nav>
+  <h1>Überstundenrechner</h1>
+  <p class="lead">Berechnen Sie Ihre Überstunden aus Soll- und Ist-Arbeitszeit – und was sie als Geld mit oder ohne Zuschlag oder als Freizeitausgleich wert sind.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="soll">Vertragliche Wochenstunden</label><div class="unit"><input id="soll" type="text" inputmode="decimal" value="40"><em>Std.</em></div></div>
+      <div><label for="ist">Tatsächlich gearbeitet pro Woche</label><div class="unit"><input id="ist" type="text" inputmode="decimal" value="43,5"><em>Std.</em></div></div>
+      <div><label for="wochen">Zeitraum</label><div class="unit"><input id="wochen" type="text" inputmode="numeric" value="4"><em>Wochen</em></div></div>
+      <div><label for="gehalt">Monatsgehalt (brutto)</label><div class="unit"><input id="gehalt" type="text" inputmode="decimal" value="3500"><em>€</em></div></div>
+      <div><label for="zuschlag">Überstundenzuschlag <span class="hint">(laut Vertrag oder Tarif)</span></label><div class="unit"><input id="zuschlag" type="text" inputmode="decimal" value="25"><em>%</em></div></div>
+      <div><label for="tage">Arbeitstage pro Woche</label><input id="tage" type="number" min="1" max="7" step="1" value="5"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Stundenlohn (brutto)</dt><dd id="r-lohn">–</dd></div>
+        <div><dt>Vergütung ohne Zuschlag</dt><dd id="r-ohne">–</dd></div>
+        <div><dt>Vergütung mit Zuschlag</dt><dd id="r-mit">–</dd></div>
+        <div><dt>Als Freizeitausgleich</dt><dd id="r-frei">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/ueberstundenrechner/" target="_blank" rel="noopener">Überstundenrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Überstundenrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/ueberstundenrechner/?embed=1&quot; title=&quot;Überstundenrechner&quot; width=&quot;100%&quot; height=&quot;624&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Überstundenrechner von &lt;a href=&quot;https://flottrechner.de/ueberstundenrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Überstunden = (tatsächliche Wochenstunden − vertragliche Wochenstunden) × Anzahl der Wochen. Der Stundenlohn ergibt sich aus Monatsgehalt ÷ (Wochenstunden × 4,33), denn ein Monat hat im Durchschnitt 52 ÷ 12 ≈ 4,33 Wochen. Vergütung = Überstunden × Stundenlohn × (1 + Zuschlag ÷ 100).</p>
+  <p>Beispiel: Bei 40 Soll- und 43,5 Ist-Stunden fallen pro Woche 3,5 Überstunden an, in vier Wochen also 14 Stunden. Bei 3.500 € brutto beträgt der Stundenlohn rund 20,19 €. Ohne Zuschlag sind die Überstunden 282,69 € wert, mit 25 % Zuschlag 353,37 €. Als Freizeit entsprechen 14 Stunden bei acht Stunden pro Tag 1,75 freien Tagen.</p>
+
+  <h2>Gibt es einen Anspruch auf Bezahlung?</h2>
+  <p>Ein Gesetz, das allgemein einen Überstundenzuschlag vorschreibt, gibt es in Deutschland nicht. Ob und wie Überstunden bezahlt oder ausgeglichen werden, regeln Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung. Fehlt eine Regelung, gilt eine Vergütung nach § 612 BGB als stillschweigend vereinbart, wenn die Mehrarbeit den Umständen nach nur gegen Bezahlung zu erwarten ist. Bei Führungskräften und sehr hohen Gehältern kann das anders sein.</p>
+  <p>Wichtig ist außerdem, dass der Arbeitgeber die Überstunden angeordnet, gebilligt oder zumindest geduldet hat. Wer Überstunden einklagen will, muss sie in der Regel nachweisen können. Notieren Sie deshalb Beginn, Ende und Pausen jedes Arbeitstags.</p>
+
+  <h2>Klauseln, Fristen und Mindestlohn</h2>
+  <ul>
+    <li><strong>„Mit dem Gehalt abgegolten“:</strong> Pauschale Klauseln, nach denen alle Überstunden ohne Grenze mit dem Gehalt abgegolten sind, sind nach der Rechtsprechung des Bundesarbeitsgerichts oft unwirksam, weil nicht erkennbar ist, wie viele Stunden gemeint sind. Eine klar begrenzte Zahl kann dagegen wirksam sein.</li>
+    <li><strong>Ausschlussfristen:</strong> Viele Arbeits- und Tarifverträge verlangen, dass Ansprüche innerhalb von drei Monaten schriftlich geltend gemacht werden. Sonst verfallen sie – auch vor Ablauf der allgemeinen Verjährung von drei Jahren.</li>
+    <li><strong>Mindestlohn:</strong> Jede geleistete Arbeitsstunde muss mindestens mit dem gesetzlichen Mindestlohn bezahlt werden – 13,90 € im Jahr 2026 und 14,60 € ab 2027. Das gilt auch für Überstunden.</li>
+    <li><strong>Arbeitszeitgesetz:</strong> Auch mit Überstunden dürfen werktäglich höchstens zehn Stunden gearbeitet werden, und im Durchschnitt von sechs Monaten nicht mehr als acht Stunden pro Werktag.</li>
+  </ul>
+
+  <h2>Werden Überstundenzuschläge versteuert?</h2>
+  <p>Ja. Überstundenvergütungen und -zuschläge sind normaler Arbeitslohn und unterliegen Lohnsteuer und Sozialabgaben. Eine allgemeine Steuerbefreiung für Überstundenzuschläge war politisch angekündigt, ist aber bis Dezember 2026 nicht in Kraft getreten. Steuerfrei sind unter bestimmten Grenzen nur Zuschläge für Sonntags-, Feiertags- und Nachtarbeit nach § 3b EStG.</p>
+  <p class="note">Der Rechner zeigt Bruttowerte und ersetzt keine Rechtsberatung. Ob Ihnen eine Vergütung zusteht, hängt von Ihrem Vertrag und Ihrer Situation ab.</p>
+
+  <!-- more -->
+  <h2>Freizeitausgleich oder Auszahlung?</h2>
+  <p>Viele Betriebe führen ein Arbeitszeitkonto, auf dem Überstunden gesammelt und später durch freie Tage ausgeglichen werden. Ob Sie stattdessen eine Auszahlung verlangen können, hängt von der Vereinbarung ab. Freizeitausgleich hat den Vorteil, dass keine Steuern und Abgaben anfallen und die Erholung im Vordergrund steht. Eine Auszahlung lohnt sich dagegen, wenn ein Zuschlag vereinbart ist. Endet das Arbeitsverhältnis, müssen noch offene Überstunden auf dem Konto in der Regel ausgezahlt werden, wenn sie nicht mehr in Freizeit ausgeglichen werden können.</p>
+  <p>Für die tägliche Erfassung Ihrer Stunden eignet sich der <a href="../arbeitszeitrechner/">Arbeitszeitrechner</a> im Modus „Ganze Woche“.</p>
+
+  <h2>Überstunden in Teilzeit</h2>
+  <p>Auch Teilzeitbeschäftigte können Überstunden machen, sobald sie mehr als ihre vertragliche Arbeitszeit arbeiten. Das Bundesarbeitsgericht hat Ende 2024 entschieden, dass Regeln Teilzeitkräfte benachteiligen können, wenn Zuschläge erst ab der Stundenzahl einer Vollzeitkraft gezahlt werden. Tragen Sie im Rechner einfach Ihre eigenen vertraglichen Wochenstunden ein.</p>
+  <!-- /more -->
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie berechne ich meine Überstunden?</summary>
+      <p>Ziehen Sie Ihre vertragliche Arbeitszeit von der tatsächlich gearbeiteten Zeit ab. Bei 40 Stunden Soll und 43,5 Stunden Ist sind das 3,5 Überstunden pro Woche.</p></details>
+    <details><summary>Wie viel Zuschlag gibt es für Überstunden?</summary>
+      <p>Einen gesetzlichen Zuschlag gibt es nicht. Häufig sehen Tarifverträge 25 % vor, teils mehr. Was für Sie gilt, steht im Arbeits- oder Tarifvertrag.</p></details>
+    <details><summary>Muss mein Arbeitgeber Überstunden bezahlen?</summary>
+      <p>Wenn sie angeordnet oder geduldet wurden und keine wirksame Abgeltungsklausel besteht, in der Regel ja – entweder als Geld oder als Freizeitausgleich, je nach Vereinbarung.</p></details>
+    <details><summary>Verfallen Überstunden?</summary>
+      <p>Ansprüche verjähren nach drei Jahren. Viele Verträge enthalten aber kürzere Ausschlussfristen von oft drei Monaten. Prüfen Sie Ihren Vertrag und machen Sie Ansprüche rechtzeitig schriftlich geltend.</p></details>
+    <details><summary>Sind Überstundenzuschläge 2026 steuerfrei?</summary>
+      <p>Nein. Eine allgemeine Steuerbefreiung wurde angekündigt, gilt aber bis Dezember 2026 nicht. Steuerfrei können nur Zuschläge für Sonntags-, Feiertags- und Nachtarbeit sein.</p></details>
+  </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/bgb/__612.html" rel="noopener">§ 612 BGB – Vergütung</a></li><li><a href="https://www.gesetze-im-internet.de/arbzg/__3.html" rel="noopener">§ 3 ArbZG – Arbeitszeit der Arbeitnehmer</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__3b.html" rel="noopener">§ 3b EStG – Zuschläge für Sonntags-, Feiertags- oder Nachtarbeit</a></li><li><a href="https://www.gesetze-im-internet.de/milog/" rel="noopener">Mindestlohngesetz (MiLoG)</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../arbeitszeitrechner/">Arbeitszeitrechner</a><a href="../stundenlohnrechner/">Stundenlohnrechner</a><a href="../minuten-in-dezimal/">Minuten in Dezimal</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  const W = 52/12, ML = 13.90;
+  const hm = x => { const v = Math.round(Math.abs(x) * 60); return (x < 0 ? '−' : '') + Math.floor(v/60) + ' Std. ' + String(v%60).padStart(2,'0') + ' Min.'; };
+  function calc(){
+    const soll = FR.num(FR.$('soll').value), ist = FR.num(FR.$('ist').value), wo = FR.num(FR.$('wochen').value);
+    const g = FR.num(FR.$('gehalt').value), z = FR.num(FR.$('zuschlag').value) || 0;
+    const tage = Math.min(7, Math.max(1, Math.round(FR.num(FR.$('tage').value) || 5)));
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-lohn','r-ohne','r-mit','r-frei'];
+    if (!(soll > 0) || !(ist >= 0) || !(wo > 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Soll- und Ist-Stunden sowie den Zeitraum eingeben.'; return; }
+    const ue = (ist - soll) * wo;
+    FR.$('r-main').innerHTML = hm(ue) + ' <small>' + (ue >= 0 ? 'Überstunden' : 'Minusstunden') + '</small>';
+    const lohn = g > 0 ? g / (soll * W) : NaN;
+    FR.$('r-lohn').textContent = g > 0 ? FR.eur(lohn) : '–';
+    const pos = Math.max(0, ue);
+    FR.$('r-ohne').textContent = g > 0 ? FR.eur(pos * lohn) : '–';
+    FR.$('r-mit').textContent = g > 0 ? FR.eur(pos * lohn * (1 + z/100)) + ' (' + FR.fmt(z, z % 1 ? 1 : 0) + ' %)' : '–';
+    FR.$('r-frei').textContent = FR.fmt(pos / (soll / tage), 2) + ' freie Tage';
+    if (ue < 0) err.textContent = 'Sie haben weniger als vereinbart gearbeitet. Ob Minusstunden nachgearbeitet oder verrechnet werden, regelt Ihr Vertrag.';
+    else if (g > 0 && lohn < ML) err.textContent = 'Hinweis: Der Stundenlohn liegt unter dem Mindestlohn von 13,90 € (2026).';
+    else if (ist / tage > 10) err.textContent = 'Hinweis: Mehr als 10 Stunden pro Arbeitstag sind nach dem Arbeitszeitgesetz in der Regel nicht erlaubt.';
+  }
+  FR.live(['soll','ist','wochen','gehalt','zuschlag','tage'], calc);
+})();
+</script>
+</body>
+</html>

@@ -1,17 +1,22 @@
 # flottrechner.de
 
-> Kostenlose Online-Rechner für den Alltag in Deutschland: Fahrtkosten, Mehrwertsteuer, Prozente, Arbeitszeit, Stundenlohn, Alter, Abfindung und Lauf-Pace. Alle Rechner laufen im Browser, ohne Anmeldung.
+> Kostenlose Online-Rechner für den Alltag in Deutschland: Fahrtkosten, Pendlerpauschale, Mehrwertsteuer, Prozente, Rabatte, Arbeitszeit, Überstunden, Stundenlohn, Alter, Abfindung und Lauf-Pace. Alle Rechner laufen im Browser, ohne Anmeldung.
 
 ## Rechner
 
-- [Spritkostenrechner](https://flottrechner.de/spritkostenrechner/): Fahrtkosten und Kosten pro Person aus Strecke, Verbrauch und Spritpreis
-- [Mehrwertsteuerrechner](https://flottrechner.de/mehrwertsteuerrechner/): Brutto, Netto und MwSt mit 19 % und 7 %
-- [Prozentrechner](https://flottrechner.de/prozentrechner/): Prozentwert, Prozentsatz und Veränderung mit Rechenweg
-- [Arbeitszeitrechner](https://flottrechner.de/arbeitszeitrechner/): Arbeitsstunden mit Pausen nach Arbeitszeitgesetz
+- [Spritkostenrechner](https://flottrechner.de/spritkostenrechner/): Fahrtkosten für Benzin, Diesel oder Strom, auch pro Person
+- [Pace-Rechner](https://flottrechner.de/pace-rechner/): Pace, Tempo, Zielzeit und Zwischenzeiten in km oder Meilen
+- [Mehrwertsteuerrechner](https://flottrechner.de/mehrwertsteuerrechner/): Brutto, Netto und MwSt mit 19 % und 7 %, auch aus dem Steuerbetrag
+- [Prozentrechner](https://flottrechner.de/prozentrechner/): Prozentwert, Prozentsatz, Grundwert und Veränderung mit Rechenweg
+- [Rabattrechner](https://flottrechner.de/rabattrechner/): Preis nach Rabatt, Rabatt in Prozent, Originalpreis, zwei Rabatte hintereinander
+- [Arbeitszeitrechner](https://flottrechner.de/arbeitszeitrechner/): Arbeitsstunden mit Pausen für einen Tag oder eine Woche, Über- und Minusstunden
+- [Überstundenrechner](https://flottrechner.de/ueberstundenrechner/): Überstunden aus Soll und Ist, Vergütung mit Zuschlag, Freizeitausgleich
+- [Minuten in Dezimal](https://flottrechner.de/minuten-in-dezimal/): Stunden und Minuten in Dezimalstunden und Industrieminuten umrechnen
 - [Stundenlohnrechner](https://flottrechner.de/stundenlohnrechner/): Monatsgehalt in Stundenlohn umrechnen, Vergleich mit Mindestlohn
-- [Altersrechner](https://flottrechner.de/altersrechner/): Alter auf den Tag genau und Tage bis zum nächsten Geburtstag
+- [Pendlerpauschale-Rechner](https://flottrechner.de/pendlerpauschale-rechner/): Entfernungspauschale 2026 (0,38 € ab km 1), Homeoffice-Pauschale, Steuerersparnis
+- [Altersrechner](https://flottrechner.de/altersrechner/): Alter auf den Tag genau, Tage bis zum Geburtstag, Altersunterschied
 - [Abfindungsrechner](https://flottrechner.de/abfindungsrechner/): Abfindung nach Faustformel (0,5 Monatsgehälter pro Jahr)
-- [Pace-Rechner](https://flottrechner.de/pace-rechner/): Pace, Tempo und Zielzeit für Läufer
+- [Über uns](https://flottrechner.de/ueber-uns/): Betreiber, Methode und Quellen
 
 ## Hinweise
 

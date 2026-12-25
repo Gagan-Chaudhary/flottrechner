@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabattrechner: Preis nach Rabatt &amp; Prozent berechnen</title>
+<meta name="description" content="Rabatt berechnen: reduzierten Preis, Rabatt in Prozent oder ursprünglichen Preis ermitteln – auch für zwei Rabatte hintereinander und Skonto.">
+<link rel="canonical" href="https://flottrechner.de/rabattrechner/">
+<!-- seo -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flottrechner">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Rabattrechner: Preis nach Rabatt &amp; Prozent berechnen">
+<meta property="og:description" content="Rabatt berechnen: reduzierten Preis, Rabatt in Prozent oder ursprünglichen Preis ermitteln – auch für zwei Rabatte hintereinander und Skonto.">
+<meta property="og:url" content="https://flottrechner.de/rabattrechner/">
+<meta property="og:image" content="https://flottrechner.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://flottrechner.de/"}, {"@type": "ListItem", "position": 2, "name": "Rabattrechner", "item": "https://flottrechner.de/rabattrechner/"}]}, {"@type": "WebApplication", "name": "Rabattrechner", "url": "https://flottrechner.de/rabattrechner/", "description": "Rabatt berechnen: reduzierten Preis, Rabatt in Prozent oder ursprünglichen Preis ermitteln – auch für zwei Rabatte hintereinander und Skonto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (im Browser)", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://flottrechner.de/#website"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich den Preis nach einem Rabatt?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplizieren Sie den Preis mit (100 − Rabatt) ÷ 100. Bei 30 % Rabatt auf 60 € also 60 × 0,7 = 42 €."}}, {"@type": "Question", "name": "Wie viel Prozent Rabatt bekomme ich?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die Ersparnis durch den ursprünglichen Preis und multiplizieren Sie mit 100. Von 50 € auf 40 € sind (50 − 40) ÷ 50 × 100 = 20 % Rabatt."}}, {"@type": "Question", "name": "Wie rechne ich vom reduzierten Preis auf den alten Preis zurück?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 42 € nach 30 % Rabatt waren vorher 42 ÷ 0,7 = 60 €."}}, {"@type": "Question", "name": "Ergeben 20 % und 10 % Rabatt zusammen 30 %?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, nur 28 %. Der zweite Rabatt wird vom bereits reduzierten Preis abgezogen."}}, {"@type": "Question", "name": "Wird der Rabatt vom Brutto- oder vom Nettopreis abgezogen?", "acceptedAnswer": {"@type": "Answer", "text": "Im Laden sind Preise für Verbraucher Bruttopreise inklusive Mehrwertsteuer; der Rabatt wird davon abgezogen. Prozentual ist das Ergebnis gleich, egal ob Sie mit Netto oder Brutto rechnen."}}]}]}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="../style.css">
+
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<meta name="robots" content="noindex">')}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">flott<span>rechner</span></a>
+  <nav class="top"><a href="../">Alle Rechner</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Startseite</a> › <span>Rabattrechner</span></nav>
+  <h1>Rabattrechner</h1>
+  <p class="lead">Berechnen Sie den reduzierten Preis, den Rabatt in Prozent oder den ursprünglichen Preis – auch für zwei Rabatte hintereinander.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" data-m="preis" aria-pressed="true">Preis nach Rabatt</button>
+      <button type="button" data-m="prozent" aria-pressed="false">Rabatt in %</button>
+      <button type="button" data-m="original" aria-pressed="false">Ursprünglicher Preis</button>
+    </div>
+    <div class="grid">
+      <div><label for="a" id="la">Ursprünglicher Preis</label><div class="unit"><input id="a" type="text" inputmode="decimal" value="79,99"><em id="ua">€</em></div></div>
+      <div><label for="b" id="lb">Rabatt</label><div class="unit"><input id="b" type="text" inputmode="decimal" value="25"><em id="ub">%</em></div></div>
+      <div id="f-c"><label for="c">Zusätzlicher Rabatt <span class="hint">(optional)</span></label><div class="unit"><input id="c" type="text" inputmode="decimal" placeholder="z. B. 10"><em>%</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Ursprünglicher Preis</dt><dd id="r-alt">–</dd></div>
+        <div><dt>Ersparnis</dt><dd id="r-spar">–</dd></div>
+        <div><dt>Rabatt insgesamt</dt><dd id="r-proz">–</dd></div>
+        <div><dt>Neuer Preis</dt><dd id="r-neu">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+  <p class="embed-credit"><a href="https://flottrechner.de/rabattrechner/" target="_blank" rel="noopener">Rabattrechner von flottrechner.de</a></p>
+  <details class="embed-box" id="einbinden"><summary>Auf deiner Website einbinden</summary><p>Du darfst den Rabattrechner kostenlos auf deiner Website, in deinem Blog oder im Vereinsforum einbinden. Kopiere einfach diesen Code in deine Seite:</p><textarea readonly aria-label="Einbettungscode">&lt;iframe src=&quot;https://flottrechner.de/rabattrechner/?embed=1&quot; title=&quot;Rabattrechner&quot; width=&quot;100%&quot; height=&quot;566&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Rabattrechner von &lt;a href=&quot;https://flottrechner.de/rabattrechner/&quot;&gt;flottrechner.de&lt;/a&gt;&lt;/p&gt;</textarea><button type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);this.textContent='Kopiert ✓'">Code kopieren</button></details>
+  
+  
+
+  <h2>So wird gerechnet</h2>
+  <p>Neuer Preis = ursprünglicher Preis × (1 − Rabatt ÷ 100). Ersparnis = ursprünglicher Preis − neuer Preis. Beispiel: 79,99 € mit 25 % Rabatt ergeben 79,99 × 0,75 = 59,99 €; Sie sparen 20,00 €.</p>
+  <p>Den Rabatt in Prozent erhalten Sie, wenn Sie die Ersparnis durch den ursprünglichen Preis teilen: (alter Preis − neuer Preis) ÷ alter Preis × 100. Ist nur der reduzierte Preis bekannt, rechnen Sie zurück: ursprünglicher Preis = neuer Preis ÷ (1 − Rabatt ÷ 100).</p>
+
+  <h2>Zwei Rabatte sind nicht die Summe</h2>
+  <p>„20 % auf alles, an der Kasse noch einmal 10 %“ klingt nach 30 %, ist aber weniger. Der zweite Rabatt bezieht sich auf den bereits reduzierten Preis: 100 € minus 20 % sind 80 €, davon 10 % weniger sind 72 €. Der Gesamtrabatt beträgt also 28 %, nicht 30 %. Allgemein gilt: Gesamtrabatt = 1 − (1 − r₁) × (1 − r₂). Tragen Sie den zweiten Rabatt im Feld „Zusätzlicher Rabatt“ ein, dann zeigt der Rechner den echten Gesamtrabatt.</p>
+
+  <h2>Rabatte schnell im Kopf rechnen</h2>
+  <ul>
+    <li><strong>10 %</strong>: Komma eine Stelle nach links. 10 % von 49 € sind 4,90 €.</li>
+    <li><strong>25 %</strong>: ein Viertel. 25 % von 80 € sind 20 €.</li>
+    <li><strong>50 %</strong>: die Hälfte.</li>
+    <li><strong>15 %</strong>: 10 % plus die Hälfte davon. 15 % von 60 € sind 6 € + 3 € = 9 €.</li>
+    <li><strong>30 %</strong>: dreimal 10 %. 30 % von 120 € sind 36 €.</li>
+  </ul>
+
+  <h2>Rabatt, Skonto und Streichpreis</h2>
+  <p>Ein <strong>Rabatt</strong> ist ein Preisnachlass, der beim Kauf gewährt wird, etwa im Schlussverkauf oder mit einem Gutscheincode. <strong>Skonto</strong> ist dagegen ein Nachlass für schnelles Bezahlen einer Rechnung, zum Beispiel „2 % Skonto bei Zahlung innerhalb von 10 Tagen“. Gerechnet wird beides gleich; der Rechner funktioniert also auch für Skonto.</p>
+  <p>Wirbt ein Händler gegenüber Verbrauchern mit einer Preisermäßigung für eine Ware, muss er nach § 11 der Preisangabenverordnung den niedrigsten Gesamtpreis angeben, den er in den letzten 30 Tagen vor der Ermäßigung verlangt hat. Ein Vergleich mit einer unverbindlichen Preisempfehlung (UVP) des Herstellers ist etwas anderes als eine echte Preissenkung. Rechnen Sie deshalb im Zweifel mit dem bisherigen eigenen Preis des Händlers.</p>
+
+  <h2>Beispiele</h2>
+  <table>
+    <thead><tr><th>Preis</th><th>− 10 %</th><th>− 20 %</th><th>− 25 %</th><th>− 30 %</th><th>− 50 %</th></tr></thead>
+    <tbody id="tabelle"></tbody>
+  </table>
+
+  <!-- more -->
+  <h2>Beispiel: Lohnt sich das Angebot?</h2>
+  <p>Ein Shop bietet eine Jacke für 129 € an, im Sale mit 30 % Rabatt, und an der Kasse gibt es mit einem Gutscheincode weitere 10 %. Der Rechner zeigt: 129 € × 0,7 = 90,30 €, davon noch einmal 10 % weniger ergibt 81,27 €. Sie sparen 47,73 €, das sind insgesamt 37 % – nicht 40 %.</p>
+  <p>Vergleichen Sie zusätzlich den Endpreis mit anderen Händlern. Ein hoher Prozentsatz bedeutet nicht automatisch einen niedrigen Preis, wenn der Ausgangspreis vorher hoch angesetzt war. Genau deshalb müssen Händler bei Preisermäßigungen den niedrigsten Preis der letzten 30 Tage nennen.</p>
+
+  <h2>Rabatt für Händler: Marge im Blick behalten</h2>
+  <p>Wer selbst verkauft, sollte bedenken, wie stark ein Rabatt den Gewinn schmälert. Kostet eine Ware im Einkauf 60 € und wird für 100 € verkauft, bleiben 40 € Rohertrag. Bei 20 % Rabatt sinkt der Verkaufspreis auf 80 € und der Rohertrag auf 20 € – er halbiert sich also. Um das auszugleichen, müsste doppelt so viel verkauft werden. Mit dem <a href="../prozentrechner/">Prozentrechner</a> lassen sich solche Veränderungen schnell nachrechnen.</p>
+  <!-- /more -->
+
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Wie berechne ich den Preis nach einem Rabatt?</summary>
+      <p>Multiplizieren Sie den Preis mit (100 − Rabatt) ÷ 100. Bei 30 % Rabatt auf 60 € also 60 × 0,7 = 42 €.</p></details>
+    <details><summary>Wie viel Prozent Rabatt bekomme ich?</summary>
+      <p>Teilen Sie die Ersparnis durch den ursprünglichen Preis und multiplizieren Sie mit 100. Von 50 € auf 40 € sind (50 − 40) ÷ 50 × 100 = 20 % Rabatt.</p></details>
+    <details><summary>Wie rechne ich vom reduzierten Preis auf den alten Preis zurück?</summary>
+      <p>Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 42 € nach 30 % Rabatt waren vorher 42 ÷ 0,7 = 60 €.</p></details>
+    <details><summary>Ergeben 20 % und 10 % Rabatt zusammen 30 %?</summary>
+      <p>Nein, nur 28 %. Der zweite Rabatt wird vom bereits reduzierten Preis abgezogen.</p></details>
+    <details><summary>Wird der Rabatt vom Brutto- oder vom Nettopreis abgezogen?</summary>
+      <p>Im Laden sind Preise für Verbraucher Bruttopreise inklusive Mehrwertsteuer; der Rabatt wird davon abgezogen. Prozentual ist das Ergebnis gleich, egal ob Sie mit Netto oder Brutto rechnen.</p></details>
+  </div>
+  <section class="sources" id="quellen"><h2>Quellen</h2><ul><li><a href="https://www.gesetze-im-internet.de/pangv_2022/__11.html" rel="noopener">§ 11 PAngV – Preisangabe bei Preisermäßigungen</a></li></ul><p class="stand">Zuletzt fachlich geprüft: 25. Dezember 2026</p></section>
+  <h2>Passende Rechner</h2>
+  <div class="related"><a href="../prozentrechner/">Prozentrechner</a><a href="../mehrwertsteuerrechner/">Mehrwertsteuerrechner</a></div>
+
+  <p class="stand">Stand: Dezember 2026. Alle Angaben ohne Gewähr.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="../ueber-uns/">Über uns</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  <div>© 2026 flottrechner.de</div>
+</div></footer>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  let m = 'preis';
+  const L = {
+    preis:    ['Ursprünglicher Preis','€','Rabatt','%', true],
+    prozent:  ['Ursprünglicher Preis','€','Neuer Preis','€', false],
+    original: ['Neuer Preis','€','Rabatt','%', true]
+  };
+  function setM(n){
+    m = n;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    const l = L[m]; FR.$('la').textContent = l[0]; FR.$('ua').textContent = l[1]; FR.$('lb').textContent = l[2]; FR.$('ub').textContent = l[3];
+    FR.$('f-c').hidden = !l[4];
+    FR.$('b').value = m === 'prozent' ? '59,99' : '25';
+    FR.$('a').value = m === 'original' ? '59,99' : '79,99';
+    calc();
+  }
+  const pct = x => FR.fmt(x, Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2) + ' %';
+  function calc(){
+    const a = FR.num(FR.$('a').value), b = FR.num(FR.$('b').value);
+    const c = FR.$('f-c').hidden ? 0 : (FR.num(FR.$('c').value) || 0);
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-alt','r-spar','r-proz','r-neu'];
+    const stop = t => { ids.forEach(i => FR.$(i).textContent='–'); err.textContent = t; };
+    if (!(a > 0) || !(b >= 0)) return stop('Bitte positive Zahlen eingeben.');
+    if (m !== 'prozent' && (b >= 100 || c >= 100 || c < 0)) return stop('Ein Rabatt muss zwischen 0 und unter 100 % liegen.');
+    let alt, neu;
+    const faktor = (1 - b/100) * (1 - c/100);
+    if (m === 'preis') { alt = a; neu = a * faktor; FR.$('r-main').innerHTML = FR.eur(neu) + ' <small>neuer Preis</small>'; }
+    else if (m === 'original') { neu = a; alt = a / faktor; FR.$('r-main').innerHTML = FR.eur(alt) + ' <small>ursprünglich</small>'; }
+    else { alt = a; neu = b; if (neu > alt) err.textContent = 'Hinweis: Der neue Preis ist höher als der alte – das ist ein Aufschlag, kein Rabatt.'; FR.$('r-main').innerHTML = pct((alt - neu) / alt * 100) + ' <small>Rabatt</small>'; }
+    FR.$('r-alt').textContent = FR.eur(alt);
+    FR.$('r-spar').textContent = FR.eur(alt - neu);
+    FR.$('r-proz').textContent = pct((alt - neu) / alt * 100);
+    FR.$('r-neu').textContent = FR.eur(neu);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setM(b.dataset.m));
+  FR.live(['a','b','c'], calc);
+  FR.$('tabelle').innerHTML = [10,20,50,100,250,500].map(p =>
+    '<tr><td>' + FR.eur(p) + '</td>' + [10,20,25,30,50].map(r => '<td>' + FR.eur(p * (1 - r/100)) + '</td>').join('') + '</tr>').join('');
+})();
+</script>
+</body>
+</html>

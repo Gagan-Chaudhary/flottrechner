@@ -74,3 +74,7 @@ html.embed main{padding:8px 0}html.embed .embed-credit{display:block;font-size:.
 /* sources */
 .sources ul{padding-left:1.1rem;margin:.4rem 0}.sources li{margin:.25rem 0}.sources .stand{font-size:.85rem;color:var(--muted)}
 @media (max-width:640px){main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+
+/* splits */
+.splits{margin:12px 0 0}.splits summary{cursor:pointer;font-weight:600;color:var(--accent,#0b6e4f)}.splits table{margin:8px 0 0;width:100%}
+.week{width:100%;border-collapse:collapse;margin:4px 0 8px}.week td,.week th{padding:4px 3px;text-align:left}.week input{width:100%;min-width:0;box-sizing:border-box}.week td:first-child{font-weight:600;width:2.6em}

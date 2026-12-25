@@ -5,26 +5,34 @@ SITE = "https://flottrechner.de"
 STAND = "Stand: Dezember 2026. Alle Angaben ohne Gewähr."
 
 TOOLS = [  # slug, Name, Kurzbeschreibung
-    ("spritkostenrechner", "Spritkostenrechner", "Fahrtkosten für Benzin oder Diesel, auch pro Person"),
-    ("pace-rechner", "Pace-Rechner", "Pace, Tempo und Zielzeit für Läufer"),
+    ("spritkostenrechner", "Spritkostenrechner", "Fahrtkosten für Benzin, Diesel oder Strom, auch pro Person"),
+    ("pace-rechner", "Pace-Rechner", "Pace, Tempo, Zielzeit und Zwischenzeiten für Läufer"),
     ("mehrwertsteuerrechner", "Mehrwertsteuerrechner", "Netto, Brutto und MwSt. mit 19 % oder 7 %"),
     ("prozentrechner", "Prozentrechner", "Prozentwert, Grundwert, Prozentsatz und Veränderung"),
-    ("arbeitszeitrechner", "Arbeitszeitrechner", "Arbeitsstunden mit Pausen berechnen"),
+    ("rabattrechner", "Rabattrechner", "Preis nach Rabatt, Rabatt in Prozent und Originalpreis"),
+    ("arbeitszeitrechner", "Arbeitszeitrechner", "Arbeitsstunden mit Pausen, für Tag oder Woche"),
+    ("ueberstundenrechner", "Überstundenrechner", "Überstunden und ihre Vergütung mit Zuschlag"),
+    ("minuten-in-dezimal", "Minuten in Dezimal", "Stunden und Minuten in Dezimalstunden umrechnen"),
     ("stundenlohnrechner", "Stundenlohnrechner", "Vom Monatsgehalt zum Stundenlohn und zurück"),
-    ("altersrechner", "Altersrechner", "Alter auf den Tag genau und Tage bis zum Geburtstag"),
+    ("pendlerpauschale-rechner", "Pendlerpauschale-Rechner", "Entfernungspauschale 2026 mit 0,38 € ab km 1"),
+    ("altersrechner", "Altersrechner", "Alter auf den Tag genau und Altersunterschied"),
     ("abfindungsrechner", "Abfindungsrechner", "Abfindung nach der Faustformel berechnen"),
 ]
 NAME = {s: n for s, n, _ in TOOLS}
 
 RELATED = {
-    "spritkostenrechner": ["pace-rechner", "prozentrechner"],
-    "pace-rechner": ["spritkostenrechner", "altersrechner"],
-    "mehrwertsteuerrechner": ["prozentrechner", "stundenlohnrechner"],
-    "prozentrechner": ["mehrwertsteuerrechner", "spritkostenrechner"],
-    "arbeitszeitrechner": ["stundenlohnrechner", "abfindungsrechner"],
-    "stundenlohnrechner": ["arbeitszeitrechner", "abfindungsrechner"],
+    "spritkostenrechner": ["pendlerpauschale-rechner", "prozentrechner", "pace-rechner"],
+    "pace-rechner": ["minuten-in-dezimal", "spritkostenrechner", "altersrechner"],
+    "mehrwertsteuerrechner": ["rabattrechner", "prozentrechner", "stundenlohnrechner"],
+    "prozentrechner": ["rabattrechner", "mehrwertsteuerrechner", "spritkostenrechner"],
+    "rabattrechner": ["prozentrechner", "mehrwertsteuerrechner"],
+    "arbeitszeitrechner": ["ueberstundenrechner", "minuten-in-dezimal", "stundenlohnrechner"],
+    "ueberstundenrechner": ["arbeitszeitrechner", "stundenlohnrechner", "minuten-in-dezimal"],
+    "minuten-in-dezimal": ["arbeitszeitrechner", "ueberstundenrechner", "stundenlohnrechner"],
+    "stundenlohnrechner": ["ueberstundenrechner", "arbeitszeitrechner", "abfindungsrechner"],
+    "pendlerpauschale-rechner": ["spritkostenrechner", "stundenlohnrechner"],
     "altersrechner": ["pace-rechner", "arbeitszeitrechner"],
-    "abfindungsrechner": ["stundenlohnrechner", "arbeitszeitrechner"],
+    "abfindungsrechner": ["stundenlohnrechner", "ueberstundenrechner"],
 }
 
 def related_html(slug):
@@ -90,12 +98,13 @@ def page(slug):
 @page("mehrwertsteuerrechner")
 def mwst():
     body = """  <h1>Mehrwertsteuerrechner</h1>
-  <p class="lead">Rechnen Sie Netto in Brutto um oder ziehen Sie die Mehrwertsteuer aus einem Bruttobetrag heraus – mit 19 % oder 7 %.</p>
+  <p class="lead">Rechnen Sie Netto in Brutto um, ziehen Sie die Mehrwertsteuer aus einem Bruttobetrag heraus oder ermitteln Sie Netto und Brutto aus dem Steuerbetrag – mit 19 %, 7 % oder eigenem Satz.</p>
 
   <section class="card calc" aria-label="Rechner">
     <div class="tabs" role="group" aria-label="Richtung">
       <button type="button" id="m-netto" aria-pressed="true">Netto → Brutto</button>
       <button type="button" id="m-brutto" aria-pressed="false">Brutto → Netto</button>
+      <button type="button" id="m-steuer" aria-pressed="false">MwSt-Betrag → Netto</button>
     </div>
     <div class="grid">
       <div>
@@ -161,7 +170,8 @@ def mwst():
     modus = m;
     FR.$('m-netto').setAttribute('aria-pressed', m === 'netto');
     FR.$('m-brutto').setAttribute('aria-pressed', m === 'brutto');
-    FR.$('l-betrag').textContent = m === 'netto' ? 'Nettobetrag' : 'Bruttobetrag';
+    FR.$('m-steuer').setAttribute('aria-pressed', m === 'steuer');
+    FR.$('l-betrag').textContent = m === 'netto' ? 'Nettobetrag' : m === 'brutto' ? 'Bruttobetrag' : 'Enthaltene Mehrwertsteuer';
     calc();
   }
   function calc(){
@@ -171,16 +181,23 @@ def mwst():
       ['r-main','r-netto','r-mwst','r-brutto'].forEach(id => FR.$(id).textContent = '–');
       err.textContent = 'Bitte einen Betrag und einen Steuersatz eingeben.'; return;
     }
-    const netto = modus === 'netto' ? b : b / (1 + s/100);
-    const brutto = modus === 'netto' ? b * (1 + s/100) : b;
+    if (modus === 'steuer' && !(s > 0)) {
+      ['r-main','r-netto','r-mwst','r-brutto'].forEach(id => FR.$(id).textContent = '–');
+      err.textContent = 'Für diese Richtung muss der Steuersatz größer als 0 sein.'; return;
+    }
+    const netto = modus === 'netto' ? b : modus === 'brutto' ? b / (1 + s/100) : b / (s/100);
+    const brutto = modus === 'netto' ? b * (1 + s/100) : modus === 'brutto' ? b : netto + b;
     const mwst = brutto - netto;
-    FR.$('r-main').innerHTML = (modus === 'netto' ? FR.eur(brutto) + ' <small>brutto</small>' : FR.eur(netto) + ' <small>netto</small>');
+    FR.$('r-main').innerHTML = modus === 'netto' ? FR.eur(brutto) + ' <small>brutto</small>'
+      : modus === 'brutto' ? FR.eur(netto) + ' <small>netto</small>'
+      : FR.eur(netto) + ' <small>netto</small> · ' + FR.eur(brutto) + ' <small>brutto</small>';
     FR.$('r-netto').textContent = FR.eur(netto);
     FR.$('r-mwst').textContent = FR.eur(mwst) + ' (' + FR.fmt(s, s % 1 ? 1 : 0) + ' %)';
     FR.$('r-brutto').textContent = FR.eur(brutto);
   }
   FR.$('m-netto').onclick = () => setModus('netto');
   FR.$('m-brutto').onclick = () => setModus('brutto');
+  FR.$('m-steuer').onclick = () => setModus('steuer');
   FR.live(['betrag','satz','eigen'], calc);
   FR.$('tabelle').innerHTML = [10,50,100,250,500,1000].map(n =>
     `<tr><td>${FR.eur(n)}</td><td>${FR.eur(n*0.19)}</td><td>${FR.eur(n*1.19)}</td><td>${FR.eur(n*0.07)}</td><td>${FR.eur(n*1.07)}</td></tr>`).join('');
@@ -275,23 +292,37 @@ def prozent():
 @page("arbeitszeitrechner")
 def arbeitszeit():
     body = """  <h1>Arbeitszeitrechner</h1>
-  <p class="lead">Berechnen Sie Ihre Arbeitszeit aus Beginn, Ende und Pause – mit Hinweis auf die gesetzlichen Pausen und optional Ihrem Verdienst.</p>
+  <p class="lead">Berechnen Sie Ihre Arbeitszeit aus Beginn, Ende und Pause – für einen Tag oder eine ganze Woche, mit Über- und Minusstunden, Hinweis auf die gesetzlichen Pausen und optional Ihrem Verdienst.</p>
 
   <section class="card calc" aria-label="Rechner">
-    <div class="grid">
+    <div class="tabs" role="group" aria-label="Zeitraum">
+      <button type="button" id="m-tag" aria-pressed="true">Ein Tag</button>
+      <button type="button" id="m-woche" aria-pressed="false">Ganze Woche</button>
+    </div>
+    <div class="grid" id="f-tag">
       <div><label for="beginn">Arbeitsbeginn</label><input id="beginn" type="time" value="08:00"></div>
       <div><label for="ende">Arbeitsende</label><input id="ende" type="time" value="16:45"></div>
       <div><label for="pause">Pause</label><div class="unit"><input id="pause" type="text" inputmode="numeric" value="45"><em>Min.</em></div></div>
-      <div><label for="lohn">Stundenlohn <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 15,50"><em>€</em></div></div>
       <div><label for="tage">Arbeitstage pro Woche</label><input id="tage" type="number" min="1" max="7" step="1" value="5"></div>
+    </div>
+    <div id="f-woche" hidden>
+      <table class="week">
+        <thead><tr><th>Tag</th><th>Beginn</th><th>Ende</th><th>Pause (Min.)</th></tr></thead>
+        <tbody id="w-body"></tbody>
+      </table>
+      <p class="hint">Freie Tage einfach leer lassen.</p>
+      <div class="grid"><div><label for="soll">Vertragliche Wochenstunden</label><div class="unit"><input id="soll" type="text" inputmode="decimal" value="40"><em>Std.</em></div></div></div>
+    </div>
+    <div class="grid">
+      <div><label for="lohn">Stundenlohn <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 15,50"><em>€</em></div></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="main" id="r-main">–</div>
       <dl>
         <div><dt>Als Dezimalzahl</dt><dd id="r-dez">–</dd></div>
-        <div><dt>Anwesenheit inkl. Pause</dt><dd id="r-anw">–</dd></div>
-        <div><dt>Pro Woche</dt><dd id="r-woche">–</dd></div>
-        <div><dt>Verdienst pro Tag</dt><dd id="r-lohn">–</dd></div>
+        <div><dt id="d-anw">Anwesenheit inkl. Pause</dt><dd id="r-anw">–</dd></div>
+        <div><dt id="d-woche">Pro Woche</dt><dd id="r-woche">–</dd></div>
+        <div><dt id="d-lohn">Verdienst pro Tag</dt><dd id="r-lohn">–</dd></div>
       </dl>
     </div>
     <div class="err" id="err"></div>
@@ -332,14 +363,33 @@ def arbeitszeit():
         ("Muss mein Arbeitgeber die Arbeitszeit erfassen?", "Nach der Rechtsprechung des Bundesarbeitsgerichts müssen Arbeitgeber die Arbeitszeit ihrer Beschäftigten erfassen. Wie genau, regeln Betrieb und Tarifvertrag."),
     ])
     script = """(function(){
-  function min(t){ const [h,m] = String(t).split(':').map(Number); return (Number.isFinite(h) && Number.isFinite(m)) ? h*60+m : NaN; }
-  const hm = x => Math.floor(x/60) + ' Std. ' + String(Math.round(x%60)).padStart(2,'0') + ' Min.';
-  function calc(){
+  const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+  let modus = 'tag';
+  FR.$('w-body').innerHTML = TAGE.map((t, i) => {
+    const w = i < 5;
+    return `<tr><td>${t}</td><td><input type="time" id="wb${i}" aria-label="${t} Beginn" value="${w ? '08:00' : ''}"></td>` +
+      `<td><input type="time" id="we${i}" aria-label="${t} Ende" value="${w ? '16:30' : ''}"></td>` +
+      `<td><input type="text" inputmode="numeric" id="wp${i}" aria-label="${t} Pause in Minuten" value="${w ? '30' : ''}"></td></tr>`;
+  }).join('');
+  function min(t){ const [h,m] = String(t).split(':').map(Number); return (t && Number.isFinite(h) && Number.isFinite(m)) ? h*60+m : NaN; }
+  const hm = x => { const v = Math.round(Math.abs(x)); return (x < 0 ? '−' : '') + Math.floor(v/60) + ' Std. ' + String(v%60).padStart(2,'0') + ' Min.'; };
+  const pflicht = a => a > 540 ? 45 : a > 360 ? 30 : 0;
+  function setModus(m){
+    modus = m;
+    FR.$('m-tag').setAttribute('aria-pressed', m === 'tag');
+    FR.$('m-woche').setAttribute('aria-pressed', m === 'woche');
+    FR.$('f-tag').hidden = m !== 'tag'; FR.$('f-woche').hidden = m !== 'woche';
+    FR.$('d-anw').textContent = m === 'tag' ? 'Anwesenheit inkl. Pause' : 'Arbeitstage';
+    FR.$('d-woche').textContent = m === 'tag' ? 'Pro Woche' : 'Differenz zum Soll';
+    FR.$('d-lohn').textContent = m === 'tag' ? 'Verdienst pro Tag' : 'Verdienst pro Woche';
+    calc();
+  }
+  const ids = ['r-main','r-dez','r-anw','r-woche','r-lohn'];
+  function tag(){
     const b = min(FR.$('beginn').value), e = min(FR.$('ende').value);
     const p = FR.num(FR.$('pause').value) || 0, lohn = FR.num(FR.$('lohn').value);
     const tage = Math.min(7, Math.max(1, Math.round(FR.num(FR.$('tage').value) || 5)));
-    const err = FR.$('err'); err.textContent = '';
-    const ids = ['r-main','r-dez','r-anw','r-woche','r-lohn'];
+    const err = FR.$('err');
     if (!Number.isFinite(b) || !Number.isFinite(e)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Beginn und Ende eingeben.'; return; }
     let anw = e - b; if (anw <= 0) anw += 1440;
     const arbeit = anw - p;
@@ -349,11 +399,38 @@ def arbeitszeit():
     FR.$('r-anw').textContent = hm(anw);
     FR.$('r-woche').textContent = FR.fmt(arbeit*tage/60) + ' Std.';
     FR.$('r-lohn').textContent = lohn > 0 ? FR.eur(arbeit/60*lohn) : '–';
-    const pflicht = arbeit > 540 ? 45 : arbeit > 360 ? 30 : 0;
-    if (p < pflicht) err.textContent = `Hinweis: Bei dieser Arbeitszeit schreibt das Arbeitszeitgesetz mindestens ${pflicht} Minuten Pause vor.`;
+    if (p < pflicht(arbeit)) err.textContent = `Hinweis: Bei dieser Arbeitszeit schreibt das Arbeitszeitgesetz mindestens ${pflicht(arbeit)} Minuten Pause vor.`;
     else if (arbeit > 600) err.textContent = 'Hinweis: Mehr als 10 Stunden Arbeit am Tag sind nach dem Arbeitszeitgesetz in der Regel nicht erlaubt.';
   }
-  FR.live(['beginn','ende','pause','lohn','tage'], calc);
+  function woche(){
+    const err = FR.$('err'), lohn = FR.num(FR.$('lohn').value), soll = FR.num(FR.$('soll').value);
+    let sum = 0, n = 0; const hinweise = [];
+    for (let i = 0; i < 7; i++) {
+      const b = min(FR.$('wb'+i).value), e = min(FR.$('we'+i).value), p = FR.num(FR.$('wp'+i).value) || 0;
+      if (!Number.isFinite(b) && !Number.isFinite(e)) continue;
+      if (!Number.isFinite(b) || !Number.isFinite(e)) { hinweise.push(`${TAGE[i]}: Beginn und Ende angeben`); continue; }
+      let anw = e - b; if (anw <= 0) anw += 1440;
+      const a = anw - p;
+      if (a <= 0) { hinweise.push(`${TAGE[i]}: Pause länger als Anwesenheit`); continue; }
+      if (p < pflicht(a)) hinweise.push(`${TAGE[i]}: mindestens ${pflicht(a)} Min. Pause nötig`);
+      else if (a > 600) hinweise.push(`${TAGE[i]}: mehr als 10 Stunden`);
+      sum += a; n++;
+    }
+    if (!n) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte mindestens einen Arbeitstag ausfüllen.'; return; }
+    FR.$('r-main').innerHTML = hm(sum) + ' <small>pro Woche</small>';
+    FR.$('r-dez').textContent = FR.fmt(sum/60) + ' Std.';
+    FR.$('r-anw').textContent = n + (n === 1 ? ' Tag' : ' Tage') + ' · Ø ' + hm(sum/n);
+    if (soll > 0) { const d = sum - soll*60; FR.$('r-woche').textContent = Math.abs(d) < 0.5 ? 'genau im Soll' : (d > 0 ? '+' : '') + hm(d) + (d > 0 ? ' Überstunden' : ' Minusstunden'); }
+    else FR.$('r-woche').textContent = '–';
+    FR.$('r-lohn').textContent = lohn > 0 ? FR.eur(sum/60*lohn) : '–';
+    if (hinweise.length) err.textContent = 'Hinweis: ' + hinweise.join(' · ');
+    else if (sum > 48*60) err.textContent = 'Hinweis: Mehr als 48 Stunden pro Woche sind nach dem Arbeitszeitgesetz nur vorübergehend und mit Ausgleich zulässig.';
+  }
+  function calc(){ FR.$('err').textContent = ''; modus === 'tag' ? tag() : woche(); }
+  FR.$('m-tag').onclick = () => setModus('tag');
+  FR.$('m-woche').onclick = () => setModus('woche');
+  const w = []; for (let i = 0; i < 7; i++) w.push('wb'+i, 'we'+i, 'wp'+i);
+  FR.live(['beginn','ende','pause','lohn','tage','soll'].concat(w), calc);
 })();"""
     write("arbeitszeitrechner",
           "Arbeitszeitrechner: Arbeitsstunden mit Pause berechnen – flottrechner.de",
@@ -449,20 +526,25 @@ def stundenlohn():
 @page("altersrechner")
 def alter():
     body = """  <h1>Altersrechner</h1>
-  <p class="lead">Berechnen Sie Ihr genaues Alter in Jahren, Monaten und Tagen – und wie lange es noch bis zum nächsten Geburtstag dauert.</p>
+  <p class="lead">Berechnen Sie Ihr genaues Alter in Jahren, Monaten und Tagen, wie lange es noch bis zum nächsten Geburtstag dauert – oder den Altersunterschied zwischen zwei Personen.</p>
 
   <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" id="m-alter" aria-pressed="true">Alter</button>
+      <button type="button" id="m-diff" aria-pressed="false">Altersunterschied</button>
+    </div>
     <div class="grid">
-      <div><label for="geb">Geburtsdatum</label><input id="geb" type="date" value="1990-05-15"></div>
-      <div><label for="stichtag">Stichtag <span class="hint">(Standard: heute)</span></label><input id="stichtag" type="date"></div>
+      <div><label for="geb" id="l-geb">Geburtsdatum</label><input id="geb" type="date" value="1990-05-15"></div>
+      <div><label for="stichtag" id="l-stich">Stichtag <span class="hint">(Standard: heute)</span></label><input id="stichtag" type="date"></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="main" id="r-main">–</div>
       <dl>
-        <div><dt>Alter in Tagen</dt><dd id="r-tage">–</dd></div>
-        <div><dt>Alter in Wochen</dt><dd id="r-wochen">–</dd></div>
-        <div><dt>Nächster Geburtstag</dt><dd id="r-next">–</dd></div>
-        <div><dt>Geboren an einem</dt><dd id="r-wtag">–</dd></div>
+        <div><dt id="d-tage">Alter in Tagen</dt><dd id="r-tage">–</dd></div>
+        <div><dt id="d-wochen">Alter in Wochen</dt><dd id="r-wochen">–</dd></div>
+        <div><dt id="d-monate">Alter in Monaten</dt><dd id="r-monate">–</dd></div>
+        <div><dt id="d-next">Nächster Geburtstag</dt><dd id="r-next">–</dd></div>
+        <div><dt id="d-wtag">Geboren an einem</dt><dd id="r-wtag">–</dd></div>
       </dl>
     </div>
     <div class="err" id="err"></div>
@@ -482,29 +564,58 @@ def alter():
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
   const parse = s => { const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s||''); return m ? new Date(Date.UTC(+m[1], +m[2]-1, +m[3])) : null; };
   const dim = (y, m) => new Date(Date.UTC(y, m+1, 0)).getUTCDate();
-  FR.$('stichtag').value = iso(new Date());
+  const heute = iso(new Date());
+  FR.$('stichtag').value = heute;
+  let modus = 'alter';
   function bday(y, g){ // Geburtstag im Jahr y (29.2. -> 1.3.)
     const m = g.getUTCMonth(), d = g.getUTCDate();
     return (m === 1 && d === 29 && dim(y,1) === 28) ? new Date(Date.UTC(y, 2, 1)) : new Date(Date.UTC(y, m, d));
   }
-  function calc(){
-    const g = parse(FR.$('geb').value), s = parse(FR.$('stichtag').value);
-    const err = FR.$('err'); err.textContent = '';
-    const ids = ['r-main','r-tage','r-wochen','r-next','r-wtag'];
-    if (!g || !s) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte ein gültiges Datum eingeben.'; return; }
-    if (s < g) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Der Stichtag liegt vor dem Geburtsdatum.'; return; }
+  function ymd(g, s){
     let y = s.getUTCFullYear() - g.getUTCFullYear(), mo = s.getUTCMonth() - g.getUTCMonth(), d = s.getUTCDate() - g.getUTCDate();
     if (d < 0) { mo--; let pm = s.getUTCMonth() - 1, py = s.getUTCFullYear(); if (pm < 0) { pm = 11; py--; } d += dim(py, pm); }
     if (mo < 0) { y--; mo += 12; }
+    return [y, mo, d];
+  }
+  function setModus(m){
+    modus = m;
+    FR.$('m-alter').setAttribute('aria-pressed', m === 'alter');
+    FR.$('m-diff').setAttribute('aria-pressed', m === 'diff');
+    FR.$('l-geb').textContent = m === 'alter' ? 'Geburtsdatum' : 'Geburtsdatum Person 1';
+    FR.$('l-stich').innerHTML = m === 'alter' ? 'Stichtag <span class="hint">(Standard: heute)</span>' : 'Geburtsdatum Person 2';
+    if (m === 'diff' && FR.$('stichtag').value === heute) FR.$('stichtag').value = '1993-09-02';
+    if (m === 'alter' && FR.$('stichtag').value === '1993-09-02') FR.$('stichtag').value = heute;
+    FR.$('d-tage').textContent = m === 'alter' ? 'Alter in Tagen' : 'Unterschied in Tagen';
+    FR.$('d-wochen').textContent = m === 'alter' ? 'Alter in Wochen' : 'Unterschied in Wochen';
+    FR.$('d-monate').textContent = m === 'alter' ? 'Alter in Monaten' : 'Unterschied in Monaten';
+    FR.$('d-next').textContent = m === 'alter' ? 'Nächster Geburtstag' : 'Älter ist';
+    FR.$('d-wtag').textContent = m === 'alter' ? 'Geboren an einem' : 'Wochentage der Geburt';
+    calc();
+  }
+  function calc(){
+    let g = parse(FR.$('geb').value), s = parse(FR.$('stichtag').value);
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-tage','r-wochen','r-monate','r-next','r-wtag'];
+    if (!g || !s) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte ein gültiges Datum eingeben.'; return; }
+    let aelter = '';
+    if (modus === 'diff') {
+      if (s < g) { const t = g; g = s; s = t; aelter = 'Person 2'; } else aelter = s > g ? 'Person 1' : 'beide gleich alt';
+      FR.$('r-wtag').textContent = WT[parse(FR.$('geb').value).getUTCDay()] + ' / ' + WT[parse(FR.$('stichtag').value).getUTCDay()];
+    } else if (s < g) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Der Stichtag liegt vor dem Geburtsdatum.'; return; }
+    const [y, mo, d] = ymd(g, s);
     const tage = Math.round((s - g) / 864e5);
-    FR.$('r-main').innerHTML = `${y} <small>Jahre</small> ${mo} <small>Monate</small> ${d} <small>Tage</small>`;
+    FR.$('r-main').innerHTML = `${y} <small>Jahre</small> ${mo} <small>Monate</small> ${d} <small>Tage</small>` + (modus === 'diff' ? ' <small>Unterschied</small>' : '');
     FR.$('r-tage').textContent = tage.toLocaleString('de-DE');
     FR.$('r-wochen').textContent = Math.floor(tage/7).toLocaleString('de-DE') + ' Wochen, ' + (tage%7) + ' Tage';
+    FR.$('r-monate').textContent = (y*12 + mo).toLocaleString('de-DE') + ' volle Monate';
+    if (modus === 'diff') { FR.$('r-next').textContent = aelter; return; }
     let nb = bday(s.getUTCFullYear(), g); if (nb < s) nb = bday(s.getUTCFullYear()+1, g);
     const bis = Math.round((nb - s) / 864e5);
     FR.$('r-next').textContent = bis === 0 ? 'Heute – herzlichen Glückwunsch!' : bis === 1 ? `morgen (${WT[nb.getUTCDay()]})` : `in ${bis} Tagen (${WT[nb.getUTCDay()]})`;
     FR.$('r-wtag').textContent = WT[g.getUTCDay()];
   }
+  FR.$('m-alter').onclick = () => setModus('alter');
+  FR.$('m-diff').onclick = () => setModus('diff');
   FR.live(['geb','stichtag'], calc);
 })();"""
     write("altersrechner",
@@ -571,6 +682,401 @@ def abfindung():
     write("abfindungsrechner",
           "Abfindungsrechner: Abfindung nach Faustformel berechnen – flottrechner.de",
           "Abfindung berechnen: Monatsgehalt und Beschäftigungsjahre eingeben und die Abfindung nach der Faustformel (0,5 Gehälter pro Jahr) und mit anderen Faktoren sehen.",
+          body, script)
+
+# ---------- Minuten in Dezimal ----------
+@page("minuten-in-dezimal")
+def minuten_dezimal():
+    rows = "".join(
+        f"<tr><td>{m}</td><td>{m/60:.2f}".replace(".", ",") + f"</td><td>{m+30}</td><td>{(m+30)/60:.2f}".replace(".", ",") + "</td></tr>"
+        for m in range(1, 31))
+    body = """  <h1>Minuten in Dezimal umrechnen</h1>
+  <p class="lead">Rechnen Sie Stunden und Minuten in Dezimalstunden um – oder Dezimalstunden zurück in Stunden und Minuten. Praktisch für Stundenzettel, Lohnabrechnung und Rechnungen.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Richtung">
+      <button type="button" id="m-dez" aria-pressed="true">Std:Min → Dezimal</button>
+      <button type="button" id="m-zeit" aria-pressed="false">Dezimal → Std:Min</button>
+    </div>
+    <div class="grid" id="f-zeit">
+      <div><label for="std">Stunden</label><div class="unit"><input id="std" type="text" inputmode="numeric" value="7"><em>Std.</em></div></div>
+      <div><label for="min">Minuten</label><div class="unit"><input id="min" type="text" inputmode="numeric" value="45"><em>Min.</em></div></div>
+    </div>
+    <div class="grid" id="f-dez" hidden>
+      <div><label for="dez">Dezimalstunden</label><div class="unit"><input id="dez" type="text" inputmode="decimal" value="7,75"><em>Std.</em></div></div>
+    </div>
+    <div class="grid">
+      <div><label for="lohn">Stundensatz <span class="hint">(optional)</span></label><div class="unit"><input id="lohn" type="text" inputmode="decimal" placeholder="z. B. 18,00"><em>€</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Stunden und Minuten</dt><dd id="r-hm">–</dd></div>
+        <div><dt>Dezimalstunden</dt><dd id="r-dez">–</dd></div>
+        <div><dt>Industrieminuten</dt><dd id="r-ind">–</dd></div>
+        <div><dt>Betrag</dt><dd id="r-lohn">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2>So wird gerechnet</h2>
+  <p>Eine Stunde hat 60 Minuten. Um Minuten in Dezimalstunden umzurechnen, teilen Sie die Minuten durch 60 und addieren das Ergebnis zu den vollen Stunden. Beispiel: 7 Stunden 45 Minuten = 7 + 45 ÷ 60 = 7 + 0,75 = 7,75 Stunden.</p>
+  <p>Der Rückweg funktioniert umgekehrt: Die Zahl vor dem Komma sind die vollen Stunden, die Nachkommastellen multiplizieren Sie mit 60. Beispiel: 8,4 Stunden = 8 Stunden und 0,4 × 60 = 24 Minuten, also 8:24.</p>
+
+  <h2>Warum Dezimalstunden?</h2>
+  <p>Mit Uhrzeiten lässt sich schlecht rechnen, weil eine Stunde 60 und nicht 100 Minuten hat. Wer 7:45 Stunden mit einem Stundenlohn von 18 € multiplizieren will, muss die Zeit zuerst in eine Dezimalzahl verwandeln: 7,75 × 18 € = 139,50 €. Deshalb arbeiten Lohnabrechnung, Zeiterfassungssysteme, Handwerkerrechnungen und Tabellenkalkulationen fast immer mit Dezimalstunden.</p>
+
+  <h2>Der häufigste Fehler: 7,30 ist nicht 7:30</h2>
+  <p>7:30 bedeutet sieben Stunden und dreißig Minuten – das sind 7,5 Dezimalstunden. Die Dezimalzahl 7,30 entspricht dagegen nur 7 Stunden und 18 Minuten. Wer auf dem Stundenzettel Uhrzeit und Dezimalzahl verwechselt, verliert bei 30 Minuten zwölf Minuten Arbeitszeit, bei einer Woche mit fünf solchen Tagen also eine volle Stunde. Prüfen Sie deshalb immer, welches Format ein Formular erwartet.</p>
+
+  <h2>Was sind Industrieminuten?</h2>
+  <p>In vielen Betrieben wird die Stunde in 100 Industrieminuten statt 60 Minuten geteilt. Eine Industrieminute ist ein Hundertstel einer Stunde, also 36 Sekunden. 45 normale Minuten sind 75 Industrieminuten – genau die Nachkommastellen der Dezimalstunde 0,75. Der Rechner zeigt die Industrieminuten deshalb gleich mit an.</p>
+
+  <h2>Rundung bei Dezimalstunden</h2>
+  <p>Manche Minutenwerte ergeben keine glatte Dezimalzahl: 10 Minuten sind 0,1666… Stunden. Der Rechner rundet die Anzeige auf zwei Nachkommastellen (0,17), rechnet intern aber genau weiter. Bei langen Stundenlisten lohnt es sich, erst alle Minuten zu addieren und dann umzurechnen, statt jede Zeile einzeln zu runden – so entstehen keine Rundungsdifferenzen.</p>
+
+  <h2>Umrechnungstabelle Minuten in Dezimal</h2>
+  <table>
+    <thead><tr><th>Minuten</th><th>Dezimal</th><th>Minuten</th><th>Dezimal</th></tr></thead>
+    <tbody>""" + rows + """</tbody>
+  </table>
+
+  """ + faq([
+        ("Wie rechne ich Minuten in Dezimal um?", "Teilen Sie die Minuten durch 60. 15 Minuten sind 0,25, 30 Minuten 0,5 und 45 Minuten 0,75 Stunden. Die vollen Stunden bleiben vor dem Komma stehen."),
+        ("Wie viel sind 20 Minuten als Dezimalzahl?", "20 ÷ 60 = 0,333… Stunden, gerundet 0,33. In Industrieminuten sind das 33 Industrieminuten."),
+        ("Wie rechne ich Dezimalstunden in Minuten um?", "Multiplizieren Sie die Nachkommastellen mit 60. 0,6 Stunden sind 0,6 × 60 = 36 Minuten, 2,6 Stunden also 2 Stunden und 36 Minuten."),
+        ("Wie rechne ich Arbeitszeit in Excel in Dezimal um?", "Steht die Zeit als Uhrzeit in einer Zelle, multiplizieren Sie sie mit 24 und formatieren das Ergebnis als Zahl: =A1*24. Aus 07:45 wird dann 7,75."),
+        ("Was ist der Unterschied zwischen Industrieminuten und Dezimalstunden?", "Es ist dieselbe Einteilung in anderer Schreibweise: 0,75 Dezimalstunden sind 75 Industrieminuten. Beide teilen die Stunde in 100 Teile."),
+    ])
+    script = """(function(){
+  let modus = 'dez';
+  function setModus(m){
+    modus = m;
+    FR.$('m-dez').setAttribute('aria-pressed', m === 'dez');
+    FR.$('m-zeit').setAttribute('aria-pressed', m === 'zeit');
+    FR.$('f-zeit').hidden = m !== 'dez'; FR.$('f-dez').hidden = m !== 'zeit';
+    calc();
+  }
+  function calc(){
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-hm','r-dez','r-ind','r-lohn'];
+    let h;
+    if (modus === 'dez') {
+      const s = FR.num(FR.$('std').value || '0'), m = FR.num(FR.$('min').value || '0');
+      if (!(s >= 0) || !(m >= 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Stunden und Minuten als Zahlen ab 0 eingeben.'; return; }
+      h = s + m / 60;
+      FR.$('r-main').innerHTML = FR.fmt(h) + ' <small>Dezimalstunden</small>';
+    } else {
+      h = FR.num(FR.$('dez').value);
+      if (!(h >= 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte eine Dezimalzahl ab 0 eingeben, z. B. 7,75.'; return; }
+    }
+    const total = Math.round(h * 60), hh = Math.floor(total / 60), mm = total % 60;
+    const hm = hh + ':' + String(mm).padStart(2, '0');
+    if (modus === 'zeit') FR.$('r-main').innerHTML = hm + ' <small>Std:Min</small>';
+    FR.$('r-hm').textContent = hh + ' Std. ' + mm + ' Min.';
+    FR.$('r-dez').textContent = FR.fmt(h) + ' Std.';
+    FR.$('r-ind').textContent = FR.fmt(h * 100, 0) + ' Industrieminuten';
+    const l = FR.num(FR.$('lohn').value);
+    FR.$('r-lohn').textContent = l > 0 ? FR.eur(h * l) : '–';
+  }
+  FR.$('m-dez').onclick = () => setModus('dez');
+  FR.$('m-zeit').onclick = () => setModus('zeit');
+  FR.live(['std','min','dez','lohn'], calc);
+})();"""
+    write("minuten-in-dezimal",
+          "Minuten in Dezimal umrechnen: Rechner & Tabelle – flottrechner.de",
+          "Minuten in Dezimalstunden umrechnen und zurück: 7:45 Std. = 7,75. Mit Industrieminuten, Umrechnungstabelle und Betrag für Stundenzettel und Lohn.",
+          body, script)
+
+# ---------- Rabattrechner ----------
+@page("rabattrechner")
+def rabatt():
+    body = """  <h1>Rabattrechner</h1>
+  <p class="lead">Berechnen Sie den reduzierten Preis, den Rabatt in Prozent oder den ursprünglichen Preis – auch für zwei Rabatte hintereinander.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="tabs" role="group" aria-label="Was möchten Sie berechnen?">
+      <button type="button" data-m="preis" aria-pressed="true">Preis nach Rabatt</button>
+      <button type="button" data-m="prozent" aria-pressed="false">Rabatt in %</button>
+      <button type="button" data-m="original" aria-pressed="false">Ursprünglicher Preis</button>
+    </div>
+    <div class="grid">
+      <div><label for="a" id="la">Ursprünglicher Preis</label><div class="unit"><input id="a" type="text" inputmode="decimal" value="79,99"><em id="ua">€</em></div></div>
+      <div><label for="b" id="lb">Rabatt</label><div class="unit"><input id="b" type="text" inputmode="decimal" value="25"><em id="ub">%</em></div></div>
+      <div id="f-c"><label for="c">Zusätzlicher Rabatt <span class="hint">(optional)</span></label><div class="unit"><input id="c" type="text" inputmode="decimal" placeholder="z. B. 10"><em>%</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Ursprünglicher Preis</dt><dd id="r-alt">–</dd></div>
+        <div><dt>Ersparnis</dt><dd id="r-spar">–</dd></div>
+        <div><dt>Rabatt insgesamt</dt><dd id="r-proz">–</dd></div>
+        <div><dt>Neuer Preis</dt><dd id="r-neu">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2>So wird gerechnet</h2>
+  <p>Neuer Preis = ursprünglicher Preis × (1 − Rabatt ÷ 100). Ersparnis = ursprünglicher Preis − neuer Preis. Beispiel: 79,99 € mit 25 % Rabatt ergeben 79,99 × 0,75 = 59,99 €; Sie sparen 20,00 €.</p>
+  <p>Den Rabatt in Prozent erhalten Sie, wenn Sie die Ersparnis durch den ursprünglichen Preis teilen: (alter Preis − neuer Preis) ÷ alter Preis × 100. Ist nur der reduzierte Preis bekannt, rechnen Sie zurück: ursprünglicher Preis = neuer Preis ÷ (1 − Rabatt ÷ 100).</p>
+
+  <h2>Zwei Rabatte sind nicht die Summe</h2>
+  <p>„20 % auf alles, an der Kasse noch einmal 10 %“ klingt nach 30 %, ist aber weniger. Der zweite Rabatt bezieht sich auf den bereits reduzierten Preis: 100 € minus 20 % sind 80 €, davon 10 % weniger sind 72 €. Der Gesamtrabatt beträgt also 28 %, nicht 30 %. Allgemein gilt: Gesamtrabatt = 1 − (1 − r₁) × (1 − r₂). Tragen Sie den zweiten Rabatt im Feld „Zusätzlicher Rabatt“ ein, dann zeigt der Rechner den echten Gesamtrabatt.</p>
+
+  <h2>Rabatte schnell im Kopf rechnen</h2>
+  <ul>
+    <li><strong>10 %</strong>: Komma eine Stelle nach links. 10 % von 49 € sind 4,90 €.</li>
+    <li><strong>25 %</strong>: ein Viertel. 25 % von 80 € sind 20 €.</li>
+    <li><strong>50 %</strong>: die Hälfte.</li>
+    <li><strong>15 %</strong>: 10 % plus die Hälfte davon. 15 % von 60 € sind 6 € + 3 € = 9 €.</li>
+    <li><strong>30 %</strong>: dreimal 10 %. 30 % von 120 € sind 36 €.</li>
+  </ul>
+
+  <h2>Rabatt, Skonto und Streichpreis</h2>
+  <p>Ein <strong>Rabatt</strong> ist ein Preisnachlass, der beim Kauf gewährt wird, etwa im Schlussverkauf oder mit einem Gutscheincode. <strong>Skonto</strong> ist dagegen ein Nachlass für schnelles Bezahlen einer Rechnung, zum Beispiel „2 % Skonto bei Zahlung innerhalb von 10 Tagen“. Gerechnet wird beides gleich; der Rechner funktioniert also auch für Skonto.</p>
+  <p>Wirbt ein Händler gegenüber Verbrauchern mit einer Preisermäßigung für eine Ware, muss er nach § 11 der Preisangabenverordnung den niedrigsten Gesamtpreis angeben, den er in den letzten 30 Tagen vor der Ermäßigung verlangt hat. Ein Vergleich mit einer unverbindlichen Preisempfehlung (UVP) des Herstellers ist etwas anderes als eine echte Preissenkung. Rechnen Sie deshalb im Zweifel mit dem bisherigen eigenen Preis des Händlers.</p>
+
+  <h2>Beispiele</h2>
+  <table>
+    <thead><tr><th>Preis</th><th>− 10 %</th><th>− 20 %</th><th>− 25 %</th><th>− 30 %</th><th>− 50 %</th></tr></thead>
+    <tbody id="tabelle"></tbody>
+  </table>
+
+  """ + faq([
+        ("Wie berechne ich den Preis nach einem Rabatt?", "Multiplizieren Sie den Preis mit (100 − Rabatt) ÷ 100. Bei 30 % Rabatt auf 60 € also 60 × 0,7 = 42 €."),
+        ("Wie viel Prozent Rabatt bekomme ich?", "Teilen Sie die Ersparnis durch den ursprünglichen Preis und multiplizieren Sie mit 100. Von 50 € auf 40 € sind (50 − 40) ÷ 50 × 100 = 20 % Rabatt."),
+        ("Wie rechne ich vom reduzierten Preis auf den alten Preis zurück?", "Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 42 € nach 30 % Rabatt waren vorher 42 ÷ 0,7 = 60 €."),
+        ("Ergeben 20 % und 10 % Rabatt zusammen 30 %?", "Nein, nur 28 %. Der zweite Rabatt wird vom bereits reduzierten Preis abgezogen."),
+        ("Wird der Rabatt vom Brutto- oder vom Nettopreis abgezogen?", "Im Laden sind Preise für Verbraucher Bruttopreise inklusive Mehrwertsteuer; der Rabatt wird davon abgezogen. Prozentual ist das Ergebnis gleich, egal ob Sie mit Netto oder Brutto rechnen."),
+    ])
+    script = """(function(){
+  let m = 'preis';
+  const L = {
+    preis:    ['Ursprünglicher Preis','€','Rabatt','%', true],
+    prozent:  ['Ursprünglicher Preis','€','Neuer Preis','€', false],
+    original: ['Neuer Preis','€','Rabatt','%', true]
+  };
+  function setM(n){
+    m = n;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    const l = L[m]; FR.$('la').textContent = l[0]; FR.$('ua').textContent = l[1]; FR.$('lb').textContent = l[2]; FR.$('ub').textContent = l[3];
+    FR.$('f-c').hidden = !l[4];
+    FR.$('b').value = m === 'prozent' ? '59,99' : '25';
+    FR.$('a').value = m === 'original' ? '59,99' : '79,99';
+    calc();
+  }
+  const pct = x => FR.fmt(x, Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2) + ' %';
+  function calc(){
+    const a = FR.num(FR.$('a').value), b = FR.num(FR.$('b').value);
+    const c = FR.$('f-c').hidden ? 0 : (FR.num(FR.$('c').value) || 0);
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-alt','r-spar','r-proz','r-neu'];
+    const stop = t => { ids.forEach(i => FR.$(i).textContent='–'); err.textContent = t; };
+    if (!(a > 0) || !(b >= 0)) return stop('Bitte positive Zahlen eingeben.');
+    if (m !== 'prozent' && (b >= 100 || c >= 100 || c < 0)) return stop('Ein Rabatt muss zwischen 0 und unter 100 % liegen.');
+    let alt, neu;
+    const faktor = (1 - b/100) * (1 - c/100);
+    if (m === 'preis') { alt = a; neu = a * faktor; FR.$('r-main').innerHTML = FR.eur(neu) + ' <small>neuer Preis</small>'; }
+    else if (m === 'original') { neu = a; alt = a / faktor; FR.$('r-main').innerHTML = FR.eur(alt) + ' <small>ursprünglich</small>'; }
+    else { alt = a; neu = b; if (neu > alt) err.textContent = 'Hinweis: Der neue Preis ist höher als der alte – das ist ein Aufschlag, kein Rabatt.'; FR.$('r-main').innerHTML = pct((alt - neu) / alt * 100) + ' <small>Rabatt</small>'; }
+    FR.$('r-alt').textContent = FR.eur(alt);
+    FR.$('r-spar').textContent = FR.eur(alt - neu);
+    FR.$('r-proz').textContent = pct((alt - neu) / alt * 100);
+    FR.$('r-neu').textContent = FR.eur(neu);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setM(b.dataset.m));
+  FR.live(['a','b','c'], calc);
+  FR.$('tabelle').innerHTML = [10,20,50,100,250,500].map(p =>
+    '<tr><td>' + FR.eur(p) + '</td>' + [10,20,25,30,50].map(r => '<td>' + FR.eur(p * (1 - r/100)) + '</td>').join('') + '</tr>').join('');
+})();"""
+    write("rabattrechner",
+          "Rabattrechner: Preis nach Rabatt & Prozent berechnen – flottrechner.de",
+          "Rabatt berechnen: reduzierten Preis, Rabatt in Prozent oder ursprünglichen Preis ermitteln – auch für zwei Rabatte hintereinander und Skonto.",
+          body, script)
+
+# ---------- Pendlerpauschale ----------
+@page("pendlerpauschale-rechner")
+def pendler():
+    body = """  <h1>Pendlerpauschale-Rechner 2026</h1>
+  <p class="lead">Berechnen Sie Ihre Entfernungspauschale für 2026 – 0,38 € ab dem ersten Kilometer – mit Homeoffice-Tagen und einer Schätzung Ihrer Steuerersparnis.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="km">Entfernung Wohnung – Arbeit <span class="hint">(einfach)</span></label><div class="unit"><input id="km" type="text" inputmode="numeric" value="25"><em>km</em></div></div>
+      <div><label for="tage">Tage im Büro pro Jahr</label><div class="unit"><input id="tage" type="text" inputmode="numeric" value="180"><em>Tage</em></div></div>
+      <div><label for="ho">Homeoffice-Tage pro Jahr</label><div class="unit"><input id="ho" type="text" inputmode="numeric" value="40"><em>Tage</em></div></div>
+      <div>
+        <label for="vm">Verkehrsmittel</label>
+        <select id="vm">
+          <option value="auto">eigenes oder überlassenes Auto</option>
+          <option value="andere">Bus, Bahn, Fahrrad, zu Fuß, Fahrgemeinschaft (Mitfahrer)</option>
+        </select>
+      </div>
+      <div><label for="wk">Weitere Werbungskosten <span class="hint">(optional)</span></label><div class="unit"><input id="wk" type="text" inputmode="decimal" placeholder="z. B. 300"><em>€</em></div></div>
+      <div><label for="satz">Persönlicher Grenzsteuersatz <span class="hint">(Schätzung)</span></label><div class="unit"><input id="satz" type="text" inputmode="decimal" value="30"><em>%</em></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Homeoffice-Pauschale</dt><dd id="r-ho">–</dd></div>
+        <div><dt>Werbungskosten gesamt</dt><dd id="r-wk">–</dd></div>
+        <div><dt>Über dem Pauschbetrag (1.230 €)</dt><dd id="r-ueber">–</dd></div>
+        <div><dt>Geschätzte Steuerersparnis</dt><dd id="r-spar">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2>So wird gerechnet</h2>
+  <p>Entfernungspauschale = volle Kilometer der einfachen Strecke × Arbeitstage im Büro × 0,38 €. Seit dem 1. Januar 2026 gilt dieser Satz einheitlich ab dem ersten Kilometer. Beispiel: 25 km an 180 Tagen ergeben 25 × 180 × 0,38 € = 1.710 €.</p>
+  <p>Für Tage, an denen Sie überwiegend zu Hause arbeiten und nicht ins Büro fahren, gibt es stattdessen die Homeoffice-Pauschale von 6 € pro Tag, höchstens 1.260 € im Jahr. Beide Pauschalen zählen zu den Werbungskosten. Das Finanzamt zieht automatisch einen Arbeitnehmer-Pauschbetrag von 1.230 € ab; nur was Ihre Werbungskosten darüber hinaus ausmachen, senkt Ihre Steuer zusätzlich.</p>
+
+  <h2>Was sich 2026 geändert hat</h2>
+  <table>
+    <thead><tr><th>Steuerjahr</th><th>Kilometer 1 bis 20</th><th>ab Kilometer 21</th></tr></thead>
+    <tbody>
+      <tr><td>2022 bis 2025</td><td>0,30 €</td><td>0,38 €</td></tr>
+      <tr><td>ab 2026</td><td>0,38 €</td><td>0,38 €</td></tr>
+    </tbody>
+  </table>
+  <p>Die Erhöhung gilt dauerhaft. Wer weniger als 21 Kilometer pendelt, profitiert am stärksten: Bei 20 km und 220 Arbeitstagen steigt die Pauschale von 1.320 € auf 1.672 €. Für die Steuererklärung 2025 gilt noch die alte Staffelung.</p>
+
+  <h2>Die wichtigsten Regeln</h2>
+  <ul>
+    <li><strong>Einfache Strecke:</strong> Es zählt nur der Hinweg, nicht Hin- und Rückfahrt. Angefangene Kilometer werden nicht berücksichtigt.</li>
+    <li><strong>Kürzeste Straßenverbindung:</strong> Maßgeblich ist grundsätzlich die kürzeste Straßenverbindung. Eine längere Strecke wird nur anerkannt, wenn sie offensichtlich verkehrsgünstiger ist und regelmäßig genutzt wird.</li>
+    <li><strong>Unabhängig vom Verkehrsmittel:</strong> Die Pauschale gibt es auch für Radfahrer, Fußgänger und Bahnfahrer. Ohne eigenes oder überlassenes Auto ist sie auf 4.500 € im Jahr begrenzt. Höhere tatsächliche Kosten für öffentliche Verkehrsmittel können Sie stattdessen ansetzen.</li>
+    <li><strong>Nur Tage im Büro:</strong> Urlaubs-, Krankheits- und Homeoffice-Tage zählen nicht. Viele Vollzeitbeschäftigte kommen auf 210 bis 230 Arbeitstage im Jahr.</li>
+    <li><strong>Ein Tag, eine Pauschale:</strong> Für denselben Tag gibt es grundsätzlich nicht Homeoffice- und Entfernungspauschale zusammen. Ausnahmen gelten unter anderem, wenn im Büro kein anderer Arbeitsplatz zur Verfügung steht.</li>
+  </ul>
+
+  <h2>Büro oder Homeoffice – was bringt mehr?</h2>
+  <p>Ein Bürotag bringt 0,38 € je Kilometer, ein Homeoffice-Tag pauschal 6 €. Ab 16 Kilometern einfacher Strecke ist ein Bürotag steuerlich also mehr wert (16 × 0,38 € = 6,08 €). Bei kürzeren Wegen ist die Homeoffice-Pauschale höher. Entscheidend ist aber immer, ob Ihre Werbungskosten insgesamt über 1.230 € liegen.</p>
+
+  <h2>Wie die Steuerersparnis geschätzt wird</h2>
+  <p>Der Rechner multipliziert den Teil Ihrer Werbungskosten, der über dem Pauschbetrag liegt, mit dem eingegebenen Grenzsteuersatz. Der Grenzsteuersatz ist der Steuersatz auf den letzten verdienten Euro; bei mittleren Einkommen liegt er häufig zwischen 25 und 35 %. Solidaritätszuschlag und Kirchensteuer sind nicht eingerechnet. Das Ergebnis ist eine grobe Orientierung – die genaue Erstattung ergibt sich erst aus dem Steuerbescheid.</p>
+  <p class="note">Der Rechner ersetzt keine Steuerberatung. Sonderfälle wie Familienheimfahrten, Behinderung, Dienstwagen oder Fahrten zu wechselnden Einsatzorten sind nicht abgebildet.</p>
+
+  """ + faq([
+        ("Wie hoch ist die Pendlerpauschale 2026?", "Seit dem 1. Januar 2026 beträgt sie 0,38 € für jeden vollen Kilometer der einfachen Strecke, und zwar schon ab dem ersten Kilometer. Vorher gab es für die ersten 20 Kilometer nur 0,30 €."),
+        ("Zählt bei der Pendlerpauschale Hin- und Rückweg?", "Nein. Es zählt nur die einfache Entfernung zwischen Wohnung und erster Tätigkeitsstätte – auch wenn Sie die Strecke zweimal am Tag fahren."),
+        ("Bekomme ich die Pendlerpauschale auch mit dem Deutschlandticket?", "Ja. Die Pauschale hängt nicht vom Verkehrsmittel ab. Ohne Auto ist sie auf 4.500 € im Jahr gedeckelt; liegen die tatsächlichen Ticketkosten höher, können Sie diese ansetzen."),
+        ("Lohnt sich die Pendlerpauschale bei kurzer Strecke?", "Nur wenn Ihre Werbungskosten insgesamt den Arbeitnehmer-Pauschbetrag von 1.230 € übersteigen. Bei 10 km und 200 Bürotagen kommen Sie zum Beispiel auf 760 € – ohne weitere Werbungskosten bringt das keine zusätzliche Ersparnis."),
+        ("Wie viele Arbeitstage kann ich ansetzen?", "Nur die Tage, an denen Sie tatsächlich zur Arbeit gefahren sind. Bei einer Fünftagewoche sind 210 bis 230 Tage üblich; das Finanzamt kann bei auffällig hohen Angaben Nachweise verlangen."),
+    ])
+    script = """(function(){
+  const SATZ = 0.38, HO = 6, HO_MAX = 1260, CAP = 4500, PB = 1230;
+  function calc(){
+    const km = Math.floor(FR.num(FR.$('km').value)), tage = Math.round(FR.num(FR.$('tage').value) || 0);
+    const ho = Math.round(FR.num(FR.$('ho').value) || 0), wk = FR.num(FR.$('wk').value) || 0, satz = FR.num(FR.$('satz').value);
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-ho','r-wk','r-ueber','r-spar'];
+    if (!(km >= 1) || tage < 0 || ho < 0) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte die Entfernung (mindestens 1 km) und die Tage eingeben.'; return; }
+    let ep = km * tage * SATZ, gedeckelt = false;
+    if (FR.$('vm').value === 'andere' && ep > CAP) { ep = CAP; gedeckelt = true; }
+    const hop = Math.min(ho * HO, HO_MAX);
+    const gesamt = ep + hop + Math.max(0, wk), ueber = Math.max(0, gesamt - PB);
+    FR.$('r-main').innerHTML = FR.eur(ep) + ' <small>Entfernungspauschale</small>';
+    FR.$('r-ho').textContent = FR.eur(hop) + (ho * HO > HO_MAX ? ' (Höchstbetrag)' : '');
+    FR.$('r-wk').textContent = FR.eur(gesamt);
+    FR.$('r-ueber').textContent = ueber > 0 ? FR.eur(ueber) : 'nicht überschritten';
+    FR.$('r-spar').textContent = ueber > 0 && satz > 0 ? 'ca. ' + FR.eur(ueber * Math.min(satz, 45) / 100) : '–';
+    const h = [];
+    if (gedeckelt) h.push('Ohne Auto ist die Entfernungspauschale auf 4.500 € im Jahr begrenzt.');
+    if (tage + ho > 260) h.push('Büro- und Homeoffice-Tage zusammen sind ungewöhnlich hoch – üblich sind etwa 210 bis 230 Arbeitstage.');
+    if (satz > 45) h.push('Der Spitzensteuersatz liegt bei 45 %; der Rechner rechnet mit höchstens 45 %.');
+    if (h.length) err.textContent = 'Hinweis: ' + h.join(' ');
+  }
+  FR.live(['km','tage','ho','vm','wk','satz'], calc);
+})();"""
+    write("pendlerpauschale-rechner",
+          "Pendlerpauschale-Rechner 2026: 0,38 € ab km 1 – flottrechner.de",
+          "Pendlerpauschale 2026 berechnen: 0,38 € ab dem ersten Kilometer, mit Homeoffice-Pauschale, Arbeitnehmer-Pauschbetrag und geschätzter Steuerersparnis.",
+          body, script)
+
+# ---------- Überstundenrechner ----------
+@page("ueberstundenrechner")
+def ueberstunden():
+    body = """  <h1>Überstundenrechner</h1>
+  <p class="lead">Berechnen Sie Ihre Überstunden aus Soll- und Ist-Arbeitszeit – und was sie als Geld mit oder ohne Zuschlag oder als Freizeitausgleich wert sind.</p>
+
+  <section class="card calc" aria-label="Rechner">
+    <div class="grid">
+      <div><label for="soll">Vertragliche Wochenstunden</label><div class="unit"><input id="soll" type="text" inputmode="decimal" value="40"><em>Std.</em></div></div>
+      <div><label for="ist">Tatsächlich gearbeitet pro Woche</label><div class="unit"><input id="ist" type="text" inputmode="decimal" value="43,5"><em>Std.</em></div></div>
+      <div><label for="wochen">Zeitraum</label><div class="unit"><input id="wochen" type="text" inputmode="numeric" value="4"><em>Wochen</em></div></div>
+      <div><label for="gehalt">Monatsgehalt (brutto)</label><div class="unit"><input id="gehalt" type="text" inputmode="decimal" value="3500"><em>€</em></div></div>
+      <div><label for="zuschlag">Überstundenzuschlag <span class="hint">(laut Vertrag oder Tarif)</span></label><div class="unit"><input id="zuschlag" type="text" inputmode="decimal" value="25"><em>%</em></div></div>
+      <div><label for="tage">Arbeitstage pro Woche</label><input id="tage" type="number" min="1" max="7" step="1" value="5"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="main" id="r-main">–</div>
+      <dl>
+        <div><dt>Stundenlohn (brutto)</dt><dd id="r-lohn">–</dd></div>
+        <div><dt>Vergütung ohne Zuschlag</dt><dd id="r-ohne">–</dd></div>
+        <div><dt>Vergütung mit Zuschlag</dt><dd id="r-mit">–</dd></div>
+        <div><dt>Als Freizeitausgleich</dt><dd id="r-frei">–</dd></div>
+      </dl>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <h2>So wird gerechnet</h2>
+  <p>Überstunden = (tatsächliche Wochenstunden − vertragliche Wochenstunden) × Anzahl der Wochen. Der Stundenlohn ergibt sich aus Monatsgehalt ÷ (Wochenstunden × 4,33), denn ein Monat hat im Durchschnitt 52 ÷ 12 ≈ 4,33 Wochen. Vergütung = Überstunden × Stundenlohn × (1 + Zuschlag ÷ 100).</p>
+  <p>Beispiel: Bei 40 Soll- und 43,5 Ist-Stunden fallen pro Woche 3,5 Überstunden an, in vier Wochen also 14 Stunden. Bei 3.500 € brutto beträgt der Stundenlohn rund 20,19 €. Ohne Zuschlag sind die Überstunden 282,69 € wert, mit 25 % Zuschlag 353,37 €. Als Freizeit entsprechen 14 Stunden bei acht Stunden pro Tag 1,75 freien Tagen.</p>
+
+  <h2>Gibt es einen Anspruch auf Bezahlung?</h2>
+  <p>Ein Gesetz, das allgemein einen Überstundenzuschlag vorschreibt, gibt es in Deutschland nicht. Ob und wie Überstunden bezahlt oder ausgeglichen werden, regeln Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung. Fehlt eine Regelung, gilt eine Vergütung nach § 612 BGB als stillschweigend vereinbart, wenn die Mehrarbeit den Umständen nach nur gegen Bezahlung zu erwarten ist. Bei Führungskräften und sehr hohen Gehältern kann das anders sein.</p>
+  <p>Wichtig ist außerdem, dass der Arbeitgeber die Überstunden angeordnet, gebilligt oder zumindest geduldet hat. Wer Überstunden einklagen will, muss sie in der Regel nachweisen können. Notieren Sie deshalb Beginn, Ende und Pausen jedes Arbeitstags.</p>
+
+  <h2>Klauseln, Fristen und Mindestlohn</h2>
+  <ul>
+    <li><strong>„Mit dem Gehalt abgegolten“:</strong> Pauschale Klauseln, nach denen alle Überstunden ohne Grenze mit dem Gehalt abgegolten sind, sind nach der Rechtsprechung des Bundesarbeitsgerichts oft unwirksam, weil nicht erkennbar ist, wie viele Stunden gemeint sind. Eine klar begrenzte Zahl kann dagegen wirksam sein.</li>
+    <li><strong>Ausschlussfristen:</strong> Viele Arbeits- und Tarifverträge verlangen, dass Ansprüche innerhalb von drei Monaten schriftlich geltend gemacht werden. Sonst verfallen sie – auch vor Ablauf der allgemeinen Verjährung von drei Jahren.</li>
+    <li><strong>Mindestlohn:</strong> Jede geleistete Arbeitsstunde muss mindestens mit dem gesetzlichen Mindestlohn bezahlt werden – 13,90 € im Jahr 2026 und 14,60 € ab 2027. Das gilt auch für Überstunden.</li>
+    <li><strong>Arbeitszeitgesetz:</strong> Auch mit Überstunden dürfen werktäglich höchstens zehn Stunden gearbeitet werden, und im Durchschnitt von sechs Monaten nicht mehr als acht Stunden pro Werktag.</li>
+  </ul>
+
+  <h2>Werden Überstundenzuschläge versteuert?</h2>
+  <p>Ja. Überstundenvergütungen und -zuschläge sind normaler Arbeitslohn und unterliegen Lohnsteuer und Sozialabgaben. Eine allgemeine Steuerbefreiung für Überstundenzuschläge war politisch angekündigt, ist aber bis Dezember 2026 nicht in Kraft getreten. Steuerfrei sind unter bestimmten Grenzen nur Zuschläge für Sonntags-, Feiertags- und Nachtarbeit nach § 3b EStG.</p>
+  <p class="note">Der Rechner zeigt Bruttowerte und ersetzt keine Rechtsberatung. Ob Ihnen eine Vergütung zusteht, hängt von Ihrem Vertrag und Ihrer Situation ab.</p>
+
+  """ + faq([
+        ("Wie berechne ich meine Überstunden?", "Ziehen Sie Ihre vertragliche Arbeitszeit von der tatsächlich gearbeiteten Zeit ab. Bei 40 Stunden Soll und 43,5 Stunden Ist sind das 3,5 Überstunden pro Woche."),
+        ("Wie viel Zuschlag gibt es für Überstunden?", "Einen gesetzlichen Zuschlag gibt es nicht. Häufig sehen Tarifverträge 25 % vor, teils mehr. Was für Sie gilt, steht im Arbeits- oder Tarifvertrag."),
+        ("Muss mein Arbeitgeber Überstunden bezahlen?", "Wenn sie angeordnet oder geduldet wurden und keine wirksame Abgeltungsklausel besteht, in der Regel ja – entweder als Geld oder als Freizeitausgleich, je nach Vereinbarung."),
+        ("Verfallen Überstunden?", "Ansprüche verjähren nach drei Jahren. Viele Verträge enthalten aber kürzere Ausschlussfristen von oft drei Monaten. Prüfen Sie Ihren Vertrag und machen Sie Ansprüche rechtzeitig schriftlich geltend."),
+        ("Sind Überstundenzuschläge 2026 steuerfrei?", "Nein. Eine allgemeine Steuerbefreiung wurde angekündigt, gilt aber bis Dezember 2026 nicht. Steuerfrei können nur Zuschläge für Sonntags-, Feiertags- und Nachtarbeit sein."),
+    ])
+    script = """(function(){
+  const W = 52/12, ML = 13.90;
+  const hm = x => { const v = Math.round(Math.abs(x) * 60); return (x < 0 ? '−' : '') + Math.floor(v/60) + ' Std. ' + String(v%60).padStart(2,'0') + ' Min.'; };
+  function calc(){
+    const soll = FR.num(FR.$('soll').value), ist = FR.num(FR.$('ist').value), wo = FR.num(FR.$('wochen').value);
+    const g = FR.num(FR.$('gehalt').value), z = FR.num(FR.$('zuschlag').value) || 0;
+    const tage = Math.min(7, Math.max(1, Math.round(FR.num(FR.$('tage').value) || 5)));
+    const err = FR.$('err'); err.textContent = '';
+    const ids = ['r-main','r-lohn','r-ohne','r-mit','r-frei'];
+    if (!(soll > 0) || !(ist >= 0) || !(wo > 0)) { ids.forEach(i => FR.$(i).textContent='–'); err.textContent='Bitte Soll- und Ist-Stunden sowie den Zeitraum eingeben.'; return; }
+    const ue = (ist - soll) * wo;
+    FR.$('r-main').innerHTML = hm(ue) + ' <small>' + (ue >= 0 ? 'Überstunden' : 'Minusstunden') + '</small>';
+    const lohn = g > 0 ? g / (soll * W) : NaN;
+    FR.$('r-lohn').textContent = g > 0 ? FR.eur(lohn) : '–';
+    const pos = Math.max(0, ue);
+    FR.$('r-ohne').textContent = g > 0 ? FR.eur(pos * lohn) : '–';
+    FR.$('r-mit').textContent = g > 0 ? FR.eur(pos * lohn * (1 + z/100)) + ' (' + FR.fmt(z, z % 1 ? 1 : 0) + ' %)' : '–';
+    FR.$('r-frei').textContent = FR.fmt(pos / (soll / tage), 2) + ' freie Tage';
+    if (ue < 0) err.textContent = 'Sie haben weniger als vereinbart gearbeitet. Ob Minusstunden nachgearbeitet oder verrechnet werden, regelt Ihr Vertrag.';
+    else if (g > 0 && lohn < ML) err.textContent = 'Hinweis: Der Stundenlohn liegt unter dem Mindestlohn von 13,90 € (2026).';
+    else if (ist / tage > 10) err.textContent = 'Hinweis: Mehr als 10 Stunden pro Arbeitstag sind nach dem Arbeitszeitgesetz in der Regel nicht erlaubt.';
+  }
+  FR.live(['soll','ist','wochen','gehalt','zuschlag','tage'], calc);
+})();"""
+    write("ueberstundenrechner",
+          "Überstundenrechner: Überstunden & Vergütung berechnen – flottrechner.de",
+          "Überstunden berechnen: Soll- und Ist-Stunden eingeben und sehen, was die Mehrarbeit mit oder ohne Zuschlag oder als Freizeitausgleich wert ist.",
           body, script)
 
 # ---------- Startseite, Sitemap, robots ----------
